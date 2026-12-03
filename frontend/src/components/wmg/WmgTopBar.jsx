@@ -177,27 +177,27 @@ export default function WmgTopBar({
       </div>
 
       {/* 2. PRIMARY LOGO & NAVIGATION HEADER */}
-      <header className="sticky top-0 z-50 bg-[#e72e77] text-white shadow-md font-sans">
-        <div className="wmg-container flex items-center justify-between h-[64px]">
+      <header className="sticky top-0 z-50 bg-[#e72e77] text-white shadow-md font-sans w-full">
+        <div className="wmg-container w-full flex items-center justify-between h-[64px] gap-1.5 sm:gap-3">
           
           {/* Left: Logo & City Selector */}
-          <div className="flex items-center space-x-5">
+          <div className="flex items-center space-x-2 sm:space-x-5 min-w-0">
             <button 
               onClick={() => setView('discover')}
-              className="flex items-center space-x-2 text-white focus:outline-none"
+              className="flex items-center space-x-1.5 sm:space-x-2 text-white focus:outline-none min-w-0 shrink"
             >
               {/* SmartShaadi.com Vector Butterfly Monogram */}
-              <svg className="w-8 h-8 fill-current" viewBox="0 0 32 32">
+              <svg className="w-6 h-6 sm:w-8 sm:h-8 fill-current shrink-0" viewBox="0 0 32 32">
                 <path d="M16 14.5c-2.8-4-6.8-6.5-11-6.5-2.8 0-5 2.2-5 5s2.2 5 5 5c2.5 0 5-1 7-2.8v1.6c0 4.2-2.5 8.2-6.5 10.7-1.8 1.1-2.4 3.5-1.3 5.3 1.1 1.8 3.5 2.4 5.3 1.3 5.8-3.7 9.5-9.8 9.5-16.6v-3zM16 14.5c2.8-4 6.8-6.5 11-6.5 2.8 0 5 2.2 5 5s-2.2 5-5 5c-2.5 0-5-1-7-2.8v1.6c0 4.2 2.5 8.2 6.5 10.7 1.8 1.1 2.4 3.5 1.3 5.3-1.1 1.8-3.5 2.4-5.3 1.3-5.8-3.7-9.5-9.8-9.5-16.6v-3z"></path>
               </svg>
-              <span className="text-xl sm:text-2xl font-bold tracking-tight text-white font-sans">SmartShaadi.com</span>
+              <span className="text-[17px] sm:text-xl md:text-2xl font-bold tracking-tight text-white font-sans truncate">SmartShaadi.com</span>
             </button>
 
-            {/* City Dropdown Selector */}
-            <div className="relative" ref={cityRef}>
+            {/* City Dropdown Selector (Visible in header bar from sm+; included in drawer on mobile) */}
+            <div className="relative hidden sm:block shrink-0" ref={cityRef}>
               <button 
                 onClick={() => setCityDropdownOpen(!cityDropdownOpen)}
-                className="bg-[#d11f67] hover:bg-[#b81857] text-white text-[13px] font-semibold py-1.5 px-3.5 rounded-full flex items-center space-x-1.5 transition shadow-xs"
+                className="bg-[#d11f67] hover:bg-[#b81857] text-white text-[13px] font-semibold py-1.5 px-3.5 rounded-full flex items-center space-x-1.5 transition shadow-xs whitespace-nowrap"
               >
                 <span className="material-symbols-outlined text-[16px]">location_on</span>
                 <span id="active-city-label">{currentDisplayCity}</span>
@@ -477,23 +477,23 @@ export default function WmgTopBar({
           </nav>
 
           {/* Right Action CTAs */}
-          <div className="flex items-center space-x-3">
+          <div className="flex items-center space-x-1 sm:space-x-2.5 shrink-0">
             <button 
               onClick={onOpenSearch}
-              className="w-9 h-9 rounded-full hover:bg-[#d11f67] flex items-center justify-center transition text-white"
+              className="w-8 h-8 sm:w-9 sm:h-9 rounded-full hover:bg-[#d11f67] flex items-center justify-center transition text-white"
               title="Search"
             >
-              <span className="material-symbols-outlined text-[20px]">search</span>
+              <span className="material-symbols-outlined text-[19px] sm:text-[20px]">search</span>
             </button>
 
             <button
               onClick={onOpenWishlist}
-              className="relative p-2 rounded-full hover:bg-[#d11f67] text-white transition"
+              className="relative p-1.5 sm:p-2 rounded-full hover:bg-[#d11f67] text-white transition"
               title="Wishlist"
             >
               <Heart className={`w-4 h-4 ${wishlistCount > 0 ? 'fill-white' : ''}`} />
               {wishlistCount > 0 && (
-                <span className="absolute -top-1 -right-1 w-4 h-4 bg-white text-[#e72e77] text-[9px] font-bold rounded-full flex items-center justify-center shadow-sm">
+                <span className="absolute -top-0.5 -right-0.5 w-4 h-4 bg-white text-[#e72e77] text-[9px] font-bold rounded-full flex items-center justify-center shadow-sm">
                   {wishlistCount}
                 </span>
               )}
@@ -502,21 +502,21 @@ export default function WmgTopBar({
             {!user ? (
               <button 
                 onClick={() => onOpenAuth('couple')}
-                className="bg-white text-[#e72e77] hover:bg-pink-50 font-bold text-[12px] sm:text-[13px] px-3.5 sm:px-5 py-1.5 sm:py-2 rounded-full transition shadow-sm"
+                className="bg-white text-[#e72e77] hover:bg-pink-50 font-bold text-[12px] sm:text-[13px] px-3 sm:px-5 py-1.5 sm:py-2 rounded-full transition shadow-sm whitespace-nowrap"
               >
                 Log In
               </button>
             ) : (
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-1.5 sm:gap-2">
                 <button
                   onClick={() => navigateAndClose(user.role === 'couple' ? 'planner' : user.role === 'vendor' ? 'vendor-portal' : 'admin')}
-                  className="bg-white text-[#e72e77] font-bold text-xs px-3 py-1.5 rounded-full"
+                  className="bg-white text-[#e72e77] font-bold text-xs px-2.5 sm:px-3 py-1.5 rounded-full whitespace-nowrap"
                 >
                   {user.name.split(' ')[0]}
                 </button>
                 <button
                   onClick={onLogout}
-                  className="text-white hover:text-pink-200 text-xs font-semibold hidden sm:inline"
+                  className="text-white hover:text-pink-200 text-xs font-semibold hidden sm:inline whitespace-nowrap"
                 >
                   Sign Out
                 </button>
@@ -526,7 +526,7 @@ export default function WmgTopBar({
             {/* Mobile Hamburger Button */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="lg:hidden w-9 h-9 rounded-full hover:bg-[#d11f67] flex items-center justify-center transition text-white"
+              className="lg:hidden w-8 h-8 sm:w-9 sm:h-9 rounded-full hover:bg-[#d11f67] flex items-center justify-center transition text-white shrink-0"
               aria-label="Toggle Navigation Menu"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -537,7 +537,24 @@ export default function WmgTopBar({
 
         {/* Mobile & Tablet Navigation Drawer */}
         {mobileMenuOpen && (
-          <div className="lg:hidden bg-white text-[#2c2c2c] border-t border-pink-200 shadow-2xl px-4 py-4 space-y-3 animate-in fade-in">
+          <div className="lg:hidden bg-white text-[#2c2c2c] border-t border-pink-200 shadow-2xl px-4 py-4 space-y-3 animate-in fade-in max-h-[85vh] overflow-y-auto">
+            {/* Mobile City Selector */}
+            <div className="flex items-center justify-between gap-2 bg-[#FAF8F5] border border-gray-200 rounded-xl px-3 py-2">
+              <div className="flex items-center gap-1.5 text-xs font-bold text-[#e72e77]">
+                <MapPin className="w-3.5 h-3.5" />
+                <span>City:</span>
+              </div>
+              <select
+                value={currentDisplayCity}
+                onChange={(e) => handleSelectCity(e.target.value)}
+                aria-label="Select Mobile City"
+                className="bg-white border border-gray-200 rounded-lg px-2.5 py-1 text-xs font-semibold text-[#2c2c2c] outline-none focus:border-[#e72e77]"
+              >
+                {allKnownCities.map((c) => (
+                  <option key={c} value={c}>{c}</option>
+                ))}
+              </select>
+            </div>
             <div className="grid grid-cols-2 gap-2">
               <button onClick={() => navigateAndClose('venues')} className={`p-2.5 rounded-xl text-xs font-bold text-left border ${currentView === 'venues' ? 'bg-pink-50 border-[#e72e77] text-[#e72e77]' : 'bg-[#FAF8F5] border-gray-200'}`}>🏰 Venues</button>
               <button onClick={() => openVendorCat('All Categories')} className={`p-2.5 rounded-xl text-xs font-bold text-left border ${currentView === 'vendors' ? 'bg-pink-50 border-[#e72e77] text-[#e72e77]' : 'bg-[#FAF8F5] border-gray-200'}`}>✨ Vendors</button>

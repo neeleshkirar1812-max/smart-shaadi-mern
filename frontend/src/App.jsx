@@ -567,7 +567,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAF8F5] selection:bg-[#E72E77] selection:text-white font-sans">
+    <div className="min-h-screen w-full overflow-x-clip flex flex-col bg-[#FAF8F5] selection:bg-[#E72E77] selection:text-white font-sans">
       
       {/* SECTION 1: GLOBAL NAVIGATION BAR & CITY SELECTOR HEADER */}
       <WmgTopBar

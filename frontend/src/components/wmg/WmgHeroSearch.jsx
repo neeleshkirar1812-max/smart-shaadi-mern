@@ -37,25 +37,25 @@ export default function WmgHeroSearch({
         backgroundPosition: 'center'
       }}
     >
-      <div className="wmg-container relative z-10 text-center py-16 px-4">
+      <div className="wmg-container w-full relative z-10 text-center py-12 sm:py-16 px-4">
         {/* Main Heading Verbatim */}
-        <h1 className="text-3xl md:text-5xl font-extrabold tracking-tight mb-2 drop-shadow-md">
+        <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight mb-2 drop-shadow-md">
           Your Wedding, Your Way
         </h1>
-        <p className="text-base md:text-lg text-gray-200 mb-8 font-medium drop-shadow">
+        <p className="text-sm sm:text-base md:text-lg text-gray-200 mb-6 sm:mb-8 font-medium drop-shadow px-1">
           Find the best wedding vendors with thousands of trusted reviews
         </p>
 
         {/* SmartShaadi.com Search Bar Controller */}
-        <form onSubmit={handleSubmit} className="max-w-4xl mx-auto bg-white rounded-xl md:rounded-full p-2.5 shadow-2xl flex flex-col md:flex-row items-center gap-2">
+        <form onSubmit={handleSubmit} className="w-full max-w-4xl mx-auto bg-white rounded-xl md:rounded-full p-2.5 shadow-2xl flex flex-col md:flex-row items-center gap-2">
           
           {/* Dropdown 1: Select Vendor Type */}
-          <div className="w-full md:w-1/2 flex items-center px-4 py-2 border-b md:border-b-0 md:border-r border-gray-200">
-            <span className="material-symbols-outlined text-gray-400 mr-2">search</span>
+          <div className="w-full min-w-0 md:w-1/2 flex items-center px-3 sm:px-4 py-2 border-b md:border-b-0 md:border-r border-gray-200">
+            <span className="material-symbols-outlined text-gray-400 mr-2 shrink-0">search</span>
             <select
               value={selectedCategory === 'All vendors' ? '' : selectedCategory}
               onChange={(e) => setSelectedCategory(e.target.value || 'All vendors')}
-              className="w-full text-[14px] text-gray-700 bg-transparent outline-none cursor-pointer font-medium"
+              className="w-full min-w-0 text-[13px] sm:text-[14px] text-gray-700 bg-transparent outline-none cursor-pointer font-medium truncate"
             >
               <option value="">Select Vendor Category (e.g. Venues, Makeup)</option>
               <option value="Venue">Venues (Banquet Halls, Lawns, 4/5 Star Hotels)</option>
@@ -70,12 +70,12 @@ export default function WmgHeroSearch({
           </div>
 
           {/* Dropdown 2: Select City */}
-          <div className="w-full md:w-1/3 flex items-center px-4 py-2">
-            <span className="material-symbols-outlined text-gray-400 mr-2">location_on</span>
+          <div className="w-full min-w-0 md:w-1/3 flex items-center px-3 sm:px-4 py-2">
+            <span className="material-symbols-outlined text-gray-400 mr-2 shrink-0">location_on</span>
             <select
               value={selectedCity}
               onChange={(e) => setSelectedCity(e.target.value)}
-              className="w-full text-[14px] text-gray-700 bg-transparent outline-none cursor-pointer font-medium"
+              className="w-full min-w-0 text-[13px] sm:text-[14px] text-gray-700 bg-transparent outline-none cursor-pointer font-medium truncate"
             >
               <option value="All cities">All Cities (Pan India)</option>
               <option value="Delhi NCR">Delhi NCR</option>
@@ -103,13 +103,13 @@ export default function WmgHeroSearch({
         </form>
 
         {/* Quick Popular Keywords & Photo Credits */}
-        <div className="mt-8 flex flex-col md:flex-row items-center justify-between text-xs text-gray-300 max-w-4xl mx-auto px-2">
-          <div className="flex items-center space-x-2 overflow-x-auto py-1">
-            <span className="font-semibold text-gray-400 whitespace-nowrap">Popular Searches:</span>
+        <div className="mt-6 sm:mt-8 flex flex-col md:flex-row items-center justify-between gap-2 text-xs text-gray-300 max-w-4xl mx-auto px-1 w-full">
+          <div className="w-full md:w-auto flex flex-wrap items-center justify-center md:justify-start gap-x-2 gap-y-1 py-1">
+            <span className="font-semibold text-gray-400">Popular Searches:</span>
             <button 
               type="button"
               onClick={() => { setSelectedCategory('Venue'); if (onExplore) onExplore(); }} 
-              className="hover:text-white underline whitespace-nowrap"
+              className="hover:text-white underline"
             >
               Wedding Venues in {currentCityVal}
             </button>
@@ -117,7 +117,7 @@ export default function WmgHeroSearch({
             <button 
               type="button"
               onClick={() => { setSelectedCategory('Makeup Artist'); if (onExplore) onExplore(); }} 
-              className="hover:text-white underline whitespace-nowrap"
+              className="hover:text-white underline"
             >
               Bridal Makeup
             </button>
@@ -125,7 +125,7 @@ export default function WmgHeroSearch({
             <button 
               type="button"
               onClick={() => { setSelectedCategory('Photographer'); if (onExplore) onExplore(); }} 
-              className="hover:text-white underline whitespace-nowrap"
+              className="hover:text-white underline"
             >
               Photographers
             </button>
