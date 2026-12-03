@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { 
   MapPin, 
   Star, 
@@ -162,18 +162,96 @@ export const FULL_VENDORS_DATA = [
     description: 'Electrifying Bollywood and Punjabi EDM live DJ duo featuring crowd telemetry, bespoke sound systems, and laser sync.',
     services: ['Sangeet DJ', 'Live Dhol Troupe', 'Sound Limiter Setup', 'Laser Show'],
     phone: '919829012358'
+  },
+  {
+    id: 'vd-9',
+    name: 'Zardozi & Heritage Bridal Couture',
+    category: 'Bridal Wear',
+    city: 'Mumbai',
+    locality: 'Juhu Tara Road',
+    rating: 4.92,
+    reviewsCount: 118,
+    price: '₹ 75,000',
+    unit: 'bridal couture onwards',
+    image: 'https://image.wedmegood.com/resized/300X/uploads/banner_image/1/bridal-wear-new.jpg',
+    verified: true,
+    tag: 'Designer Atelier',
+    description: 'Handcrafted velvet Zardozi lehengas, Kanjeevaram bridal silks, Nikah shararas, and bespoke reception gowns tailored to perfection.',
+    services: ['Bridal Lehengas', 'Silk Sarees', 'Custom Fitting', 'Double Dupatta Styling'],
+    phone: '919821155667'
+  },
+  {
+    id: 'vd-10',
+    name: 'Maharaja Royal Safa & Sherwani Studio',
+    category: 'Groom Wear',
+    city: 'Jaipur',
+    locality: 'MI Road',
+    rating: 4.89,
+    reviewsCount: 94,
+    price: '₹ 42,000',
+    unit: 'sherwani & safa set',
+    image: 'https://image.wedmegood.com/resized/300X/uploads/im_cat_image/25/groom-wear.jpg',
+    verified: true,
+    tag: 'Bespoke Menswear',
+    description: 'Raw silk Rajputana Achkans, hand-embroidered groomsmen bandhgalas, velvet jutis, and custom emerald kalgi headgear.',
+    services: ['Custom Sherwanis', 'Indo-Western Tuxes', 'Family Safa Tying', 'Rental Packages'],
+    phone: '919829012361'
+  },
+  {
+    id: 'vd-11',
+    name: 'Acharya Ved Prakash Shastri',
+    category: 'Pandits',
+    city: 'Delhi NCR',
+    locality: 'Greater Kailash',
+    rating: 5.0,
+    reviewsCount: 185,
+    price: '₹ 25,000',
+    unit: 'per ceremony with samagri',
+    image: 'https://image.wedmegood.com/resized/500X/uploads/vendor_types/images/mobile/category/pandit.jpg',
+    verified: true,
+    tag: 'Vedic Scholar',
+    description: 'Renowned bilingual Sanskrit scholar performing authentic Vedic Vivah, Saat Phere, and Kundali consultations with full puja samagri.',
+    services: ['Vedic Vivah', 'Bilingual Explanations', 'Complete Puja Samagri', 'Kundali Milan'],
+    phone: '919810055443'
+  },
+  {
+    id: 'vd-12',
+    name: 'Royal Crest Bespoke Invitations & Trousseau',
+    category: 'Invitations',
+    city: 'Delhi NCR',
+    locality: 'Chawri Bazar & Gurgaon',
+    rating: 4.87,
+    reviewsCount: 132,
+    price: '₹ 850',
+    unit: 'per boxed invite suite',
+    image: 'https://image.wedmegood.com/resized/300X/uploads/banner_image/4/cards-new.jpg',
+    verified: true,
+    tag: 'Luxury Boxed Cards',
+    description: 'Laser-cut gold foil acrylic wedding suites, gourmet sweet hampers, velvet trousseau trunks, and animated Save-the-Date video cards.',
+    services: ['Boxed Invitations', 'Dry Fruit Hampers', 'Trousseau Packing', 'WhatsApp Video Invites'],
+    phone: '919811233449'
   }
 ];
 
 export default function WmgVendorsPage({
   selectedCity,
   setSelectedCity,
+  initialCategory = 'All Categories',
   onSelectVendor,
+  onNavigateHome,
   showToast
 }) {
-  const [selectedCat, setSelectedCat] = useState('All Categories');
+  const [selectedCat, setSelectedCat] = useState(initialCategory || 'All Categories');
   const [activeCity, setActiveCity] = useState(selectedCity === 'All cities' ? 'All' : selectedCity);
   const [searchQuery, setSearchQuery] = useState('');
+
+  useEffect(() => {
+    if (initialCategory) setSelectedCat(initialCategory);
+  }, [initialCategory]);
+
+  useEffect(() => {
+    setActiveCity(!selectedCity || selectedCity === 'All cities' ? 'All' : selectedCity);
+  }, [selectedCity]);
 
   const cities = ['All', 'Delhi NCR', 'Mumbai', 'Bangalore', 'Jaipur', 'Lucknow', 'Goa'];
 
@@ -210,7 +288,7 @@ export default function WmgVendorsPage({
         
         {/* Breadcrumb Navigation */}
         <div className="text-[12px] text-gray-500 mb-4 flex items-center space-x-1.5 font-medium">
-          <span className="hover:text-[#e72e77] cursor-pointer">Home</span>
+          <button onClick={() => onNavigateHome?.()} className="hover:text-[#e72e77] cursor-pointer">Home</button>
           <span>›</span>
           <span className="text-gray-900 font-bold">Wedding Vendors</span>
           {selectedCat !== 'All Categories' && (

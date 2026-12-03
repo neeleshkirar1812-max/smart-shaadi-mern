@@ -25,6 +25,7 @@ import WmgWishlistModal from './components/wmg/WmgWishlistModal.jsx';
 import WmgWriteReviewModal from './components/wmg/WmgWriteReviewModal.jsx';
 import WmgInhouseServicesModal from './components/wmg/WmgInhouseServicesModal.jsx';
 import WmgAppDownloadModal from './components/wmg/WmgAppDownloadModal.jsx';
+import WmgInfoModal from './components/wmg/WmgInfoModal.jsx';
 
 // 7 Dedicated Navigation Portal Pages (SmartShaadi.com)
 import WmgVenuesPage from './components/wmg/WmgVenuesPage.jsx';
@@ -61,6 +62,7 @@ import PrivateAccessGate from './components/PrivateAccessGate.jsx';
 
 // Data Fallbacks for 100% Offline Resilience
 import { initialVenues, initialGuests } from './data/index.js';
+import { categoryMatches } from './data/categoryHelper.js';
 
 import { 
   Sparkles, 
@@ -97,6 +99,9 @@ export default function App() {
   const [inhouseServicesModalOpen, setInhouseServicesModalOpen] = useState(false);
   const [inhouseServiceType, setInhouseServiceType] = useState('wedsta');
   const [appDownloadModalOpen, setAppDownloadModalOpen] = useState(false);
+  const [infoModalTopic, setInfoModalTopic] = useState(null);
+  const [navVendorCategory, setNavVendorCategory] = useState('All Categories');
+  const [navPhotoCategory, setNavPhotoCategory] = useState('all');
   const [toast, setToast] = useState(null);
 
   // Multi-Faith & Vendor Marketplace State
@@ -219,15 +224,20 @@ export default function App() {
     if (token) {
       axios.defaults.headers.common['Authorization'] = `Bearer ${token}`;
       axios.get('/api/auth/me')
-        .then(res => setUser(res.data))
+        .then(res => {
+          const restoredUser = res.data;
+          setUser(restoredUser);
+          if (restoredUser.role === 'couple' || restoredUser.role === 'admin') {
+            loadWeddingData();
+            loadGuestData();
+          }
+          loadBookings();
+        })
         .catch(() => {
           localStorage.removeItem('smart_shaadi_token');
           delete axios.defaults.headers.common['Authorization'];
         });
     }
-    loadWeddingData();
-    loadGuestData();
-    loadBookings();
   }, []);
 
   // 2. Fetch Vendors when filters change
@@ -269,7 +279,7 @@ export default function App() {
       );
     }
     if (selectedCategory !== 'All vendors') {
-      filtered = filtered.filter(v => v.category === selectedCategory);
+      filtered = filtered.filter(v => categoryMatches(v.category, selectedCategory));
     }
     if (selectedCity !== 'All cities') {
       filtered = filtered.filter(v => 
@@ -327,7 +337,10 @@ export default function App() {
       axios.defaults.headers.common['Authorization'] = `Bearer ${token}`;
       setUser(loggedUser);
       showToast(`Welcome back, ${loggedUser.name}! ✨`);
-      loadWeddingData();
+      if (loggedUser.role === 'couple' || loggedUser.role === 'admin') {
+        loadWeddingData();
+        loadGuestData();
+      }
       loadBookings();
       if (loggedUser.role === 'couple') {
         setCurrentView('planner');
@@ -350,7 +363,10 @@ export default function App() {
       axios.defaults.headers.common['Authorization'] = `Bearer ${token}`;
       setUser(newUser);
       showToast(`Account created for ${newUser.name}! Welcome.`);
-      loadWeddingData();
+      if (newUser.role === 'couple' || newUser.role === 'admin') {
+        loadWeddingData();
+        loadGuestData();
+      }
       loadBookings();
       if (newUser.role === 'couple') {
         setCurrentView('planner');
@@ -574,6 +590,14 @@ export default function App() {
         onOpenGenie={() => {
           setInhouseServiceType('genie');
           setInhouseServicesModalOpen(true);
+        }}
+        onSelectVendorCategory={(cat) => {
+          setNavVendorCategory(cat);
+          setCurrentView('vendors');
+        }}
+        onSelectPhotoCategory={(cat) => {
+          setNavPhotoCategory(cat);
+          setCurrentView('photos-gallery');
         }}
       />
 
@@ -808,6 +832,7 @@ export default function App() {
             selectedCity={selectedCity}
             setSelectedCity={setSelectedCity}
             onSelectVendor={(v) => setSelectedVendorForDetail(v)}
+            onNavigateHome={() => setCurrentView('discover')}
             showToast={showToast}
           />
         )}
@@ -817,7 +842,9 @@ export default function App() {
           <WmgVendorsPage
             selectedCity={selectedCity}
             setSelectedCity={setSelectedCity}
+            initialCategory={navVendorCategory}
             onSelectVendor={(v) => setSelectedVendorForDetail(v)}
+            onNavigateHome={() => setCurrentView('discover')}
             showToast={showToast}
           />
         )}
@@ -825,8 +852,10 @@ export default function App() {
         {/* VIEW: DEDICATED INSPIRATION PHOTOS GALLERY PAGE */}
         {currentView === 'photos-gallery' && (
           <WmgPhotosPage
+            initialCategory={navPhotoCategory}
             wishlist={wishlist}
             onToggleWishlist={handleToggleWishlist}
+            onNavigateHome={() => setCurrentView('discover')}
             showToast={showToast}
           />
         )}
@@ -836,6 +865,7 @@ export default function App() {
           <WmgRealWeddingsPage
             selectedCity={selectedCity}
             onSelectVendor={(v) => setSelectedVendorForDetail(v)}
+            onNavigateHome={() => setCurrentView('discover')}
             showToast={showToast}
           />
         )}
@@ -843,6 +873,7 @@ export default function App() {
         {/* VIEW: DEDICATED WEDDING BLOG & EDITORIAL JOURNAL */}
         {currentView === 'blog-page' && (
           <WmgBlogPage
+            onNavigateHome={() => setCurrentView('discover')}
             showToast={showToast}
           />
         )}
@@ -850,6 +881,7 @@ export default function App() {
         {/* VIEW: DEDICATED E-INVITES & WEDDING CARDS STUDIO */}
         {currentView === 'e-invites-page' && (
           <WmgEInvitesPage
+            onNavigateHome={() => setCurrentView('discover')}
             showToast={showToast}
           />
         )}
@@ -857,6 +889,7 @@ export default function App() {
         {/* VIEW: DEDICATED SMARTSHAADI.COM GENIE CONCIERGE PAGE */}
         {currentView === 'genie-page' && (
           <WmgGeniePage
+            onNavigateHome={() => setCurrentView('discover')}
             showToast={showToast}
           />
         )}
@@ -1008,13 +1041,16 @@ export default function App() {
 
       {/* SECTION 16: COMPREHENSIVE MEGA-FOOTER & SEO DIRECTORY */}
       <WmgMegaFooter
-        setSelectedCity={(city) => { setSelectedCity(city); loadVendors(); }}
-        setSelectedCategory={(cat) => { setSelectedCategory(cat); loadVendors(); }}
-        setSelectedFaith={(faith) => { setSelectedFaith(faith); loadVendors(); }}
         setView={setCurrentView}
+        onScrollToSection={scrollToSection}
         onOpenAuth={(role) => {
           setAuthModalRole(role);
           setAuthModalOpen(true);
+        }}
+        onOpenInfo={(topic) => setInfoModalTopic(topic)}
+        onSelectPhotoCategory={(cat) => {
+          setNavPhotoCategory(cat);
+          setCurrentView('photos-gallery');
         }}
       />
 
@@ -1103,7 +1139,7 @@ export default function App() {
         user={user}
       />
 
-      {/* SmartShaadi.com Inhouse Services Modal (Wedsta, Genie, Venue Booking) */}
+      {/* SmartShaadi.com Inhouse Services Modal (SmartShaadi Glam, Genie, Venue Booking) */}
       <WmgInhouseServicesModal
         isOpen={inhouseServicesModalOpen}
         onClose={() => setInhouseServicesModalOpen(false)}
@@ -1121,6 +1157,14 @@ export default function App() {
         isOpen={appDownloadModalOpen}
         onClose={() => setAppDownloadModalOpen(false)}
         showToast={showToast}
+      />
+
+      {/* SmartShaadi.com Info & Policy Modal */}
+      <WmgInfoModal
+        topic={infoModalTopic}
+        onClose={() => setInfoModalTopic(null)}
+        onNavigate={setCurrentView}
+        onScrollToSection={scrollToSection}
       />
 
       {/* Toast Notification */}

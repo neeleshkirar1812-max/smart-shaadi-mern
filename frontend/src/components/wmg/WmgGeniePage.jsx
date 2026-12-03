@@ -18,6 +18,7 @@ import {
   Award
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
+import axios from 'axios';
 
 export const GENIE_FAQS = [
   {
@@ -38,7 +39,7 @@ export const GENIE_FAQS = [
   }
 ];
 
-export default function WmgGeniePage({ showToast }) {
+export default function WmgGeniePage({ onNavigateHome, showToast }) {
   const [formData, setFormData] = useState({
     name: '',
     phone: '',
@@ -53,7 +54,7 @@ export default function WmgGeniePage({ showToast }) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
 
@@ -69,18 +70,30 @@ export default function WmgGeniePage({ showToast }) {
     }
 
     setLoading(true);
-    setTimeout(() => {
-      setLoading(false);
-      setSubmitted(true);
-      confetti({
-        particleCount: 80,
-        spread: 70,
-        origin: { y: 0.6 }
+    try {
+      await axios.post('/api/leads', {
+        type: 'genie',
+        name: formData.name,
+        phone: cleanPhone,
+        city: formData.city,
+        weddingDate: formData.weddingDate,
+        budget: formData.budget,
+        serviceType: formData.guests
       });
-      if (showToast) {
-        showToast('SmartShaadi.com Genie Concierge booked! Your advisor will call shortly. ✨');
-      }
-    }, 600);
+    } catch {
+      // Fallback to UI confirmation in demo mode
+    }
+
+    setLoading(false);
+    setSubmitted(true);
+    confetti({
+      particleCount: 80,
+      spread: 70,
+      origin: { y: 0.6 }
+    });
+    if (showToast) {
+      showToast('SmartShaadi.com Genie Concierge booked! Your advisor will call shortly. ✨');
+    }
   };
 
   return (
@@ -89,7 +102,7 @@ export default function WmgGeniePage({ showToast }) {
         
         {/* Breadcrumb Navigation */}
         <div className="text-[12px] text-gray-500 mb-4 flex items-center space-x-1.5 font-medium">
-          <span className="hover:text-[#e72e77] cursor-pointer">Home</span>
+          <button onClick={() => onNavigateHome?.()} className="hover:text-[#e72e77] cursor-pointer">Home</button>
           <span>›</span>
           <span className="text-gray-900 font-bold">SmartShaadi.com Genie Concierge</span>
         </div>

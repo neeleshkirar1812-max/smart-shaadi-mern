@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { 
   Heart, 
   Share2, 
@@ -140,13 +140,19 @@ export const PHOTOS_GALLERY_FEED = [
 
 export default function WmgPhotosPage({
   wishlist = [],
+  initialCategory = 'all',
   onToggleWishlist,
+  onNavigateHome,
   showToast
 }) {
-  const [selectedCat, setSelectedCat] = useState('all');
+  const [selectedCat, setSelectedCat] = useState(initialCategory || 'all');
   const [selectedColor, setSelectedColor] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [activePhotoModal, setActivePhotoModal] = useState(null);
+
+  useEffect(() => {
+    if (initialCategory) setSelectedCat(initialCategory);
+  }, [initialCategory]);
 
   const filteredPhotos = PHOTOS_GALLERY_FEED.filter((p) => {
     if (selectedCat !== 'all' && p.catId !== selectedCat) return false;
@@ -166,7 +172,7 @@ export default function WmgPhotosPage({
         
         {/* Breadcrumb */}
         <div className="text-[12px] text-gray-500 mb-4 flex items-center space-x-1.5 font-medium">
-          <span className="hover:text-[#e72e77] cursor-pointer">Home</span>
+          <button onClick={() => onNavigateHome?.()} className="hover:text-[#e72e77] cursor-pointer">Home</button>
           <span>›</span>
           <span className="text-gray-900 font-bold">Wedding Photos &amp; Inspiration</span>
           {selectedCat !== 'all' && (

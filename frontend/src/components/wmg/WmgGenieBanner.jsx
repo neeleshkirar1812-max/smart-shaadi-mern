@@ -12,6 +12,7 @@ import {
   Crown 
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
+import axios from 'axios';
 
 export default function WmgGenieBanner({ showToast }) {
   const [formData, setFormData] = useState({
@@ -24,7 +25,7 @@ export default function WmgGenieBanner({ showToast }) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
 
@@ -46,30 +47,40 @@ export default function WmgGenieBanner({ showToast }) {
     }
 
     setLoading(true);
-    setTimeout(() => {
-      setLoading(false);
-      setSubmitted(true);
-      
-      // Save lead to localStorage
-      try {
-        const existing = JSON.parse(localStorage.getItem('wmg_genie_leads') || '[]');
-        existing.push({ ...formData, phone: cleanPhone, createdAt: new Date().toISOString() });
-        localStorage.setItem('wmg_genie_leads', JSON.stringify(existing));
-      } catch (e) {
-        console.error(e);
-      }
-
-      // Confetti burst
-      confetti({
-        particleCount: 80,
-        spread: 70,
-        origin: { y: 0.6 }
+    try {
+      await axios.post('/api/leads', {
+        type: 'genie',
+        name: formData.name,
+        phone: cleanPhone,
+        city: formData.city,
+        weddingDate: formData.weddingDate
       });
+    } catch {
+      // Still persist in localStorage offline backup below
+    }
 
-      if (showToast) {
-        showToast('SmartShaadi.com Genie Concierge booked! Our senior manager will call you shortly. ✨');
-      }
-    }, 600);
+    setLoading(false);
+    setSubmitted(true);
+
+    // Save lead to localStorage
+    try {
+      const existing = JSON.parse(localStorage.getItem('wmg_genie_leads') || '[]');
+      existing.push({ ...formData, phone: cleanPhone, createdAt: new Date().toISOString() });
+      localStorage.setItem('wmg_genie_leads', JSON.stringify(existing));
+    } catch (err) {
+      console.error(err);
+    }
+
+    // Confetti burst
+    confetti({
+      particleCount: 80,
+      spread: 70,
+      origin: { y: 0.6 }
+    });
+
+    if (showToast) {
+      showToast('SmartShaadi.com Genie Concierge booked! Our senior manager will call you shortly. ✨');
+    }
   };
 
   return (

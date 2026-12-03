@@ -23,7 +23,7 @@ export default function WmgInhouseServices({ onSelectService, onOpenGenie, onOpe
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           
-          {/* Wedsta */}
+          {/* SmartShaadi Glam */}
           <div 
             onClick={() => handleOpen('wedsta')} 
             className="bg-white border border-[#ffe0ea] rounded-xl overflow-hidden shadow-sm hover:shadow-md transition relative cursor-pointer group flex flex-col justify-between"
@@ -31,7 +31,7 @@ export default function WmgInhouseServices({ onSelectService, onOpenGenie, onOpe
             <div className="h-44 overflow-hidden relative">
               <img 
                 src="https://image.wedmegood.com/resized-nw/570X/uploads/wmg_services/wedsta_dweb.jpg" 
-                alt="Wedsta" 
+                alt="SmartShaadi Glam" 
                 className="w-full h-full object-cover group-hover:scale-105 transition duration-500" 
               />
               <span className="absolute top-3 left-3 bg-[#e72e77] text-white text-[10px] font-bold px-2 py-0.5 rounded tracking-wider uppercase shadow-xs">
@@ -41,7 +41,7 @@ export default function WmgInhouseServices({ onSelectService, onOpenGenie, onOpe
             <div className="p-5 flex-1 flex flex-col justify-between">
               <div>
                 <h3 className="text-lg font-bold text-[#2c2c2c] group-hover:text-[#e72e77] transition mb-1">
-                  Wedsta
+                  SmartShaadi Glam
                 </h3>
                 <p className="text-[13px] text-[#666] mb-4">
                   SmartShaadi.com At Home, Family Makeup Services by certified beauty artists.

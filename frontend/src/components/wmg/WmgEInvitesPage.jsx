@@ -57,7 +57,7 @@ export const CARD_THEMES = [
   }
 ];
 
-export default function WmgEInvitesPage({ showToast }) {
+export default function WmgEInvitesPage({ onNavigateHome, showToast }) {
   const [formData, setFormData] = useState({
     brideName: 'Ananya Sharma',
     groomName: 'Kabir Singhania',
@@ -107,7 +107,7 @@ export default function WmgEInvitesPage({ showToast }) {
         
         {/* Breadcrumb Navigation */}
         <div className="text-[12px] text-gray-500 mb-4 flex items-center space-x-1.5 font-medium">
-          <span className="hover:text-[#e72e77] cursor-pointer">Home</span>
+          <button onClick={() => onNavigateHome?.()} className="hover:text-[#e72e77] cursor-pointer">Home</button>
           <span>›</span>
           <span className="text-gray-900 font-bold">E-Invites &amp; Wedding Cards</span>
         </div>

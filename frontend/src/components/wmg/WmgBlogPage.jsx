@@ -22,7 +22,7 @@ export const BLOG_CATEGORIES = [
   'Color Palettes'
 ];
 
-export default function WmgBlogPage({ showToast }) {
+export default function WmgBlogPage({ onNavigateHome, showToast }) {
   const [selectedCat, setSelectedCat] = useState('All Articles');
   const [searchQuery, setSearchQuery] = useState('');
   const [activeArticle, setActiveArticle] = useState(null);
@@ -46,7 +46,7 @@ export default function WmgBlogPage({ showToast }) {
         
         {/* Breadcrumb Navigation */}
         <div className="text-[12px] text-gray-500 mb-4 flex items-center space-x-1.5 font-medium">
-          <span className="hover:text-[#e72e77] cursor-pointer">Home</span>
+          <button onClick={() => onNavigateHome?.()} className="hover:text-[#e72e77] cursor-pointer">Home</button>
           <span>›</span>
           <span className="text-gray-900 font-bold">Wedding Blog</span>
           {selectedCat !== 'All Articles' && (

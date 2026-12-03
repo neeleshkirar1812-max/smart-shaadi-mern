@@ -1,13 +1,19 @@
 import React, { useState } from 'react';
+import axios from 'axios';
 
 export default function WmgCorporateContactDesk({ onOpenVendorOnboarding, onOpenVendorAuth, showToast }) {
   const [email, setEmail] = useState('');
 
-  const handleNewsletter = (e) => {
+  const handleNewsletter = async (e) => {
     e.preventDefault();
     if (!email || !email.includes('@')) {
       if (showToast) showToast('Please enter a valid email address');
       return;
+    }
+    try {
+      await axios.post('/api/leads', { type: 'newsletter', email });
+    } catch {
+      // Fallback cleanly in offline demo mode
     }
     if (showToast) showToast('Subscribed to SmartShaadi.com wedding trend updates! 💌');
     setEmail('');

@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import axios from 'axios';
 import { 
   ShieldCheck, 
   Check, 
@@ -24,33 +25,59 @@ export default function AdminDashboard({ vendors, onApproveVendor, showToast }) 
   const [activeAdminTab, setActiveAdminTab] = useState('telemetry'); // telemetry, escrow, kyc, vendors
   const [escrowReleases, setEscrowReleases] = useState(initialGovernance.escrowReleases);
   const [kycList, setKycList] = useState(initialGovernance.kycQueue);
+  const [telemetry, setTelemetry] = useState(initialGovernance.telemetry);
+
+  useEffect(() => {
+    axios.get('/api/admin/governance')
+      .then((res) => {
+        if (res.data?.escrowReleases) setEscrowReleases(res.data.escrowReleases);
+        if (res.data?.kycQueue) setKycList(res.data.kycQueue);
+        if (res.data?.telemetry) setTelemetry(res.data.telemetry);
+      })
+      .catch(() => {
+        // Fallback to initialGovernance in demo mode
+      });
+  }, []);
 
   const pendingVendors = vendors.filter(v => v.approval_status === 'pending');
   const approvedVendors = vendors.filter(v => v.approval_status === 'approved');
 
-  const telemetry = initialGovernance.telemetry;
-
-  const handleDualSignEscrow = (id) => {
-    setEscrowReleases(prev => prev.map(item => {
-      if (item.id === id) {
-        return {
-          ...item,
-          signatory2_AdminApproval: {
-            signed: true,
-            signerName: "Chief Escrow Auditor (SmartShaadi Control Room)",
-            timestamp: new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' }) + " IST"
-          },
-          status: "Disbursed via HDFC RTGS"
-        };
+  const handleDualSignEscrow = async (id) => {
+    try {
+      const res = await axios.post(`/api/admin/escrow/${id}/release`);
+      if (res.data?.governance?.escrowReleases) {
+        setEscrowReleases(res.data.governance.escrowReleases);
       }
-      return item;
-    }));
-    showToast('Dual-Signatory Authorization Granted! Funds released via HDFC RTGS wire. 🏛️');
+      showToast('Dual-Signatory Authorization Granted! Funds released via HDFC RTGS wire. 🏛️');
+    } catch {
+      setEscrowReleases(prev => prev.map(item => {
+        if (item.id === id) {
+          return {
+            ...item,
+            signatory2_AdminApproval: {
+              signed: true,
+              signerName: "Chief Escrow Auditor (SmartShaadi Control Room)",
+              timestamp: new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' }) + " IST"
+            },
+            status: "Disbursed via HDFC Wire"
+          };
+        }
+        return item;
+      }));
+      showToast('Dual-Signatory Authorization Granted! Funds released via HDFC RTGS wire. 🏛️');
+    }
   };
 
-  const handleApproveKyc = (id) => {
-    setKycList(prev => prev.map(k => k.id === id ? { ...k, status: 'Approved' } : k));
-    showToast('KYC & Bank Accounts Verified successfully! 🛡️');
+  const handleApproveKyc = async (id) => {
+    try {
+      const res = await axios.post(`/api/admin/kyc/${id}/approve`);
+      if (res.data?.governance?.kycQueue) setKycList(res.data.governance.kycQueue);
+      if (res.data?.governance?.telemetry) setTelemetry(res.data.governance.telemetry);
+      showToast('KYC & Bank Accounts Verified successfully! 🛡️');
+    } catch {
+      setKycList(prev => prev.map(k => k.id === id ? { ...k, status: 'Approved' } : k));
+      showToast('KYC & Bank Accounts Verified successfully! 🛡️');
+    }
   };
 
   const themeBg = isDarkTheme ? 'bg-[#141211] text-[#F3EFEA]' : 'bg-[#FAF8F6] text-[#1F1F1F]';

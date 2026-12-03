@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import axios from 'axios';
 import { 
   Briefcase, 
   Calendar, 
@@ -34,6 +35,18 @@ export default function VendorPortal({ bookings = [], onSendQuote, user, showToa
   // Wire disbursements
   const [disbursements, setDisbursements] = useState(initialGovernance.escrowReleases);
   const muhuratDates = initialGovernance.shubhMuhuratCalendar;
+
+  useEffect(() => {
+    axios.get('/api/admin/disbursements')
+      .then((res) => {
+        if (Array.isArray(res.data?.disbursements) && res.data.disbursements.length > 0) {
+          setDisbursements(res.data.disbursements);
+        }
+      })
+      .catch(() => {
+        // Fallback to seed schedule when viewing unauthenticated demo
+      });
+  }, []);
 
   const defaultMockBookings = [
     {

@@ -144,7 +144,7 @@ Authorised Seal   : Smart Shaadi Concierge Bureau (Udaipur & New Delhi)
 
           <div className="sm:text-right">
             <span className="font-cinzel text-xs font-bold text-gray-400 uppercase tracking-wider">Billing Agency</span>
-            <h4 className="font-serif text-base font-bold text-royal-charcoal mt-1">SmartEvent Karo Private Ltd</h4>
+            <h4 className="font-serif text-base font-bold text-royal-charcoal mt-1">SmartShaadi.com Luxury Desk</h4>
             <p className="text-xs text-gray-600">Heritage Palace Wing, Lake Palace Road</p>
             <p className="text-xs text-gray-600">Udaipur, Rajasthan • GSTIN: 08AAACS1234F1Z8</p>
           </div>
@@ -190,7 +190,7 @@ Authorised Seal   : Smart Shaadi Concierge Bureau (Udaipur & New Delhi)
             <span className="font-cinzel text-xs font-bold text-royal-wine uppercase tracking-wider">Payment Routing & Disbursal</span>
             <div className="bg-royal-pearl rounded-2xl p-4 border border-royal-sand text-xs space-y-1.5 font-sans">
               <p><span className="text-gray-500">Bank:</span> State Bank of India (SBI Luxury Heritage Branch)</p>
-              <p><span className="text-gray-500">Account:</span> SmartEvent Shaadi Escrow Desk</p>
+              <p><span className="text-gray-500">Account:</span> SmartShaadi.com Escrow Desk</p>
               <p><span className="text-gray-500">IFSC Code:</span> SBIN0001892</p>
               <p><span className="text-gray-500">UPI VPA:</span> <span className="font-mono font-bold text-royal-wine">ananya.kabir@oksbi</span></p>
             </div>

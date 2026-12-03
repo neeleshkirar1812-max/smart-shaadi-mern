@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { 
   MapPin, 
   Star, 
@@ -211,6 +211,7 @@ export default function WmgVenuesPage({
   selectedCity,
   setSelectedCity,
   onSelectVendor,
+  onNavigateHome,
   showToast
 }) {
   const [selectedType, setSelectedType] = useState('all');
@@ -218,6 +219,10 @@ export default function WmgVenuesPage({
   const [searchQuery, setSearchQuery] = useState('');
   const [priceFilter, setPriceFilter] = useState('all');
   const [capacityFilter, setCapacityFilter] = useState('all');
+
+  useEffect(() => {
+    setActiveCityFilter(!selectedCity || selectedCity === 'All cities' ? 'All' : selectedCity);
+  }, [selectedCity]);
 
   const cities = ['All', 'Delhi NCR', 'Mumbai', 'Bangalore', 'Jaipur', 'Udaipur', 'Goa', 'Pune'];
 
@@ -266,7 +271,7 @@ export default function WmgVenuesPage({
         
         {/* Breadcrumb Navigation */}
         <div className="text-[12px] text-gray-500 mb-4 flex items-center space-x-1.5 font-medium">
-          <span className="hover:text-[#e72e77] cursor-pointer">Home</span>
+          <button onClick={() => onNavigateHome?.()} className="hover:text-[#e72e77] cursor-pointer">Home</button>
           <span>›</span>
           <span className="text-gray-900 font-bold">Wedding Venues</span>
           {activeCityFilter !== 'All' && (

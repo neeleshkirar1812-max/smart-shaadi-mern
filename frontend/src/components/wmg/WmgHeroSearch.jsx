@@ -116,7 +116,7 @@ export default function WmgHeroSearch({
             <span>•</span>
             <button 
               type="button"
-              onClick={() => { setSelectedCategory('Photographer'); if (onExplore) onExplore(); }} 
+              onClick={() => { setSelectedCategory('Makeup Artist'); if (onExplore) onExplore(); }} 
               className="hover:text-white underline whitespace-nowrap"
             >
               Bridal Makeup

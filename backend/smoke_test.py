@@ -1,92 +1,176 @@
 import urllib.request
+import urllib.error
+import urllib.parse
 import json
 import time
 import subprocess
 import os
+import sys
 
-proc = subprocess.Popen(['node', 'server.js'], cwd=r'C:\Users\neele\.gemini\antigravity\scratch\smart-shaadi-mern\backend', stdout=subprocess.PIPE, stderr=subprocess.PIPE)
-time.sleep(2.5)
+os.environ['NO_PROXY'] = 'localhost,127.0.0.1'
+
+proc = subprocess.Popen(
+    ['node', 'server.js'],
+    cwd=r'C:\Users\neele\.gemini\antigravity\scratch\smart-shaadi-mern\backend',
+    stdout=subprocess.PIPE,
+    stderr=subprocess.PIPE
+)
 
 base_url = 'http://localhost:5000'
 results = {}
 
-def test_api(name, path, method='GET', data=None, headers=None):
+# Wait for backend health readiness
+for _ in range(25):
+    try:
+        with urllib.request.urlopen(base_url + '/api/health', timeout=2) as r:
+            if r.status == 200:
+                break
+    except Exception:
+        time.sleep(0.3)
+
+def test_api(name, path, method='GET', data=None, headers=None, assert_fn=None):
     try:
         url = base_url + path
         h = {'Content-Type': 'application/json'}
         if headers:
             h.update(headers)
-        body = json.dumps(data).encode() if data else None
+        body = json.dumps(data).encode() if data is not None else None
         req = urllib.request.Request(url, data=body, headers=h, method=method)
         with urllib.request.urlopen(req, timeout=5) as res:
             res_data = json.loads(res.read().decode())
+            if assert_fn and not assert_fn(res_data):
+                results[name] = ('FAIL', f'Assertion failed on HTTP {res.status}', res_data)
+                return None
             results[name] = ('PASS', res.status, res_data)
             return res_data
     except Exception as e:
         results[name] = ('FAIL', str(e), None)
         return None
 
+def expect_error(name, path, expected_status, method='GET', data=None, headers=None):
+    try:
+        url = base_url + path
+        h = {'Content-Type': 'application/json'}
+        if headers:
+            h.update(headers)
+        body = json.dumps(data).encode() if data is not None else None
+        req = urllib.request.Request(url, data=body, headers=h, method=method)
+        with urllib.request.urlopen(req, timeout=5) as res:
+            results[name] = ('FAIL', f'Expected HTTP {expected_status}, got {res.status}', None)
+    except urllib.error.HTTPError as e:
+        if e.code == expected_status:
+            results[name] = ('PASS', e.code, None)
+        else:
+            results[name] = ('FAIL', f'Expected HTTP {expected_status}, got {e.code}', None)
+    except Exception as e:
+        results[name] = ('FAIL', str(e), None)
+
 try:
     # 1. Health
-    test_api('Health Check', '/api/health')
+    test_api('Health Check', '/api/health', assert_fn=lambda d: d.get('app') == 'SmartShaadi.com MERN Backend')
 
-    # 2. Auth - Couple Login
+    # 2. Negative Security Assertions (Unauthenticated 401 & Unauthorized Role 403)
+    expect_error('Security - Guests Unauthenticated (401)', '/api/guests', 401)
+    expect_error('Security - Wedding Unauthenticated (401)', '/api/wedding', 401)
+    expect_error('Security - Bookings Unauthenticated (401)', '/api/bookings', 401)
+    expect_error('Security - Governance Unauthenticated (401)', '/api/admin/governance', 401)
+
+    # 3. Auth - Couple, Vendor, Admin Logins
     couple_login = test_api('Auth Couple Login', '/api/auth/login', 'POST', {'email': 'couple@smartshaadi.com', 'password': 'couple123'})
-    token = couple_login.get('token') if couple_login else None
-    auth_header = {'Authorization': f'Bearer {token}'} if token else {}
+    couple_token = couple_login.get('token') if couple_login else None
+    couple_auth = {'Authorization': f'Bearer {couple_token}'} if couple_token else {}
 
-    # 3. Auth Me
-    test_api('Auth Me (Verify Token)', '/api/auth/me', 'GET', headers=auth_header)
+    test_api('Auth Me (Verify Couple Token)', '/api/auth/me', 'GET', headers=couple_auth)
 
-    # 4. Auth - Vendor Login
-    test_api('Auth Vendor Login', '/api/auth/login', 'POST', {'email': 'wedmoire@smartshaadi.com', 'password': 'vendor123'})
+    vendor_login = test_api('Auth Vendor Login', '/api/auth/login', 'POST', {'email': 'wedmoire@smartshaadi.com', 'password': 'vendor123'})
+    vendor_token = vendor_login.get('token') if vendor_login else None
+    vendor_auth = {'Authorization': f'Bearer {vendor_token}'} if vendor_token else {}
 
-    # 5. Auth - Admin Login
-    test_api('Auth Admin Login', '/api/auth/login', 'POST', {'email': 'admin@smartshaadi.com', 'password': 'admin123'})
+    admin_login = test_api('Auth Admin Login', '/api/auth/login', 'POST', {'email': 'admin@smartshaadi.com', 'password': 'admin123'})
+    admin_token = admin_login.get('token') if admin_login else None
+    admin_auth = {'Authorization': f'Bearer {admin_token}'} if admin_token else {}
 
-    # 6. Vendors List & Multi-Faith Filters
-    test_api('Vendors - All List', '/api/vendors')
+    # Cross-Role Security Assertions (403)
+    expect_error('Security - Couple Blocked From Admin Governance (403)', '/api/admin/governance', 403, headers=couple_auth)
+    expect_error('Security - Couple Blocked From Leads Inbox (403)', '/api/leads', 403, headers=couple_auth)
+    expect_error('Security - Couple Blocked From Vendor Approval (403)', '/api/vendors/v1/approval', 403, 'PATCH', {'approved': True}, headers=couple_auth)
+    expect_error('Security - Vendor Blocked From Guests Roster (403)', '/api/guests', 403, headers=vendor_auth)
+    expect_error('Security - Vendor Blocked From Escrow Release (403)', '/api/admin/escrow/escrow-102/release', 403, 'POST', headers=vendor_auth)
+
+    # 4. Vendors List & Category Alias Matching
+    test_api('Vendors - All List', '/api/vendors', assert_fn=lambda d: len(d) >= 14)
     test_api('Vendors - Filter by Faith (Muslim)', '/api/vendors?faith=Muslim')
     test_api('Vendors - Filter by Faith (Sikh)', '/api/vendors?faith=Sikh')
     test_api('Vendors - Filter by Faith (Christian)', '/api/vendors?faith=Christian')
     test_api('Vendors - Filter by Faith (Jain)', '/api/vendors?faith=Jain')
-    test_api('Vendors - Filter by Category (Venue)', '/api/vendors?category=Venue')
-    test_api('Vendors - Filter by City (Udaipur)', '/api/vendors?city=Udaipur')
+    test_api('Vendors - Filter by Category (Venue)', '/api/vendors?category=Venue', assert_fn=lambda d: len(d) > 0)
+    test_api('Vendors - Alias Filter (Bridal Makeup)', '/api/vendors?category=' + urllib.parse.quote('Bridal Makeup'), assert_fn=lambda d: len(d) > 0)
+    test_api('Vendors - Alias Filter (Bridal Wear)', '/api/vendors?category=' + urllib.parse.quote('Bridal Wear'), assert_fn=lambda d: len(d) > 0)
+    test_api('Vendors - Filter by Category (Invitations)', '/api/vendors?category=Invitations', assert_fn=lambda d: len(d) > 0)
+    test_api('Vendors - Filter by City (Udaipur)', '/api/vendors?city=Udaipur', assert_fn=lambda d: len(d) > 0)
+    test_api('Vendors - Admin Approval Toggle', '/api/vendors/v1/approval', 'PATCH', {'approved': True}, headers=admin_auth)
 
-    # 7. Wedding Planner
-    test_api('Wedding - Get Profile', '/api/wedding', 'GET', headers=auth_header)
-    test_api('Wedding - Update Budget', '/api/wedding', 'PUT', {'budget': 2800000}, headers=auth_header)
-    task = test_api('Wedding - Add Task', '/api/wedding/tasks', 'POST', {'text': 'Test Haldi booking', 'category': 'Ritual'}, headers=auth_header)
+    # 5. Wedding Planner (PATCH + /toggle)
+    test_api('Wedding - Get Profile', '/api/wedding', 'GET', headers=couple_auth)
+    test_api('Wedding - PATCH Update Budget', '/api/wedding', 'PATCH', {'budget': 2800000}, headers=couple_auth, assert_fn=lambda d: d.get('budget') == 2800000)
+    task = test_api('Wedding - Add Task', '/api/wedding/tasks', 'POST', {'text': 'Test Haldi booking', 'category': 'Ritual'}, headers=couple_auth)
     if task and 'id' in task:
         tid = task['id']
-        test_api('Wedding - Toggle Task', f'/api/wedding/tasks/{tid}', 'PATCH', {'done': True}, headers=auth_header)
-        test_api('Wedding - Delete Task', f'/api/wedding/tasks/{tid}', 'DELETE', headers=auth_header)
+        test_api('Wedding - Toggle Task Endpoint', f'/api/wedding/tasks/{tid}/toggle', 'PATCH', {}, headers=couple_auth, assert_fn=lambda d: d.get('done') is True)
+        test_api('Wedding - Delete Task', f'/api/wedding/tasks/{tid}', 'DELETE', headers=couple_auth)
 
-    sched = test_api('Wedding - Add Schedule Event', '/api/wedding/schedule', 'POST', {'event': 'Haldi Ceremony', 'date': '2026-11-26', 'time': '10:00 AM', 'location': 'Courtyard Lawn'}, headers=auth_header)
+    sched = test_api('Wedding - Add Schedule Event', '/api/wedding/schedule', 'POST', {'event': 'Haldi Ceremony', 'date': '2026-11-26', 'time': '10:00 AM', 'location': 'Courtyard Lawn'}, headers=couple_auth)
     if sched and 'id' in sched:
         sid = sched['id']
-        test_api('Wedding - Delete Schedule Event', f'/api/wedding/schedule/{sid}', 'DELETE', headers=auth_header)
+        test_api('Wedding - Delete Schedule Event', f'/api/wedding/schedule/{sid}', 'DELETE', headers=couple_auth)
 
-    # 8. Guests List & RSVP
-    test_api('Guests - Get List', '/api/guests')
-    guest = test_api('Guests - Add Guest', '/api/guests', 'POST', {'name': 'Shahid & Yasmin', 'group': 'Groom Side', 'diet': 'Halal Non-Vegetarian', 'plusOnes': 2})
+    # 6. Guests List, Authenticated CRUD & Public RSVP
+    rsvp_guest = test_api('Guests - Public Website RSVP (No Auth)', '/api/guests/rsvp', 'POST', {'name': 'Aarav Public RSVP', 'side': 'Mutual / Friends', 'mealPreference': 'Jain Veg', 'attendeesCount': 3}, assert_fn=lambda d: d.get('rsvpStatus') == 'Confirmed' and d.get('attendeesCount') == 3)
+    test_api('Guests - Get Protected List', '/api/guests', headers=couple_auth, assert_fn=lambda d: len(d.get('guests', [])) >= 9)
+    guest = test_api('Guests - Add Guest (Authenticated)', '/api/guests', 'POST', {'name': 'Shahid & Yasmin', 'group': 'Groom Side', 'diet': 'Halal Non-Vegetarian', 'plusOnes': 2}, headers=couple_auth)
     if guest and 'id' in guest:
         gid = guest['id']
-        test_api('Guests - Update RSVP', f'/api/guests/{gid}', 'PATCH', {'rsvpStatus': 'Confirmed'})
-        test_api('Guests - Delete Guest', f'/api/guests/{gid}', 'DELETE')
+        test_api('Guests - Update RSVP', f'/api/guests/{gid}', 'PATCH', {'rsvpStatus': 'Confirmed'}, headers=couple_auth)
+        test_api('Guests - Delete Guest', f'/api/guests/{gid}', 'DELETE', headers=couple_auth)
+    if rsvp_guest and 'id' in rsvp_guest:
+        test_api('Guests - Cleanup Public RSVP', f"/api/guests/{rsvp_guest['id']}", 'DELETE', headers=couple_auth)
 
-    # 9. WhatsApp Invite Generator
-    test_api('Guests - WhatsApp Invite (Hindu)', '/api/guests/whatsapp-invite', 'POST', {'guestName': 'Sharma Family', 'faith': 'Hindu'})
-    test_api('Guests - WhatsApp Invite (Muslim)', '/api/guests/whatsapp-invite', 'POST', {'guestName': 'Khan Family', 'faith': 'Muslim'})
-    test_api('Guests - WhatsApp Invite (Sikh)', '/api/guests/whatsapp-invite', 'POST', {'guestName': 'Gill Family', 'faith': 'Sikh'})
-    test_api('Guests - WhatsApp Invite (Christian)', '/api/guests/whatsapp-invite', 'POST', {'guestName': 'Fernandes Family', 'faith': 'Christian'})
+    # 7. WhatsApp Invite Generator (Authenticated)
+    test_api('Guests - WhatsApp Invite (Hindu)', '/api/guests/whatsapp-invite', 'POST', {'guestName': 'Sharma Family', 'faith': 'Hindu'}, headers=couple_auth)
+    test_api('Guests - WhatsApp Invite (Muslim)', '/api/guests/whatsapp-invite', 'POST', {'guestName': 'Khan Family', 'faith': 'Muslim'}, headers=couple_auth)
+    test_api('Guests - WhatsApp Invite (Sikh)', '/api/guests/whatsapp-invite', 'POST', {'guestName': 'Gill Family', 'faith': 'Sikh'}, headers=couple_auth)
+    test_api('Guests - WhatsApp Invite (Christian)', '/api/guests/whatsapp-invite', 'POST', {'guestName': 'Fernandes Family', 'faith': 'Christian'}, headers=couple_auth)
 
-    # 10. Bookings & Inquiries
-    booking = test_api('Bookings - Create Inquiry', '/api/bookings', 'POST', {'vendorId': 'v1', 'vendorName': 'Riwaaz Palace', 'eventDate': '2026-11-28', 'notes': 'Test inquiry'}, headers=auth_header)
-    if booking and 'id' in booking:
-        bid = booking['id']
-        test_api('Bookings - Vendor Quote', f'/api/bookings/{bid}/quote', 'POST', {'amount': 300000, 'message': 'Special quote', 'validUntil': '2026-11-15'})
-        test_api('Bookings - Confirm Status', f'/api/bookings/{bid}/status', 'PATCH', {'status': 'confirmed'})
+    # 8. Bookings Role Scoping & Quoted Formatting
+    b_other = test_api('Bookings - Couple Inquiry (Other Vendor v1)', '/api/bookings', 'POST', {'vendorId': 'v1', 'vendorName': 'The Leela Palace Udaipur', 'eventDate': '2026-11-28'}, headers=couple_auth)
+    b_wed = test_api('Bookings - Couple Inquiry (Wedmoire v8)', '/api/bookings', 'POST', {'vendorId': 'v8', 'vendorName': 'The Wedmoire Studio & Films', 'eventDate': '2026-11-28'}, headers=couple_auth)
+    test_api(
+        'Bookings - Vendor Role Scoping Excludes Other Vendors',
+        '/api/bookings',
+        'GET',
+        headers=vendor_auth,
+        assert_fn=lambda d: all(b.get('vendorId') == 'v8' or 'wedmoire' in (b.get('vendorName') or '').lower() for b in d) and len(d) >= 1
+    )
+    if b_wed and 'id' in b_wed:
+        bid = b_wed['id']
+        test_api('Bookings - Vendor Quote With ₹ Format', f'/api/bookings/{bid}/quote', 'POST', {'amount': '₹3,00,000', 'message': 'Special quote', 'validUntil': '2026-11-15'}, headers=vendor_auth, assert_fn=lambda d: d.get('booking', {}).get('quote', {}).get('amount') == 300000)
+        test_api('Bookings - Couple Confirm Status', f'/api/bookings/{bid}/status', 'PATCH', {'status': 'confirmed'}, headers=couple_auth)
+    if b_other and 'id' in b_other:
+        expect_error('Security - Wrong Vendor Blocked From Quoting v1 (403)', f"/api/bookings/{b_other['id']}/quote", 403, 'POST', {'amount': 100000}, headers=vendor_auth)
+
+    # 9. Reviews & Leads
+    test_api('Community - Get Reviews', '/api/reviews', assert_fn=lambda d: len(d) >= 2)
+    test_api('Community - Post New Review', '/api/reviews', 'POST', {'vendorName': 'Makeup By Jyoti Sing', 'rating': 5, 'title': 'Superb Bridal Glam', 'reviewText': 'Loved the airbrush finish!'}, assert_fn=lambda d: d.get('rating') == 5)
+    test_api('Leads - Capture Genie Request', '/api/leads', 'POST', {'type': 'genie', 'name': 'Rhea & Kabir', 'phone': '9829012345', 'city': 'Udaipur'})
+    test_api('Leads - Capture Inhouse Glam', '/api/leads', 'POST', {'type': 'inhouse', 'name': 'Pooja', 'phone': '9811011223', 'serviceType': 'SmartShaadi Glam'})
+    test_api('Leads - Capture Newsletter', '/api/leads', 'POST', {'type': 'newsletter', 'email': 'bride@smartshaadi.com'})
+    test_api('Leads - Admin Fetch Inbox', '/api/leads', 'GET', headers=admin_auth, assert_fn=lambda d: len(d) >= 3)
+
+    # 10. Admin Governance, KYC & Escrow Release + Vendor Sync
+    test_api('Admin - Get Governance Telemetry', '/api/admin/governance', 'GET', headers=admin_auth)
+    test_api('Admin - Release Escrow Payout', '/api/admin/escrow/escrow-102/release', 'POST', headers=admin_auth, assert_fn=lambda d: d.get('escrow', {}).get('status') == 'Disbursed via HDFC Wire')
+    test_api('Admin - Approve KYC Dossier', '/api/admin/kyc/kyc-1/approve', 'POST', headers=admin_auth, assert_fn=lambda d: d.get('kyc', {}).get('status') == 'Approved')
+    test_api('Vendor - Fetch Synced Disbursements', '/api/admin/disbursements', 'GET', headers=vendor_auth, assert_fn=lambda d: any(e.get('id') == 'escrow-102' and e.get('status') == 'Disbursed via HDFC Wire' for e in d.get('disbursements', [])))
 
     # 11. AI Concierge
     test_api('AI - Budget Planner (Hindu)', '/api/ai/budget-planner', 'POST', {'totalBudget': 2500000, 'guestCount': 300, 'city': 'Jaipur', 'faith': 'Hindu'})
@@ -103,9 +187,9 @@ try:
     test_api('Shagun - Get Collection & QR', '/api/shagun')
     test_api('Shagun - Post Shagun Blessing', '/api/shagun', 'POST', {'guestName': 'Mama Ji', 'amount': 11000, 'blessing': 'Sada Sukhi Raho!'})
 
-    # 14. Live Guest Photo Drop
+    # 14. Live Guest Photo Drop (including faceTag & DataURL image)
     test_api('Photos - Get Candid Gallery', '/api/photos')
-    new_photo = test_api('Photos - Upload Candid', '/api/photos', 'POST', {'guestName': 'Friend Priya', 'caption': 'Royal Baraat!', 'imageUrl': 'https://images.unsplash.com/photo-1519741497674-611481863552'})
+    new_photo = test_api('Photos - Upload Candid With FaceTag', '/api/photos', 'POST', {'guestName': 'Friend Priya', 'caption': 'Royal Baraat!', 'imageUrl': 'data:image/png;base64,iVBORw0KGgo=', 'faceTag': 'Haldi & Phere'}, assert_fn=lambda d: d.get('faceTag') == 'Haldi & Phere')
     if new_photo and 'id' in new_photo:
         test_api('Photos - Like Photo', f"/api/photos/{new_photo['id']}/like", 'PATCH')
 
@@ -139,3 +223,4 @@ for k, v in results.items():
         failed += 1
         print(f'FAIL | {k} -> {v[1]}')
 print(f'\nTOTAL: {passed} PASSED, {failed} FAILED')
+sys.exit(1 if failed > 0 else 0)

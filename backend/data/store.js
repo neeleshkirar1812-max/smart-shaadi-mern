@@ -236,5 +236,131 @@ export const memoryStore = {
       hotelRoomAssigned: "None",
       notes: "Sent digital shagun ₹11,001 with apologies for travel conflict."
     }
-  ]
+  ],
+  reviews: [
+    {
+      id: "rev-1",
+      vendorName: "The Leela Palace Udaipur",
+      rating: 5,
+      title: "Fairytale Lake Pichola Vivah!",
+      reviewText: "The floating mandap deck, Pure Jain Chauvihar catering, and Price Shield lock saved us lakhs with zero hidden charges.",
+      stickers: ["#ValueForMoney", "#ProfessionalCrew"],
+      weddingDate: "2026-10-18",
+      amountSpent: "850000",
+      authorName: "Rhea & Aditya",
+      createdAt: new Date(Date.now() - 86400000 * 5).toISOString()
+    },
+    {
+      id: "rev-2",
+      vendorName: "Makeup By Jyoti Sing",
+      rating: 5,
+      title: "Flawless Airbrush Bridal Look",
+      reviewText: "Punctual, calm under pressure, and our entire family loved the makeup transitions across Sangeet and Phere.",
+      stickers: ["#FlawlessMakeup", "#PunctualArrival", "#LovedByFamily"],
+      weddingDate: "2026-09-25",
+      amountSpent: "45000",
+      authorName: "Meera Kapoor",
+      createdAt: new Date(Date.now() - 86400000 * 2).toISOString()
+    }
+  ],
+  leads: [],
+  shagun: [
+    { id: "sh1", guestName: "Suresh & Meena Sharma (Mama Ji)", amount: 11000, blessing: "Sada Sukhi Raho! Heartiest congratulations and endless blessings to Ananya & Kabir.", timestamp: new Date(Date.now() - 3600000 * 24).toISOString(), upiRef: "UPI/982901/771" },
+    { id: "sh2", guestName: "Tariq & Fatima Khan", amount: 5100, blessing: "Barakallahu lakuma! May Allah bless your union with endless happiness and peace.", timestamp: new Date(Date.now() - 3600000 * 12).toISOString(), upiRef: "UPI/981104/882" },
+    { id: "sh3", guestName: "Bhai Harpreet & Simran Singh", amount: 5100, blessing: "Lakh lakh vadaiyan ji! Waheguru bless the royal couple with infinite love.", timestamp: new Date(Date.now() - 3600000 * 6).toISOString(), upiRef: "UPI/987228/993" },
+    { id: "sh4", guestName: "David & Sarah D'Souza", amount: 2100, blessing: "Wishing you both a lifetime of laughter, joy and togetherness!", timestamp: new Date(Date.now() - 3600000 * 2).toISOString(), upiRef: "UPI/982213/114" }
+  ],
+  photos: [
+    { id: "p1", guestName: "Rohan Mehta", caption: "The royal courtyard at sunset during Haldi! ✨", imageUrl: "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=1000&q=80", faceTag: "Haldi & Phere", aiTaggedFaces: ["Haldi & Phere", "Bride & Groom"], likes: 24, timestamp: new Date(Date.now() - 3600000 * 18).toISOString() },
+    { id: "p2", guestName: "Priya Sharma", caption: "Baraat entry with live Punjabi Dhol symphony! 🎉", imageUrl: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1000&q=80", faceTag: "Baraat & Dhol", aiTaggedFaces: ["Baraat & Dhol", "Groom Squad"], likes: 38, timestamp: new Date(Date.now() - 3600000 * 14).toISOString() },
+    { id: "p3", guestName: "Simran Kaur", caption: "Beautiful phoolon ki chadar for the bride 🌸", imageUrl: "https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=1000&q=80", faceTag: "Bride & Groom", aiTaggedFaces: ["Bride & Groom", "Bridal Entry"], likes: 45, timestamp: new Date(Date.now() - 3600000 * 8).toISOString() },
+    { id: "p4", guestName: "Kabir's College Friends", caption: "Sangeet night squad with the groom! 🕺", imageUrl: "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1000&q=80", faceTag: "Candid Moments", aiTaggedFaces: ["Candid Moments", "Sangeet Night"], likes: 52, timestamp: new Date(Date.now() - 3600000 * 4).toISOString() }
+  ],
+  playlist: [
+    { id: "pl1", title: "Kala Chashma (Sangeet Finale)", artist: "Baadshah & Neha Kakkar", category: "Sangeet", votes: 48, requestedBy: "Bride Squad" },
+    { id: "pl2", title: "Sauda Khara Khara (Baraat Dhol)", artist: "Diljit Dosanjh & Sukhbir", category: "Baraat", votes: 42, requestedBy: "Groom's Gang" },
+    { id: "pl3", title: "Gallan Goodiyaan (Family Flashmob)", artist: "Shankar Mahadevan & Farhan", category: "Sangeet", votes: 39, requestedBy: "Mama & Chacha Ji" },
+    { id: "pl4", title: "Mast Magan (Varmala Entry)", artist: "Arijit Singh", category: "Varmala", votes: 35, requestedBy: "The Couple" },
+    { id: "pl5", title: "London Thumakda (Haldi Rain)", artist: "Labh Janjua & Sonu Kakkar", category: "Haldi", votes: 29, requestedBy: "Ananya's Sisters" }
+  ],
+  tables: [
+    { id: "tbl1", name: "Table 1: Royal VVIP & Grandparents", capacity: 8, zone: "Palace Terrace", guests: ["Suresh Sharma", "Meena Sharma", "Uncle Rajesh Kapoor", "Dadi Ji"] },
+    { id: "tbl2", name: "Table 2: Bride Immediate Family", capacity: 10, zone: "Lake View Lawn", guests: ["Tariq Khan", "Fatima Khan", "Priya Mehta", "Rohan Mehta"] },
+    { id: "tbl3", name: "Table 3: Groom Immediate Family", capacity: 10, zone: "Lake View Lawn", guests: ["Bhai Harpreet Singh", "Simran Kaur", "Vikram Singhania"] },
+    { id: "tbl4", name: "Table 4: College & Friends Lounge", capacity: 12, zone: "Poolside Gazebo", guests: ["David D'Souza", "Sarah D'Souza", "Rohit Best Man"] }
+  ],
+  governance: {
+    telemetry: {
+      grossMerchandiseValue: "₹4,85,00,000",
+      escrowInCustody: "₹1,92,40,000",
+      activeWeddingsCount: 18,
+      verifiedVendorsCount: 46,
+      kycQueueCount: 3,
+      disputeRate: "0.00%",
+      priceShieldSavings: "₹24,80,000"
+    },
+    kycQueue: [
+      {
+        id: "kyc-1",
+        vendorName: "Heritage Mandap Decorators & Co.",
+        category: "Decor & Production",
+        city: "Udaipur",
+        gstNumber: "08AAACH7412K1Z9",
+        bankName: "HDFC Bank (Pichola Branch)",
+        accountNumber: "50200048192831",
+        ifscCode: "HDFC0001429",
+        documentsSubmitted: ["GST Certificate", "Cancelled Cheque", "FSSAI / Safety Audit", "Portfolio Dossier"],
+        status: "Under Audit",
+        submittedDate: "2026-11-01"
+      },
+      {
+        id: "kyc-2",
+        vendorName: "Shree Giriraj Royal Shehnai Ensemble",
+        category: "Music & Shehnai",
+        city: "Varanasi / Delhi",
+        gstNumber: "07AABFG9182E1Z4",
+        bankName: "State Bank of India",
+        accountNumber: "38910029102",
+        ifscCode: "SBIN0000691",
+        documentsSubmitted: ["Aadhaar KYC", "Bank Passbook", "All-India Radio A-Grade Artist Certificate"],
+        status: "Approved",
+        submittedDate: "2026-10-28"
+      }
+    ],
+    escrowReleases: [
+      {
+        id: "escrow-101",
+        weddingId: "w1",
+        coupleName: "Ananya & Kabir",
+        vendorName: "The Leela Palace Udaipur",
+        milestone: "50% Palace Booking Advance & Mandap Setup Deposit",
+        totalAmount: 425000,
+        bankWireRef: "HDFC-RTGS-20261102-881921",
+        signatory1_HostConsent: { signed: true, signerName: "Kabir Mehta (Groom)", timestamp: "2026-11-01 14:32 IST" },
+        signatory2_AdminApproval: { signed: true, signerName: "Chief Escrow Auditor (SmartShaadi.com)", timestamp: "2026-11-01 16:15 IST" },
+        status: "Disbursed via HDFC Wire",
+        disbursementDate: "2026-11-01"
+      },
+      {
+        id: "escrow-102",
+        weddingId: "w1",
+        coupleName: "Ananya & Kabir",
+        vendorName: "WedMoire 4K Cinema & Drone Studio",
+        milestone: "25% Mobilization Advance for 4K RED Rigs & Drone Pilot",
+        totalAmount: 93750,
+        bankWireRef: "HDFC-NEFT-20261102-441029",
+        signatory1_HostConsent: { signed: true, signerName: "Ananya Sharma (Bride)", timestamp: "2026-11-02 11:20 IST" },
+        signatory2_AdminApproval: { signed: false, signerName: "Chief Escrow Auditor", timestamp: null },
+        status: "Awaiting Admin Dual-Signatory Signature",
+        disbursementDate: "Pending"
+      }
+    ],
+    shubhMuhuratCalendar: [
+      { date: "2026-11-26", day: "Thursday", nakshatra: "Rohini Nakshatra", tithi: "Shukla Dwitiya", suitability: "Auspicious for Mehendi & Ring Exchange" },
+      { date: "2026-11-27", day: "Friday", nakshatra: "Mrigashirsha", tithi: "Shukla Tritiya", suitability: "High Energy for Sangeet & Qawwali Night" },
+      { date: "2026-11-28", day: "Saturday", nakshatra: "Ardra / Punarvasu", tithi: "Shukla Chaturthi", suitability: "Supreme Shubh Muhurat for Saat Phere / Nikah" },
+      { date: "2026-12-12", day: "Saturday", nakshatra: "Pushya Nakshatra", tithi: "Shukla Panchami", suitability: "Winter Royal Weddings Peak Date" },
+      { date: "2026-12-14", day: "Monday", nakshatra: "Magha Nakshatra", tithi: "Shukla Saptami", suitability: "Grand Reception & Walima Favored" }
+    ]
+  }
 };

@@ -1,40 +1,49 @@
 import express from "express";
-import { memoryStore } from "../data/store.js";
 import { v4 as uuidv4 } from "uuid";
+import { memoryStore } from "../data/store.js";
+import { Vendor } from "../models/index.js";
+import { isDbConnected } from "../data/dbHelper.js";
+import { categoryMatches } from "../data/categoryHelper.js";
+import { authenticateToken, requireRole } from "../middleware/auth.js";
 
 const router = express.Router();
 
-// GET /api/vendors - List with category, city, search, and FAITH / RELIGION filtering
-router.get("/", (req, res) => {
+// GET /api/vendors - List with category alias, city, search, and faith filtering
+router.get("/", async (req, res) => {
   try {
     const { category, city, search, verified, featured, faith } = req.query;
-    let list = [...memoryStore.vendors];
+    let list = isDbConnected()
+      ? await Vendor.find().lean()
+      : [...memoryStore.vendors];
 
-    // Faith / Tradition filter
     if (faith && faith !== "All Traditions" && faith !== "all") {
-      list = list.filter(v => 
-        v.faith === "All Traditions" || 
-        (v.faith && v.faith.toLowerCase() === faith.toLowerCase()) ||
-        (v.faithTags && v.faithTags.some(t => t.toLowerCase().includes(faith.toLowerCase())))
+      const fLow = faith.toLowerCase();
+      list = list.filter(v =>
+        v.faith === "All Traditions" ||
+        (v.faith && v.faith.toLowerCase() === fLow) ||
+        (v.faithTags && v.faithTags.some(t => t.toLowerCase().includes(fLow)))
       );
     }
 
-    // Category filter
     if (category && category !== "All vendors" && category !== "all") {
-      list = list.filter(v => v.category.toLowerCase().includes(category.toLowerCase()));
+      list = list.filter(v => categoryMatches(v.category, category));
     }
 
-    // City filter
-    if (city && city !== "All cities" && city !== "all") {
-      list = list.filter(v => v.city.toLowerCase() === city.toLowerCase());
+    if (city && city !== "All cities" && city !== "All Cities" && city !== "all") {
+      const cLow = city.toLowerCase().trim();
+      list = list.filter(v => {
+        const vc = (v.city || "").toLowerCase();
+        return vc === cLow || vc.includes(cLow) || cLow.includes(vc);
+      });
     }
 
-    // Search query
     if (search) {
       const q = search.toLowerCase();
       list = list.filter(v =>
-        v.name.toLowerCase().includes(q) ||
-        v.description.toLowerCase().includes(q) ||
+        (v.name || "").toLowerCase().includes(q) ||
+        (v.description || "").toLowerCase().includes(q) ||
+        (v.category || "").toLowerCase().includes(q) ||
+        (v.city || "").toLowerCase().includes(q) ||
         (v.tags && v.tags.some(t => t.toLowerCase().includes(q))) ||
         (v.faithTags && v.faithTags.some(t => t.toLowerCase().includes(q)))
       );
@@ -55,16 +64,23 @@ router.get("/", (req, res) => {
 });
 
 // GET /api/vendors/:id
-router.get("/:id", (req, res) => {
-  const vendor = memoryStore.vendors.find(v => v.id === req.params.id);
-  if (!vendor) {
-    return res.status(404).json({ detail: "Vendor not found." });
+router.get("/:id", async (req, res) => {
+  try {
+    const vendor = isDbConnected()
+      ? await Vendor.findOne({ id: req.params.id }).lean()
+      : memoryStore.vendors.find(v => v.id === req.params.id);
+
+    if (!vendor) {
+      return res.status(404).json({ detail: "Vendor not found." });
+    }
+    res.json(vendor);
+  } catch (err) {
+    res.status(500).json({ detail: "Error loading vendor: " + err.message });
   }
-  res.json(vendor);
 });
 
-// POST /api/vendors - Add vendor
-router.post("/", (req, res) => {
+// POST /api/vendors - Register/Add vendor listing
+router.post("/", async (req, res) => {
   try {
     const { name, category, city, price, priceUnit = "onwards", description, image, contact, faith = "All Traditions" } = req.body;
     if (!name || !category || !city || !price) {
@@ -91,28 +107,50 @@ router.post("/", (req, res) => {
       tags: ["New Listing", "Handcrafted Service"],
       contact: contact || "+91 90000 00000",
       experience: "3+ Years",
-      eventsDone: 12
+      eventsDone: 12,
+      userId: req.user?.id || null
     };
 
     memoryStore.vendors.unshift(newVendor);
+    if (isDbConnected()) {
+      await Vendor.create(newVendor);
+    }
+
     res.status(201).json(newVendor);
   } catch (err) {
     res.status(500).json({ detail: "Failed to add vendor: " + err.message });
   }
 });
 
-// PATCH /api/vendors/:id/approval
-router.patch("/:id/approval", (req, res) => {
-  const vendor = memoryStore.vendors.find(v => v.id === req.params.id);
-  if (!vendor) {
-    return res.status(404).json({ detail: "Vendor not found." });
+// PATCH /api/vendors/:id/approval - Admin only approval/rejection
+router.patch("/:id/approval", authenticateToken, requireRole("admin"), async (req, res) => {
+  try {
+    const { approved } = req.body;
+    const approvalStatus = approved ? "approved" : "rejected";
+
+    let vendor = memoryStore.vendors.find(v => v.id === req.params.id);
+    if (vendor) {
+      vendor.approval_status = approvalStatus;
+      if (approved) vendor.verified = true;
+    }
+
+    if (isDbConnected()) {
+      const dbVendor = await Vendor.findOneAndUpdate(
+        { id: req.params.id },
+        { $set: { approval_status: approvalStatus, ...(approved ? { verified: true } : {}) } },
+        { new: true }
+      ).lean();
+      if (dbVendor) vendor = dbVendor;
+    }
+
+    if (!vendor) {
+      return res.status(404).json({ detail: "Vendor not found." });
+    }
+
+    res.json({ success: true, vendor });
+  } catch (err) {
+    res.status(500).json({ detail: "Approval update failed: " + err.message });
   }
-
-  const { approved } = req.body;
-  vendor.approval_status = approved ? "approved" : "rejected";
-  if (approved) vendor.verified = true;
-
-  res.json({ success: true, vendor });
 });
 
 export default router;

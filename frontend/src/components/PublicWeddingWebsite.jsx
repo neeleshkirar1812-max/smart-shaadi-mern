@@ -67,7 +67,7 @@ export default function PublicWeddingWebsite({ wedding, onNavigateToShagun, onNa
 
     setSubmittingRsvp(true);
     try {
-      await axios.post('/api/guests', {
+      await axios.post('/api/guests/rsvp', {
         name: guestName.trim(),
         phone: phone.trim() || '+91 98000 00000',
         rsvpStatus: 'Confirmed',

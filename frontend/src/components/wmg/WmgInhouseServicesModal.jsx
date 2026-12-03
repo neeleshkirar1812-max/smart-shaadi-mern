@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import axios from 'axios';
 import { Sparkles, ShieldCheck, Check, Calendar, Phone, MapPin, Users, Heart, ArrowRight } from 'lucide-react';
 
 export default function WmgInhouseServicesModal({
@@ -19,6 +20,11 @@ export default function WmgInhouseServicesModal({
   const [selectedServices, setSelectedServices] = useState(['Venues', 'Photographers', 'Bridal Makeup']);
   const [submitted, setSubmitted] = useState(false);
 
+  useEffect(() => {
+    setActiveTab(serviceType);
+    setSubmitted(false);
+  }, [serviceType]);
+
   const toggleService = (srv) => {
     if (selectedServices.includes(srv)) {
       setSelectedServices(selectedServices.filter((s) => s !== srv));
@@ -27,12 +33,26 @@ export default function WmgInhouseServicesModal({
     }
   };
 
-  const handleBookingSubmit = (e) => {
+  const handleBookingSubmit = async (e) => {
     e.preventDefault();
+    try {
+      await axios.post('/api/leads', {
+        type: 'inhouse',
+        name: coupleName,
+        phone,
+        city,
+        weddingDate,
+        budget,
+        serviceType: activeTab === 'wedsta' ? 'SmartShaadi Glam' : activeTab === 'genie' ? 'SmartShaadi Genie' : 'Venue Booking Shield',
+        services: selectedServices
+      });
+    } catch {
+      // Continue cleanly in offline demo mode
+    }
     setSubmitted(true);
     if (showToast) {
       if (activeTab === 'wedsta') {
-        showToast('💄 Wedsta appointment consultation booked! Our certified artist manager will call you within 2 hours.');
+        showToast('💄 SmartShaadi Glam consultation booked! Our certified artist manager will call you within 2 hours.');
       } else if (activeTab === 'genie') {
         showToast('✨ SmartShaadi.com Free Genie Manager assigned! Your dedicated wedding coordinator will contact you shortly.');
       } else {
@@ -75,7 +95,7 @@ export default function WmgInhouseServicesModal({
                 : 'border-transparent text-gray-600 hover:text-gray-900'
             }`}
           >
-            Wedsta (Makeup)
+            SmartShaadi Glam (Makeup)
           </button>
           <button
             onClick={() => { setActiveTab('genie'); setSubmitted(false); }}
@@ -111,12 +131,12 @@ export default function WmgInhouseServicesModal({
           </div>
         ) : (
           <div className="p-6">
-            {/* 1. WEDSTA CONTENT */}
+            {/* 1. SMARTSHAADI GLAM CONTENT */}
             {activeTab === 'wedsta' && (
               <div className="space-y-6">
                 <div className="flex items-start justify-between bg-gradient-to-r from-pink-50 to-white p-4 rounded-xl border border-pink-100">
                   <div>
-                    <h3 className="text-xl font-bold text-[#2c2c2c]">Wedsta At-Home Luxury Beauty</h3>
+                    <h3 className="text-xl font-bold text-[#2c2c2c]">SmartShaadi Glam At-Home Luxury Beauty</h3>
                     <p className="text-xs text-[#666] mt-1">
                       Certified bridal stylists &amp; makeup artists with sanitized luxury vanity kits at your home or wedding venue.
                     </p>
@@ -195,7 +215,7 @@ export default function WmgInhouseServicesModal({
                     type="submit"
                     className="w-full bg-[#e72e77] hover:bg-[#d11f67] text-white font-bold text-sm py-3 rounded-lg transition shadow-md"
                   >
-                    Book Wedsta Makeup Consultation
+                    Book SmartShaadi Glam Makeup Consultation
                   </button>
                 </form>
               </div>

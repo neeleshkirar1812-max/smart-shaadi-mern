@@ -31,6 +31,13 @@ export const POPULAR_CITIES = [
     tag: 'Royal Heritage'
   },
   {
+    name: 'Udaipur',
+    subtitle: 'Lake Pichola Palaces & Royal Vivah',
+    count: '780+ Heritage Palaces',
+    image: 'https://image.wedmegood.com/resized/500X/uploads/option_image/368/heritage.jpg',
+    tag: 'Crown Gem'
+  },
+  {
     name: 'Goa',
     subtitle: 'Sun-Kissed Beachfront Mandaps',
     count: '620+ Beach Resorts',

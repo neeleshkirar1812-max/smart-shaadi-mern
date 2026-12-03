@@ -1,6 +1,6 @@
 # Smart Shaadi PowerShell Launcher
 Write-Host "=======================================================================" -ForegroundColor DarkYellow
-Write-Host "         SMART SHAADI & SMARTEVENT KARO - LUXURY MERN PLATFORM          " -ForegroundColor Yellow
+Write-Host "         SMARTSHAADI.COM - LUXURY WEDDING MERN PLATFORM              " -ForegroundColor Yellow
 Write-Host "              Executive All-Faith Wedding Planning Platform            " -ForegroundColor Yellow
 Write-Host "=======================================================================" -ForegroundColor DarkYellow
 Write-Host ""

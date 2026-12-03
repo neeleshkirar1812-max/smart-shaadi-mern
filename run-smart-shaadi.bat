@@ -1,9 +1,9 @@
 @echo off
-TITLE Smart Shaadi & SmartEvent Karo - Launcher
+TITLE SmartShaadi.com - Launcher
 COLOR 0E
 
 echo =======================================================================
-echo          SMART SHAADI ^& SMARTEVENT KARO - LUXURY MERN PLATFORM
+echo          SMARTSHAADI.COM - LUXURY WEDDING MERN PLATFORM
 echo               Executive All-Faith Wedding Planning Platform
 echo =======================================================================
 echo.

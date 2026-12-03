@@ -15,6 +15,7 @@ import { VERBATIM_REAL_WEDDINGS } from './WmgRealWeddings.jsx';
 export default function WmgRealWeddingsPage({
   selectedCity,
   onSelectVendor,
+  onNavigateHome,
   showToast
 }) {
   const [selectedCityFilter, setSelectedCityFilter] = useState('All');
@@ -35,7 +36,7 @@ export default function WmgRealWeddingsPage({
         
         {/* Breadcrumb Navigation */}
         <div className="text-[12px] text-gray-500 mb-4 flex items-center space-x-1.5 font-medium">
-          <span className="hover:text-[#e72e77] cursor-pointer">Home</span>
+          <button onClick={() => onNavigateHome?.()} className="hover:text-[#e72e77] cursor-pointer">Home</button>
           <span>›</span>
           <span className="text-gray-900 font-bold">Real Wedding Stories</span>
           {selectedCityFilter !== 'All' && (

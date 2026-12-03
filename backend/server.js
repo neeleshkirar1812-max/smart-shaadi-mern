@@ -14,6 +14,9 @@ import boardRoutes from "./routes/boards.js";
 import guestRoutes from "./routes/guests.js";
 import aiRoutes from "./routes/ai.js";
 import featureRoutes from "./routes/features.js";
+import communityRoutes from "./routes/community.js";
+import adminRoutes from "./routes/admin.js";
+import { ensureMongoSeeded } from "./data/dbHelper.js";
 
 dotenv.config();
 
@@ -29,11 +32,14 @@ app.use(cors({
   origin: true,
   credentials: true
 }));
-app.use(express.json());
+app.use(express.json({ limit: "5mb" }));
 
 // Attempt MongoDB connection, but gracefully continue with in-memory persistence if offline
 mongoose.connect(MONGODB_URI, { serverSelectionTimeoutMS: 2000 })
-  .then(() => console.log("✨ [MongoDB] Connected successfully to:", MONGODB_URI))
+  .then(async () => {
+    console.log("✨ [MongoDB] Connected successfully to:", MONGODB_URI);
+    await ensureMongoSeeded();
+  })
   .catch((err) => {
     console.warn("⚠️ [MongoDB] Local Mongo not detected, switching to High-Speed In-Memory Data Store (Zero setup required!).", err.message);
   });
@@ -42,7 +48,7 @@ mongoose.connect(MONGODB_URI, { serverSelectionTimeoutMS: 2000 })
 app.get("/api/health", (req, res) => {
   res.json({
     status: "ok",
-    app: "Smart Shaadi & SmartEvent Karo MERN Backend",
+    app: "SmartShaadi.com MERN Backend",
     version: "2.0.0",
     time: new Date().toISOString()
   });
@@ -57,6 +63,8 @@ app.use("/api/boards", boardRoutes);
 app.use("/api/guests", guestRoutes);
 app.use("/api/ai", aiRoutes);
 app.use("/api", featureRoutes);
+app.use("/api", communityRoutes);
+app.use("/api/admin", adminRoutes);
 
 // Production Static Serving for Frontend (Render & Cloud Deployments)
 const distPath = path.join(__dirname, "../frontend/dist");

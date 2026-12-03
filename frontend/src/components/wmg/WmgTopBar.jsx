@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Heart, Search, Check, MapPin } from 'lucide-react';
+import { Heart, Search, Check, MapPin, Menu, X } from 'lucide-react';
 
 export const TOP_CITIES_LIST = [
   'All Cities',
@@ -74,13 +74,45 @@ export default function WmgTopBar({
   onScrollToSection,
   onOpenWriteReview,
   onOpenDownloadApp,
-  onOpenGenie
+  onOpenGenie,
+  onSelectVendorCategory,
+  onSelectPhotoCategory
 }) {
   const [cityDropdownOpen, setCityDropdownOpen] = useState(false);
   const [citySearchQuery, setCitySearchQuery] = useState('');
   const [vendorsMenuOpen, setVendorsMenuOpen] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const cityRef = useRef(null);
   const vendorsRef = useRef(null);
+
+  const navigateAndClose = (viewName) => {
+    setView(viewName);
+    setVendorsMenuOpen(false);
+    setMobileMenuOpen(false);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const openVendorCat = (cat = 'All Categories') => {
+    if (onSelectVendorCategory) {
+      onSelectVendorCategory(cat);
+    } else {
+      setView('vendors');
+    }
+    setVendorsMenuOpen(false);
+    setMobileMenuOpen(false);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const openPhotoCat = (catId = 'all') => {
+    if (onSelectPhotoCategory) {
+      onSelectPhotoCategory(catId);
+    } else {
+      setView('photos-gallery');
+    }
+    setVendorsMenuOpen(false);
+    setMobileMenuOpen(false);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   useEffect(() => {
     function handleClickOutside(e) {
@@ -268,7 +300,7 @@ export default function WmgTopBar({
           {/* Center & Right Navigation Links with Full Mega-Menu */}
           <nav className="hidden lg:flex items-center space-x-1 h-full">
             <button 
-              onClick={() => setView('venues')}
+              onClick={() => navigateAndClose('venues')}
               className={`h-full px-3.5 flex items-center text-[14px] font-semibold transition ${
                 currentView === 'venues' ? 'bg-[#b81857] text-white shadow-inner border-b-2 border-white' : 'hover:bg-[#d11f67]'
               }`}
@@ -284,7 +316,7 @@ export default function WmgTopBar({
               onMouseLeave={() => setVendorsMenuOpen(false)}
             >
               <button 
-                onClick={() => setView('vendors')}
+                onClick={() => openVendorCat('All Categories')}
                 className={`h-full px-3.5 flex items-center text-[14px] font-semibold transition text-white ${
                   currentView === 'vendors' ? 'bg-[#b81857] shadow-inner border-b-2 border-white' : 'bg-[#d11f67] hover:bg-[#b81857]'
                 }`}
@@ -299,29 +331,29 @@ export default function WmgTopBar({
                   <div className="space-y-4">
                     <div>
                       <span className="font-bold text-[#e72e77] text-[14px] block mb-1">Photographers</span>
-                      <button onClick={() => { setView('vendors'); setVendorsMenuOpen(false); }} className="text-[#555] hover:text-[#e72e77] block py-0.5 text-left w-full font-medium">Photographers</button>
+                      <button onClick={() => openVendorCat('Photographers')} className="text-[#555] hover:text-[#e72e77] block py-0.5 text-left w-full font-medium">Photographers</button>
                     </div>
                     <div>
                       <span className="font-bold text-[#e72e77] text-[14px] block mb-1">Makeup</span>
-                      <button onClick={() => { setView('vendors'); setVendorsMenuOpen(false); }} className="text-[#555] hover:text-[#e72e77] block py-0.5 text-left w-full font-medium">Bridal Makeup Artists</button>
-                      <button onClick={() => { setView('vendors'); setVendorsMenuOpen(false); }} className="text-[#555] hover:text-[#e72e77] flex items-center py-0.5 text-left w-full font-medium">
+                      <button onClick={() => openVendorCat('Bridal Makeup')} className="text-[#555] hover:text-[#e72e77] block py-0.5 text-left w-full font-medium">Bridal Makeup Artists</button>
+                      <button onClick={() => openVendorCat('Bridal Makeup')} className="text-[#555] hover:text-[#e72e77] flex items-center py-0.5 text-left w-full font-medium">
                         Family Makeup <span className="wmg-service-tag">SMARTSHAADI.COM</span>
                       </button>
                     </div>
                     <div>
                       <span className="font-bold text-[#e72e77] text-[14px] block mb-1">Planning &amp; Decor</span>
-                      <button onClick={() => { setView('vendors'); setVendorsMenuOpen(false); }} className="text-[#555] hover:text-[#e72e77] block py-0.5 text-left w-full font-medium">Wedding Planners</button>
-                      <button onClick={() => { setView('vendors'); setVendorsMenuOpen(false); }} className="text-[#555] hover:text-[#e72e77] block py-0.5 text-left w-full font-medium">Decorators</button>
+                      <button onClick={() => openVendorCat('Planning & Decor')} className="text-[#555] hover:text-[#e72e77] block py-0.5 text-left w-full font-medium">Wedding Planners</button>
+                      <button onClick={() => openVendorCat('Planning & Decor')} className="text-[#555] hover:text-[#e72e77] block py-0.5 text-left w-full font-medium">Decorators</button>
                     </div>
                     <div>
                       <span className="font-bold text-[#e72e77] text-[14px] block mb-1">Virtual Planning</span>
-                      <button onClick={() => { setView('genie-page'); setVendorsMenuOpen(false); }} className="text-[#555] hover:text-[#e72e77] flex items-center py-0.5 text-left w-full font-medium">
+                      <button onClick={() => navigateAndClose('genie-page')} className="text-[#555] hover:text-[#e72e77] flex items-center py-0.5 text-left w-full font-medium">
                         Virtual Planning <span className="wmg-service-tag">SMARTSHAADI.COM</span>
                       </button>
                     </div>
                     <div>
                       <span className="font-bold text-[#e72e77] text-[14px] block mb-1">Mehndi</span>
-                      <button onClick={() => { setView('vendors'); setVendorsMenuOpen(false); }} className="text-[#555] hover:text-[#e72e77] block py-0.5 text-left w-full font-medium">Mehendi Artists</button>
+                      <button onClick={() => openVendorCat('Mehndi Artists')} className="text-[#555] hover:text-[#e72e77] block py-0.5 text-left w-full font-medium">Mehendi Artists</button>
                     </div>
                   </div>
 
@@ -329,24 +361,24 @@ export default function WmgTopBar({
                   <div className="space-y-4">
                     <div>
                       <span className="font-bold text-[#e72e77] text-[14px] block mb-1">Music &amp; Dance</span>
-                      <button onClick={() => { setView('vendors'); setVendorsMenuOpen(false); }} className="text-[#555] hover:text-[#e72e77] block py-0.5 text-left w-full font-medium">DJs</button>
-                      <button onClick={() => { setView('vendors'); setVendorsMenuOpen(false); }} className="text-[#555] hover:text-[#e72e77] block py-0.5 text-left w-full font-medium">Sangeet Choreographer</button>
-                      <button onClick={() => { setView('vendors'); setVendorsMenuOpen(false); }} className="text-[#555] hover:text-[#e72e77] block py-0.5 text-left w-full font-medium">Wedding Entertainment</button>
+                      <button onClick={() => openVendorCat('Music & Dance')} className="text-[#555] hover:text-[#e72e77] block py-0.5 text-left w-full font-medium">DJs</button>
+                      <button onClick={() => openVendorCat('Music & Dance')} className="text-[#555] hover:text-[#e72e77] block py-0.5 text-left w-full font-medium">Sangeet Choreographer</button>
+                      <button onClick={() => openVendorCat('Music & Dance')} className="text-[#555] hover:text-[#e72e77] block py-0.5 text-left w-full font-medium">Wedding Entertainment</button>
                     </div>
                     <div>
                       <span className="font-bold text-[#e72e77] text-[14px] block mb-1">Invites &amp; Gifts</span>
-                      <button onClick={() => { setView('e-invites-page'); setVendorsMenuOpen(false); }} className="text-[#555] hover:text-[#e72e77] block py-0.5 text-left w-full font-medium">Invitations</button>
-                      <button onClick={() => { setView('vendors'); setVendorsMenuOpen(false); }} className="text-[#555] hover:text-[#e72e77] block py-0.5 text-left w-full font-medium">Favors &amp; Gifting</button>
-                      <button onClick={() => { setView('vendors'); setVendorsMenuOpen(false); }} className="text-[#555] hover:text-[#e72e77] block py-0.5 text-left w-full font-medium">Trousseau Packing</button>
-                      <button onClick={() => { setView('e-invites-page'); setVendorsMenuOpen(false); }} className="text-[#e72e77] font-bold block pt-1 hover:underline text-[12px] text-left w-full">View All Invites &amp; Gifts</button>
+                      <button onClick={() => openVendorCat('Invitations')} className="text-[#555] hover:text-[#e72e77] block py-0.5 text-left w-full font-medium">Invitations</button>
+                      <button onClick={() => openVendorCat('Invitations')} className="text-[#555] hover:text-[#e72e77] block py-0.5 text-left w-full font-medium">Favors &amp; Gifting</button>
+                      <button onClick={() => openVendorCat('Invitations')} className="text-[#555] hover:text-[#e72e77] block py-0.5 text-left w-full font-medium">Trousseau Packing</button>
+                      <button onClick={() => navigateAndClose('e-invites-page')} className="text-[#e72e77] font-bold block pt-1 hover:underline text-[12px] text-left w-full">Open Digital E-Invites →</button>
                     </div>
                     <div>
                       <span className="font-bold text-[#e72e77] text-[14px] block mb-1">Food</span>
-                      <button onClick={() => { setView('vendors'); setVendorsMenuOpen(false); }} className="text-[#555] hover:text-[#e72e77] block py-0.5 text-left w-full font-medium">Catering Services</button>
-                      <button onClick={() => { setView('vendors'); setVendorsMenuOpen(false); }} className="text-[#555] hover:text-[#e72e77] block py-0.5 text-left w-full font-medium">Cake</button>
-                      <button onClick={() => { setView('vendors'); setVendorsMenuOpen(false); }} className="text-[#555] hover:text-[#e72e77] block py-0.5 text-left w-full font-medium">Chaat &amp; Food Stalls</button>
-                      <button onClick={() => { setView('vendors'); setVendorsMenuOpen(false); }} className="text-[#555] hover:text-[#e72e77] block py-0.5 text-left w-full font-medium">Bartenders</button>
-                      <button onClick={() => { setView('vendors'); setVendorsMenuOpen(false); }} className="text-[#e72e77] font-bold block pt-1 hover:underline text-[12px] text-left w-full">View All Food</button>
+                      <button onClick={() => openVendorCat('Catering Services')} className="text-[#555] hover:text-[#e72e77] block py-0.5 text-left w-full font-medium">Catering Services</button>
+                      <button onClick={() => openVendorCat('Catering Services')} className="text-[#555] hover:text-[#e72e77] block py-0.5 text-left w-full font-medium">Cake</button>
+                      <button onClick={() => openVendorCat('Catering Services')} className="text-[#555] hover:text-[#e72e77] block py-0.5 text-left w-full font-medium">Chaat &amp; Food Stalls</button>
+                      <button onClick={() => openVendorCat('Catering Services')} className="text-[#555] hover:text-[#e72e77] block py-0.5 text-left w-full font-medium">Bartenders</button>
+                      <button onClick={() => openVendorCat('Catering Services')} className="text-[#e72e77] font-bold block pt-1 hover:underline text-[12px] text-left w-full">View All Food</button>
                     </div>
                   </div>
 
@@ -354,24 +386,24 @@ export default function WmgTopBar({
                   <div className="space-y-4">
                     <div>
                       <span className="font-bold text-[#e72e77] text-[14px] block mb-1">Pre Wedding Shoot</span>
-                      <button onClick={() => { setView('photos-gallery'); setVendorsMenuOpen(false); }} className="text-[#555] hover:text-[#e72e77] block py-0.5 text-left w-full font-medium">Pre Wedding Shoot Locations</button>
-                      <button onClick={() => { setView('vendors'); setVendorsMenuOpen(false); }} className="text-[#555] hover:text-[#e72e77] block py-0.5 text-left w-full font-medium">Pre Wedding Photographers</button>
+                      <button onClick={() => openPhotoCat('prewedding')} className="text-[#555] hover:text-[#e72e77] block py-0.5 text-left w-full font-medium">Pre Wedding Shoot Locations</button>
+                      <button onClick={() => openVendorCat('Photographers')} className="text-[#555] hover:text-[#e72e77] block py-0.5 text-left w-full font-medium">Pre Wedding Photographers</button>
                     </div>
                     <div>
                       <span className="font-bold text-[#e72e77] text-[14px] block mb-1">Bridal Wear</span>
-                      <button onClick={() => { setView('photos-gallery'); setVendorsMenuOpen(false); }} className="text-[#555] hover:text-[#e72e77] block py-0.5 text-left w-full font-medium">Bridal Lehengas</button>
-                      <button onClick={() => { setView('photos-gallery'); setVendorsMenuOpen(false); }} className="text-[#555] hover:text-[#e72e77] block py-0.5 text-left w-full font-medium">Kanjeevaram / Silk Sarees</button>
-                      <button onClick={() => { setView('vendors'); setVendorsMenuOpen(false); }} className="text-[#555] hover:text-[#e72e77] block py-0.5 text-left w-full font-medium">Cocktail Gowns</button>
-                      <button onClick={() => { setView('vendors'); setVendorsMenuOpen(false); }} className="text-[#555] hover:text-[#e72e77] block py-0.5 text-left w-full font-medium">Trousseau Sarees</button>
-                      <button onClick={() => { setView('vendors'); setVendorsMenuOpen(false); }} className="text-[#555] hover:text-[#e72e77] block py-0.5 text-left w-full font-medium">Bridal Lehenga on Rent</button>
-                      <button onClick={() => { setView('photos-gallery'); setVendorsMenuOpen(false); }} className="text-[#e72e77] font-bold block pt-1 hover:underline text-[12px] text-left w-full">View All Bridal Wear</button>
+                      <button onClick={() => openVendorCat('Bridal Wear')} className="text-[#555] hover:text-[#e72e77] block py-0.5 text-left w-full font-medium">Bridal Lehengas</button>
+                      <button onClick={() => openPhotoCat('sarees')} className="text-[#555] hover:text-[#e72e77] block py-0.5 text-left w-full font-medium">Kanjeevaram / Silk Sarees</button>
+                      <button onClick={() => openVendorCat('Bridal Wear')} className="text-[#555] hover:text-[#e72e77] block py-0.5 text-left w-full font-medium">Cocktail Gowns</button>
+                      <button onClick={() => openVendorCat('Bridal Wear')} className="text-[#555] hover:text-[#e72e77] block py-0.5 text-left w-full font-medium">Trousseau Sarees</button>
+                      <button onClick={() => openVendorCat('Bridal Wear')} className="text-[#555] hover:text-[#e72e77] block py-0.5 text-left w-full font-medium">Bridal Lehenga on Rent</button>
+                      <button onClick={() => openVendorCat('Bridal Wear')} className="text-[#e72e77] font-bold block pt-1 hover:underline text-[12px] text-left w-full">View All Bridal Wear</button>
                     </div>
                     <div>
                       <span className="font-bold text-[#e72e77] text-[14px] block mb-1">Groom Wear</span>
-                      <button onClick={() => { setView('vendors'); setVendorsMenuOpen(false); }} className="text-[#555] hover:text-[#e72e77] block py-0.5 text-left w-full font-medium">Sherwani</button>
-                      <button onClick={() => { setView('vendors'); setVendorsMenuOpen(false); }} className="text-[#555] hover:text-[#e72e77] block py-0.5 text-left w-full font-medium">Wedding Suits / Tuxes</button>
-                      <button onClick={() => { setView('vendors'); setVendorsMenuOpen(false); }} className="text-[#555] hover:text-[#e72e77] block py-0.5 text-left w-full font-medium">Sherwani On Rent</button>
-                      <button onClick={() => { setView('vendors'); setVendorsMenuOpen(false); }} className="text-[#e72e77] font-bold block pt-1 hover:underline text-[12px] text-left w-full">View All Groom Wear</button>
+                      <button onClick={() => openVendorCat('Groom Wear')} className="text-[#555] hover:text-[#e72e77] block py-0.5 text-left w-full font-medium">Sherwani</button>
+                      <button onClick={() => openVendorCat('Groom Wear')} className="text-[#555] hover:text-[#e72e77] block py-0.5 text-left w-full font-medium">Wedding Suits / Tuxes</button>
+                      <button onClick={() => openVendorCat('Groom Wear')} className="text-[#555] hover:text-[#e72e77] block py-0.5 text-left w-full font-medium">Sherwani On Rent</button>
+                      <button onClick={() => openVendorCat('Groom Wear')} className="text-[#e72e77] font-bold block pt-1 hover:underline text-[12px] text-left w-full">View All Groom Wear</button>
                     </div>
                   </div>
 
@@ -379,18 +411,18 @@ export default function WmgTopBar({
                   <div className="space-y-4">
                     <div>
                       <span className="font-bold text-[#e72e77] text-[14px] block mb-1">Jewellery &amp; Accessories</span>
-                      <button onClick={() => { setView('vendors'); setVendorsMenuOpen(false); }} className="text-[#555] hover:text-[#e72e77] block py-0.5 text-left w-full font-medium">Jewellery</button>
-                      <button onClick={() => { setView('vendors'); setVendorsMenuOpen(false); }} className="text-[#555] hover:text-[#e72e77] block py-0.5 text-left w-full font-medium">Flower Jewellery</button>
-                      <button onClick={() => { setView('vendors'); setVendorsMenuOpen(false); }} className="text-[#555] hover:text-[#e72e77] block py-0.5 text-left w-full font-medium">Jewellery On Rent</button>
-                      <button onClick={() => { setView('vendors'); setVendorsMenuOpen(false); }} className="text-[#e72e77] font-bold block pt-1 hover:underline text-[12px] text-left w-full">View All Jewellery</button>
+                      <button onClick={() => openVendorCat('Jewellery')} className="text-[#555] hover:text-[#e72e77] block py-0.5 text-left w-full font-medium">Jewellery</button>
+                      <button onClick={() => openVendorCat('Jewellery')} className="text-[#555] hover:text-[#e72e77] block py-0.5 text-left w-full font-medium">Flower Jewellery</button>
+                      <button onClick={() => openVendorCat('Jewellery')} className="text-[#555] hover:text-[#e72e77] block py-0.5 text-left w-full font-medium">Jewellery On Rent</button>
+                      <button onClick={() => openVendorCat('Jewellery')} className="text-[#e72e77] font-bold block pt-1 hover:underline text-[12px] text-left w-full">View All Jewellery</button>
                     </div>
                     <div>
                       <span className="font-bold text-[#e72e77] text-[14px] block mb-1">Pandits</span>
-                      <button onClick={() => { setView('vendors'); setVendorsMenuOpen(false); }} className="text-[#555] hover:text-[#e72e77] block py-0.5 text-left w-full font-medium">Wedding Pandits</button>
+                      <button onClick={() => openVendorCat('Pandits')} className="text-[#555] hover:text-[#e72e77] block py-0.5 text-left w-full font-medium">Wedding Pandits &amp; Officiants</button>
                     </div>
                     <div>
                       <span className="font-bold text-[#e72e77] text-[14px] block mb-1">Bridal Grooming</span>
-                      <button onClick={() => { setView('genie-page'); setVendorsMenuOpen(false); }} className="text-[#555] hover:text-[#e72e77] block py-0.5 text-left w-full font-medium">Beauty and Wellness</button>
+                      <button onClick={() => navigateAndClose('genie-page')} className="text-[#555] hover:text-[#e72e77] block py-0.5 text-left w-full font-medium">Beauty and Wellness</button>
                     </div>
                   </div>
                 </div>
@@ -398,7 +430,7 @@ export default function WmgTopBar({
             </div>
 
             <button 
-              onClick={() => setView('photos-gallery')}
+              onClick={() => openPhotoCat('all')}
               className={`h-full px-3.5 flex items-center text-[14px] font-semibold transition ${
                 currentView === 'photos-gallery' ? 'bg-[#b81857] text-white shadow-inner border-b-2 border-white' : 'hover:bg-[#d11f67]'
               }`}
@@ -407,7 +439,7 @@ export default function WmgTopBar({
             </button>
 
             <button 
-              onClick={() => setView('real-weddings-page')}
+              onClick={() => navigateAndClose('real-weddings-page')}
               className={`h-full px-3.5 flex items-center text-[14px] font-semibold transition ${
                 currentView === 'real-weddings-page' ? 'bg-[#b81857] text-white shadow-inner border-b-2 border-white' : 'hover:bg-[#d11f67]'
               }`}
@@ -416,7 +448,7 @@ export default function WmgTopBar({
             </button>
 
             <button 
-              onClick={() => setView('blog-page')}
+              onClick={() => navigateAndClose('blog-page')}
               className={`h-full px-3.5 flex items-center text-[14px] font-semibold transition ${
                 currentView === 'blog-page' ? 'bg-[#b81857] text-white shadow-inner border-b-2 border-white' : 'hover:bg-[#d11f67]'
               }`}
@@ -425,7 +457,7 @@ export default function WmgTopBar({
             </button>
 
             <button 
-              onClick={() => setView('e-invites-page')}
+              onClick={() => navigateAndClose('e-invites-page')}
               className={`h-full px-3.5 flex items-center text-[14px] font-semibold transition ${
                 currentView === 'e-invites-page' ? 'bg-[#b81857] text-white shadow-inner border-b-2 border-white' : 'hover:bg-[#d11f67]'
               }`}
@@ -434,7 +466,7 @@ export default function WmgTopBar({
             </button>
 
             <button 
-              onClick={() => setView('genie-page')}
+              onClick={() => navigateAndClose('genie-page')}
               className={`h-full px-3.5 flex items-center text-[14px] font-semibold transition space-x-1 ${
                 currentView === 'genie-page' ? 'bg-[#b81857] text-white shadow-inner border-b-2 border-white' : 'hover:bg-[#d11f67]'
               }`}
@@ -470,29 +502,62 @@ export default function WmgTopBar({
             {!user ? (
               <button 
                 onClick={() => onOpenAuth('couple')}
-                className="bg-white text-[#e72e77] hover:bg-pink-50 font-bold text-[13px] px-5 py-2 rounded-full transition shadow-sm"
+                className="bg-white text-[#e72e77] hover:bg-pink-50 font-bold text-[12px] sm:text-[13px] px-3.5 sm:px-5 py-1.5 sm:py-2 rounded-full transition shadow-sm"
               >
                 Log In
               </button>
             ) : (
               <div className="flex items-center gap-2">
                 <button
-                  onClick={() => setView(user.role === 'couple' ? 'planner' : user.role === 'vendor' ? 'vendor-portal' : 'admin')}
+                  onClick={() => navigateAndClose(user.role === 'couple' ? 'planner' : user.role === 'vendor' ? 'vendor-portal' : 'admin')}
                   className="bg-white text-[#e72e77] font-bold text-xs px-3 py-1.5 rounded-full"
                 >
                   {user.name.split(' ')[0]}
                 </button>
                 <button
                   onClick={onLogout}
-                  className="text-white hover:text-pink-200 text-xs font-semibold"
+                  className="text-white hover:text-pink-200 text-xs font-semibold hidden sm:inline"
                 >
                   Sign Out
                 </button>
               </div>
             )}
+
+            {/* Mobile Hamburger Button */}
+            <button
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className="lg:hidden w-9 h-9 rounded-full hover:bg-[#d11f67] flex items-center justify-center transition text-white"
+              aria-label="Toggle Navigation Menu"
+            >
+              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            </button>
           </div>
 
         </div>
+
+        {/* Mobile & Tablet Navigation Drawer */}
+        {mobileMenuOpen && (
+          <div className="lg:hidden bg-white text-[#2c2c2c] border-t border-pink-200 shadow-2xl px-4 py-4 space-y-3 animate-in fade-in">
+            <div className="grid grid-cols-2 gap-2">
+              <button onClick={() => navigateAndClose('venues')} className={`p-2.5 rounded-xl text-xs font-bold text-left border ${currentView === 'venues' ? 'bg-pink-50 border-[#e72e77] text-[#e72e77]' : 'bg-[#FAF8F5] border-gray-200'}`}>🏰 Venues</button>
+              <button onClick={() => openVendorCat('All Categories')} className={`p-2.5 rounded-xl text-xs font-bold text-left border ${currentView === 'vendors' ? 'bg-pink-50 border-[#e72e77] text-[#e72e77]' : 'bg-[#FAF8F5] border-gray-200'}`}>✨ Vendors</button>
+              <button onClick={() => openPhotoCat('all')} className={`p-2.5 rounded-xl text-xs font-bold text-left border ${currentView === 'photos-gallery' ? 'bg-pink-50 border-[#e72e77] text-[#e72e77]' : 'bg-[#FAF8F5] border-gray-200'}`}>📸 Photos</button>
+              <button onClick={() => navigateAndClose('real-weddings-page')} className={`p-2.5 rounded-xl text-xs font-bold text-left border ${currentView === 'real-weddings-page' ? 'bg-pink-50 border-[#e72e77] text-[#e72e77]' : 'bg-[#FAF8F5] border-gray-200'}`}>💍 Real Weddings</button>
+              <button onClick={() => navigateAndClose('blog-page')} className={`p-2.5 rounded-xl text-xs font-bold text-left border ${currentView === 'blog-page' ? 'bg-pink-50 border-[#e72e77] text-[#e72e77]' : 'bg-[#FAF8F5] border-gray-200'}`}>📝 Blog</button>
+              <button onClick={() => navigateAndClose('e-invites-page')} className={`p-2.5 rounded-xl text-xs font-bold text-left border ${currentView === 'e-invites-page' ? 'bg-pink-50 border-[#e72e77] text-[#e72e77]' : 'bg-[#FAF8F5] border-gray-200'}`}>💌 E-Invites</button>
+            </div>
+            <button onClick={() => navigateAndClose('genie-page')} className="w-full p-3 rounded-xl bg-gradient-to-r from-[#e72e77] to-[#b81857] text-white text-xs font-bold flex items-center justify-between">
+              <span>👑 SmartShaadi.com Free Genie Concierge</span>
+              <span className="bg-white text-[#e72e77] text-[9px] px-1.5 py-0.5 rounded uppercase">NEW</span>
+            </button>
+            <div className="pt-2 border-t border-gray-100 flex flex-wrap gap-3 text-xs font-semibold text-[#555]">
+              <button onClick={() => { setMobileMenuOpen(false); onOpenWriteReview?.(); }} className="hover:text-[#e72e77]">✍️ Write A Review</button>
+              <button onClick={() => { setMobileMenuOpen(false); onOpenDownloadApp?.(); }} className="hover:text-[#e72e77]">📲 Download App</button>
+              <button onClick={() => { setMobileMenuOpen(false); onOpenAuth?.('vendor'); }} className="hover:text-[#e72e77]">🏪 Vendor Login</button>
+              {user && <button onClick={() => { setMobileMenuOpen(false); onLogout?.(); }} className="text-rose-600 font-bold">Sign Out</button>}
+            </div>
+          </div>
+        )}
       </header>
     </>
   );

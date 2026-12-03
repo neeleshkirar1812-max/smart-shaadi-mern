@@ -31,10 +31,12 @@ export default function VendorMarketplace({
     "Venue",
     "Pandit / Officiant",
     "Photographer",
+    "Makeup Artist",
     "Caterer",
     "Decorator",
     "Mehndi Artist",
     "Bridal Wear",
+    "Invitations",
     "DJ / Music"
   ];
 

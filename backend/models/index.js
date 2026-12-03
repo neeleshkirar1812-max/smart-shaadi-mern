@@ -36,8 +36,7 @@ export const VendorSchema = new mongoose.Schema({
   name: { type: String, required: true, trim: true },
   category: { 
     type: String, 
-    required: true,
-    enum: ["Venue", "Pandit / Officiant", "Catering", "Photography", "Decor", "Music", "Attire", "Makeup"] 
+    required: true
   },
   faith: { type: String, default: "All Traditions" },
   city: { type: String, required: true },
@@ -141,9 +140,9 @@ export const GuestSchema = new mongoose.Schema({
   name: { type: String, required: true, trim: true },
   phone: { type: String, default: "" },
   email: { type: String, default: "" },
+  group: { type: String, default: "Bride Side" },
   side: { 
     type: String, 
-    enum: ["Ladkewale (Groom's Clan)", "Ladkiwale (Bride's Clan)", "Mutual / Friends", "Groom Side", "Bride Side", "Common Friends", "VIP Guests"], 
     default: "Ladkiwale (Bride's Clan)" 
   },
   relation: { type: String, default: "Family Relative" },
@@ -152,26 +151,19 @@ export const GuestSchema = new mongoose.Schema({
     enum: ["Confirmed", "Pending", "Declined"], 
     default: "Pending" 
   },
+  diet: { type: String, default: "Vegetarian" },
   dietary: { 
     type: String, 
-    enum: [
-      "Pure Jain Chauvihar", 
-      "Satvik Vaishnav", 
-      "Halal Certified", 
-      "Global Gourmet", 
-      "Vegetarian", 
-      "Jain", 
-      "Non-Vegetarian", 
-      "Vegan"
-    ], 
     default: "Pure Jain Chauvihar" 
   },
+  plusOnes: { type: Number, default: 0 },
   attendeesCount: { type: Number, default: 2 },
   tableId: { type: String, default: null },
   tableName: { type: String, default: "Unassigned" },
+  hotelRoomAssigned: { type: String, default: "TBD" },
   notes: { type: String, default: "" },
   createdAt: { type: Date, default: Date.now }
-});
+}, { strict: false });
 
 /* -------------------------------------------------------------
  * 6. COLLABORATION BOARD SCHEMA
@@ -187,6 +179,81 @@ export const BoardSchema = new mongoose.Schema({
   notes: [{ id: String, text: String, author: String, createdAt: { type: Date, default: Date.now } }]
 });
 
+/* -------------------------------------------------------------
+ * 7. GUEST INTERACTIVE & COMMUNITY SCHEMAS
+ * ----------------------------------------------------------- */
+export const ReviewSchema = new mongoose.Schema({
+  id: { type: String, unique: true, required: true },
+  vendorName: { type: String, required: true },
+  rating: { type: Number, required: true, min: 1, max: 5 },
+  title: { type: String, default: "" },
+  reviewText: { type: String, required: true },
+  stickers: [{ type: String }],
+  weddingDate: { type: String, default: "" },
+  amountSpent: { type: String, default: "" },
+  authorName: { type: String, default: "Verified Couple" },
+  createdAt: { type: Date, default: Date.now }
+});
+
+export const LeadSchema = new mongoose.Schema({
+  id: { type: String, unique: true, required: true },
+  type: { type: String, enum: ["genie", "inhouse", "newsletter"], default: "genie" },
+  name: { type: String, default: "" },
+  phone: { type: String, default: "" },
+  email: { type: String, default: "" },
+  city: { type: String, default: "Delhi NCR" },
+  weddingDate: { type: String, default: "" },
+  budget: { type: String, default: "" },
+  serviceType: { type: String, default: "" },
+  services: [{ type: String }],
+  createdAt: { type: Date, default: Date.now }
+});
+
+export const ShagunSchema = new mongoose.Schema({
+  id: { type: String, unique: true, required: true },
+  guestName: { type: String, required: true },
+  amount: { type: Number, required: true },
+  blessing: { type: String, default: "" },
+  timestamp: { type: String, default: () => new Date().toISOString() },
+  upiRef: { type: String, default: "" }
+});
+
+export const PhotoSchema = new mongoose.Schema({
+  id: { type: String, unique: true, required: true },
+  guestName: { type: String, required: true },
+  caption: { type: String, default: "" },
+  imageUrl: { type: String, required: true },
+  faceTag: { type: String, default: "Candid Moments" },
+  aiTaggedFaces: [{ type: String }],
+  likes: { type: Number, default: 1 },
+  timestamp: { type: String, default: () => new Date().toISOString() }
+});
+
+export const PlaylistTrackSchema = new mongoose.Schema({
+  id: { type: String, unique: true, required: true },
+  title: { type: String, required: true },
+  artist: { type: String, default: "Bollywood Hit" },
+  category: { type: String, default: "Sangeet" },
+  votes: { type: Number, default: 1 },
+  requestedBy: { type: String, default: "Family Member" }
+});
+
+export const SeatingTableSchema = new mongoose.Schema({
+  id: { type: String, unique: true, required: true },
+  name: { type: String, required: true },
+  capacity: { type: Number, default: 8 },
+  zone: { type: String, default: "Main Pavilion" },
+  guests: [{ type: String }]
+});
+
+export const GovernanceSchema = new mongoose.Schema({
+  key: { type: String, unique: true, default: "singleton" },
+  telemetry: { type: mongoose.Schema.Types.Mixed, default: {} },
+  kycQueue: { type: Array, default: [] },
+  escrowReleases: { type: Array, default: [] },
+  shubhMuhuratCalendar: { type: Array, default: [] }
+});
+
 // Model Exports
 export const User = mongoose.models.User || mongoose.model("User", UserSchema);
 export const Vendor = mongoose.models.Vendor || mongoose.model("Vendor", VendorSchema);
@@ -194,3 +261,10 @@ export const Wedding = mongoose.models.Wedding || mongoose.model("Wedding", Wedd
 export const Booking = mongoose.models.Booking || mongoose.model("Booking", BookingSchema);
 export const Guest = mongoose.models.Guest || mongoose.model("Guest", GuestSchema);
 export const Board = mongoose.models.Board || mongoose.model("Board", BoardSchema);
+export const Review = mongoose.models.Review || mongoose.model("Review", ReviewSchema);
+export const Lead = mongoose.models.Lead || mongoose.model("Lead", LeadSchema);
+export const Shagun = mongoose.models.Shagun || mongoose.model("Shagun", ShagunSchema);
+export const Photo = mongoose.models.Photo || mongoose.model("Photo", PhotoSchema);
+export const PlaylistTrack = mongoose.models.PlaylistTrack || mongoose.model("PlaylistTrack", PlaylistTrackSchema);
+export const SeatingTable = mongoose.models.SeatingTable || mongoose.model("SeatingTable", SeatingTableSchema);
+export const Governance = mongoose.models.Governance || mongoose.model("Governance", GovernanceSchema);
