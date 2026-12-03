@@ -67,7 +67,7 @@ export default function WmgGenieBanner({ showToast }) {
       });
 
       if (showToast) {
-        showToast('WedMeGood Genie Concierge booked! Our senior manager will call you shortly. ✨');
+        showToast('SmartShaadi.com Genie Concierge booked! Our senior manager will call you shortly. ✨');
       }
     }, 600);
   };
@@ -80,7 +80,7 @@ export default function WmgGenieBanner({ showToast }) {
         <div className="mb-8 rounded-2xl overflow-hidden shadow-sm border border-[#E8D8A6]/50">
           <img 
             src="https://image.wedmegood.com/resized/1000X/uploads/Genie_Banner_Web.jpg" 
-            alt="WedMeGood Genie Banner" 
+            alt="SmartShaadi.com Genie Banner" 
             className="w-full h-auto object-cover max-h-52"
           />
         </div>
@@ -91,7 +91,7 @@ export default function WmgGenieBanner({ showToast }) {
           <div className="lg:col-span-7 space-y-5">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E72E77]/10 text-[#E72E77] text-xs font-bold uppercase tracking-wider">
               <Crown className="w-3.5 h-3.5 text-[#D4AF37]" />
-              <span>WedMeGood Genie • Free Concierge Service</span>
+              <span>SmartShaadi.com Genie • Free Concierge Service</span>
             </div>
 
             <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#1A1715] leading-tight">
@@ -102,7 +102,7 @@ export default function WmgGenieBanner({ showToast }) {
             </h2>
 
             <p className="text-sm sm:text-base text-[#6B6866] leading-relaxed">
-              Planning a wedding can be overwhelming. Let our certified Wedsta Genie compare 50+ venues, negotiate the lowest vendor quotes, schedule recce visits, and manage all contracts with zero stress.
+              Planning a wedding can be overwhelming. Let our certified SmartShaadi.com Genie compare 50+ venues, negotiate the lowest vendor quotes, schedule recce visits, and manage all contracts with zero stress.
             </p>
 
             {/* 3 Value Pillars */}
@@ -262,7 +262,7 @@ export default function WmgGenieBanner({ showToast }) {
                       Concierge Lead Confirmed!
                     </h3>
                     <p className="text-xs text-gray-500 mt-1">
-                      Thank you, <span className="font-bold text-[#1A1715]">{formData.name}</span>. A senior Wedsta advisor will call you at <span className="font-bold text-[#E72E77]">+91 {formData.phone}</span> within 15 minutes.
+                      Thank you, <span className="font-bold text-[#1A1715]">{formData.name}</span>. A senior SmartShaadi.com advisor will call you at <span className="font-bold text-[#E72E77]">+91 {formData.phone}</span> within 15 minutes.
                     </p>
                   </div>
                   <div className="p-3 bg-[#FAF8F5] rounded-2xl text-[11px] text-[#6B6866] border border-gray-100">

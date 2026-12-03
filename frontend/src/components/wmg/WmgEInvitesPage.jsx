@@ -80,7 +80,7 @@ export default function WmgEInvitesPage({ showToast }) {
       `📅 Date: ${formData.date} at ${formData.time}\n` +
       `📍 Venue: ${formData.venue}, ${formData.city}\n\n` +
       `RSVP: ${formData.rsvpPhone}\n` +
-      `View our digital couple website & details on WedMeGood.`
+      `View our digital couple website & details on SmartShaadi.com.`
     );
     window.open(`https://api.whatsapp.com/send?text=${inviteText}`, '_blank');
   };
@@ -342,7 +342,7 @@ export default function WmgEInvitesPage({ showToast }) {
             </div>
 
             <p className="text-xs text-gray-400 mt-4 text-center">
-              Generated via WedMeGood E-Invites Studio • 100% Free
+              Generated via SmartShaadi.com E-Invites Studio • 100% Free
             </p>
 
           </div>

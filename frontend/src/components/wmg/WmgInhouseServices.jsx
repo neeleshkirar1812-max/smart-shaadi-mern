@@ -15,7 +15,7 @@ export default function WmgInhouseServices({ onSelectService, onOpenGenie, onOpe
     <section className="py-10 bg-[#faf8f6] border-b border-[#f0f0f0] font-sans">
       <div className="wmg-container">
         <div className="flex items-center justify-between mb-6">
-          <h2 className="text-xl md:text-2xl font-bold text-[#2c2c2c]">WMG Inhouse Services</h2>
+          <h2 className="text-xl md:text-2xl font-bold text-[#2c2c2c]">SmartShaadi.com Inhouse Services</h2>
           <span className="text-[12px] font-bold text-[#e72e77] bg-pink-100 px-2.5 py-1 rounded-full uppercase tracking-wider">
             100% Guaranteed
           </span>
@@ -35,7 +35,7 @@ export default function WmgInhouseServices({ onSelectService, onOpenGenie, onOpe
                 className="w-full h-full object-cover group-hover:scale-105 transition duration-500" 
               />
               <span className="absolute top-3 left-3 bg-[#e72e77] text-white text-[10px] font-bold px-2 py-0.5 rounded tracking-wider uppercase shadow-xs">
-                WMG SERVICE
+                SMARTSHAADI.COM
               </span>
             </div>
             <div className="p-5 flex-1 flex flex-col justify-between">
@@ -44,7 +44,7 @@ export default function WmgInhouseServices({ onSelectService, onOpenGenie, onOpe
                   Wedsta
                 </h3>
                 <p className="text-[13px] text-[#666] mb-4">
-                  WMG At Home, Family Makeup Services by certified beauty artists.
+                  SmartShaadi.com At Home, Family Makeup Services by certified beauty artists.
                 </p>
               </div>
               <button className="text-[#e72e77] font-bold text-[13px] hover:underline flex items-center space-x-1 text-left">
@@ -66,7 +66,7 @@ export default function WmgInhouseServices({ onSelectService, onOpenGenie, onOpe
                 className="w-full h-full object-cover group-hover:scale-105 transition duration-500" 
               />
               <span className="absolute top-3 left-3 bg-[#0070ba] text-white text-[10px] font-bold px-2 py-0.5 rounded tracking-wider uppercase shadow-xs">
-                WMG SERVICE
+                SMARTSHAADI.COM
               </span>
             </div>
             <div className="p-5 flex-1 flex flex-col justify-between">
@@ -97,7 +97,7 @@ export default function WmgInhouseServices({ onSelectService, onOpenGenie, onOpe
                 className="w-full h-full object-cover group-hover:scale-105 transition duration-500" 
               />
               <span className="absolute top-3 left-3 bg-[#b38600] text-white text-[10px] font-bold px-2 py-0.5 rounded tracking-wider uppercase shadow-xs">
-                WMG SERVICE
+                SMARTSHAADI.COM
               </span>
             </div>
             <div className="p-5 flex-1 flex flex-col justify-between">

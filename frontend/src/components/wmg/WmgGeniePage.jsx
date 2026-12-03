@@ -21,12 +21,12 @@ import confetti from 'canvas-confetti';
 
 export const GENIE_FAQS = [
   {
-    q: "Is WedMeGood Genie really 100% free for couples?",
-    a: "Yes! WedMeGood Genie is completely free for couples. There are no hidden consultation fees, retainers, or booking commissions charged to you. Our goal is to ensure you get the best verified wedding vendors and venues at the lowest price."
+    q: "Is SmartShaadi.com Genie really 100% free for couples?",
+    a: "Yes! SmartShaadi.com Genie is completely free for couples. There are no hidden consultation fees, retainers, or booking commissions charged to you. Our goal is to ensure you get the best verified wedding vendors and venues at the lowest price."
   },
   {
     q: "How does Genie get lower prices than what I can negotiate myself?",
-    a: "Because WedMeGood brings thousands of weddings to venues and vendors every year, our senior managers have pre-negotiated wholesale rates and priority dates that individual couples cannot access on their own."
+    a: "Because SmartShaadi.com brings thousands of weddings to venues and vendors every year, our senior managers have pre-negotiated wholesale rates and priority dates that individual couples cannot access on their own."
   },
   {
     q: "What vendors does Genie help me book?",
@@ -78,7 +78,7 @@ export default function WmgGeniePage({ showToast }) {
         origin: { y: 0.6 }
       });
       if (showToast) {
-        showToast('WedMeGood Genie Concierge booked! Your advisor will call shortly. ✨');
+        showToast('SmartShaadi.com Genie Concierge booked! Your advisor will call shortly. ✨');
       }
     }, 600);
   };
@@ -91,14 +91,14 @@ export default function WmgGeniePage({ showToast }) {
         <div className="text-[12px] text-gray-500 mb-4 flex items-center space-x-1.5 font-medium">
           <span className="hover:text-[#e72e77] cursor-pointer">Home</span>
           <span>›</span>
-          <span className="text-gray-900 font-bold">WedMeGood Genie Concierge</span>
+          <span className="text-gray-900 font-bold">SmartShaadi.com Genie Concierge</span>
         </div>
 
         {/* Hero Official Web Banner */}
         <div className="rounded-3xl overflow-hidden shadow-lg border border-gray-200 mb-10 bg-white">
           <img
             src="https://image.wedmegood.com/resized/1000X/uploads/Genie_Banner_Web.jpg"
-            alt="WedMeGood Genie"
+            alt="SmartShaadi.com Genie"
             className="w-full h-auto object-cover max-h-72"
           />
         </div>
@@ -110,7 +110,7 @@ export default function WmgGeniePage({ showToast }) {
           <div className="lg:col-span-7 space-y-6">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E72E77]/10 text-[#E72E77] text-xs font-bold uppercase tracking-wider">
               <Crown className="w-3.5 h-3.5 text-[#D4AF37]" />
-              <span>WedMeGood Genie • Free Personal Wedding Manager</span>
+              <span>SmartShaadi.com Genie • Free Personal Wedding Manager</span>
             </div>
 
             <h1 className="font-serif text-3xl sm:text-5xl font-bold text-[#1A1715] leading-tight">
@@ -121,7 +121,7 @@ export default function WmgGeniePage({ showToast }) {
             </h1>
 
             <p className="text-sm sm:text-base text-gray-600 leading-relaxed">
-              Planning an Indian wedding involves hundreds of calls, confusing vendor quotes, and budget headaches. Let our certified WedMeGood Genie compare 50+ venues, negotiate the best quotes, schedule accompanied recces, and protect your bookings with our Price Shield.
+              Planning an Indian wedding involves hundreds of calls, confusing vendor quotes, and budget headaches. Let our certified SmartShaadi.com Genie compare 50+ venues, negotiate the best quotes, schedule accompanied recces, and protect your bookings with our Price Shield.
             </p>
 
             {/* 3 Value Pillars */}
@@ -146,7 +146,7 @@ export default function WmgGeniePage({ showToast }) {
             {/* Comparison Matrix Table */}
             <div className="bg-white rounded-3xl p-6 sm:p-8 border border-gray-200 shadow-sm mt-8">
               <h3 className="font-serif text-xl font-bold text-[#1A1715] mb-4">
-                Why Plan With WedMeGood Genie?
+                Why Plan With SmartShaadi.com Genie?
               </h3>
               <div className="overflow-x-auto">
                 <table className="w-full text-xs text-left">
@@ -154,7 +154,7 @@ export default function WmgGeniePage({ showToast }) {
                     <tr className="border-b border-gray-200 text-gray-400 uppercase tracking-wider">
                       <th className="py-2.5">Feature</th>
                       <th className="py-2.5 text-gray-500">Planning Alone</th>
-                      <th className="py-2.5 text-[#e72e77] font-bold">With WMG Genie (Free)</th>
+                      <th className="py-2.5 text-[#e72e77] font-bold">With SmartShaadi.com Genie (Free)</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-gray-100">

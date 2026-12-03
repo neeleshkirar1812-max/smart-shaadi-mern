@@ -212,7 +212,7 @@ export default function WmgBlogPage({ showToast }) {
 
             <div className="p-6 sm:p-8 space-y-5">
               <div className="flex items-center space-x-3 text-xs text-gray-500 pb-3 border-b border-gray-100">
-                <span>By <strong>WedMeGood Editorial Desk</strong></span>
+                <span>By <strong>SmartShaadi.com Editorial Desk</strong></span>
                 <span>•</span>
                 <span>Published {activeArticle.date}</span>
                 <span>•</span>
@@ -225,7 +225,7 @@ export default function WmgBlogPage({ showToast }) {
 
               <div className="p-4 rounded-2xl bg-[#FAF8F5] border border-gray-200">
                 <h4 className="font-bold text-xs uppercase tracking-wider text-[#e72e77] mb-1">
-                  💡 WedMeGood Stylist Advice
+                  💡 SmartShaadi.com Stylist Advice
                 </h4>
                 <p className="text-xs text-gray-600 leading-relaxed">
                   Before confirming your vendors, verify their date availability for the current Shubh Muhurat window. You can get free expert assistance by connecting with our dedicated Genie team.
@@ -235,7 +235,7 @@ export default function WmgBlogPage({ showToast }) {
               <div className="grid grid-cols-2 gap-3 pt-2">
                 <button
                   onClick={() => {
-                    const text = encodeURIComponent(`Read "${activeArticle.title}" on WedMeGood: ${window.location.href}`);
+                    const text = encodeURIComponent(`Read "${activeArticle.title}" on SmartShaadi.com: ${window.location.href}`);
                     window.open(`https://api.whatsapp.com/send?text=${text}`, '_blank');
                   }}
                   className="w-full py-3 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-800 font-bold text-xs flex items-center justify-center gap-1.5 transition"

@@ -105,7 +105,7 @@ export default function WmgTopCategoriesGrid({ onSelectCategory }) {
             <div className="p-4 flex flex-wrap gap-1.5 text-[12px] text-[#666]">
               <span className="bg-[#f7f7f7] px-2 py-0.5 rounded">Bridal Makeup Artists</span>
               <span className="bg-[#f7f7f7] px-2 py-0.5 rounded">Airbrush HD Makeup</span>
-              <span className="bg-[#f7f7f7] px-2 py-0.5 rounded">Family Makeup (WMG)</span>
+              <span className="bg-[#f7f7f7] px-2 py-0.5 rounded">Family Makeup (SmartShaadi.com)</span>
               <span className="bg-[#f7f7f7] px-2 py-0.5 rounded">Hairstylists</span>
             </div>
           </div>

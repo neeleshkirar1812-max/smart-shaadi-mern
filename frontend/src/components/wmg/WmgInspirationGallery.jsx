@@ -75,7 +75,7 @@ export default function WmgInspirationGallery({ onToggleWishlist, wishlist = [],
           </button>
         </div>
 
-        {/* Visual Tiles with Real WedMeGood Category Photos */}
+        {/* Visual Tiles with Real SmartShaadi.com Category Photos */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
           {GALLERY_TO_LOOK_FOR.map((item) => (
             <div 
@@ -118,7 +118,7 @@ export default function WmgInspirationGallery({ onToggleWishlist, wishlist = [],
               </div>
             </div>
             <div className="p-6">
-              <p className="text-[13px] text-[#777] mb-4">Trending inspirations &amp; real wedding looks curated by WedMeGood editorial team.</p>
+              <p className="text-[13px] text-[#777] mb-4">Trending inspirations &amp; real wedding looks curated by SmartShaadi.com editorial team.</p>
               <div className="flex flex-wrap gap-2 mb-6">
                 {selectedItem.tags?.map((t, idx) => (
                   <span key={idx} className="bg-[#f0f0f0] text-[#555] text-xs font-semibold px-3 py-1 rounded-full">

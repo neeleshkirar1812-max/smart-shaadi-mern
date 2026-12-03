@@ -14,7 +14,7 @@ export const COUPLE_TESTIMONIALS = [
     couple: 'Rhea & Aditya',
     city: 'Jaipur Heritage Wedding',
     rating: 5,
-    quote: 'WedMeGood Genie saved us over ₹6 Lakhs on our palace booking in Jaipur! The verified vendor price shield gave our parents immense peace of mind.',
+    quote: 'SmartShaadi.com Genie saved us over ₹6 Lakhs on our palace booking in Jaipur! The verified vendor price shield gave our parents immense peace of mind.',
     badge: 'Verified Bride'
   },
   {
@@ -105,7 +105,7 @@ export default function WmgTrustSocialProof() {
               Loved by Millions of Indian Families
             </h3>
             <p className="text-xs sm:text-sm text-gray-500 mt-1">
-              Read real stories from couples who planned their celebration on WedMeGood / SmartShaadi.
+              Read real stories from couples who planned their celebration on SmartShaadi.com.
             </p>
           </div>
 

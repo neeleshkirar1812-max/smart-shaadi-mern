@@ -1,6 +1,6 @@
-# 👑 WedMeGood (WMG) 1:1 Master Portal & SmartShaadi Luxury MERN Platform
+# 👑 SmartShaadi.com Master Portal & Luxury MERN Platform
 
-> **The ultimate 1:1 production-grade replica of India's largest and most trusted wedding planning platform (WedMeGood — WMG)**, integrated with the full **SmartShaadi** luxury multi-faith wedding planning engine (React 18 + Vite + Tailwind CSS + Node.js / Express + MongoDB).
+> **SmartShaadi.com — India's Favourite Multi-Faith Wedding Planning Platform & Vendor Marketplace** (React 18 + Vite + Tailwind CSS + Node.js / Express + MongoDB).
 
 ---
 
@@ -10,7 +10,7 @@
 | :--- | :--- |
 | **Frontend Framework** | React 18.3.1 (Single Page Architecture, Vite 5.4) |
 | **Styling & Design Tokens**| Tailwind CSS 3.4, Custom CSS Variables, Glassmorphism, Micro-interactions |
-| **Color Palette** | **#E72E77** (WMG Brand Rose / Ruby), **#D4AF37** (Champagne Gold), **#FAF8F5** (Alabaster Ivory Canvas), **#1A1715** (Espresso Text) |
+| **Color Palette** | **#E72E77** (SmartShaadi.com Brand Rose / Ruby), **#D4AF37** (Champagne Gold), **#FAF8F5** (Alabaster Ivory Canvas), **#1A1715** (Espresso Text) |
 | **Typography** | `Playfair Display` (Editorial Serif Headers), `Cinzel` (Royal Crest), `Manrope` / `Plus Jakarta Sans` (Clean Body) |
 | **Iconography** | `lucide-react` (50+ scalable SVGs) |
 | **Animations & Effects** | `canvas-confetti`, Backdrop blur filters, ambient gold glow shaders |
@@ -24,13 +24,13 @@
 
 ### 1. Global Navigation Bar & City Selector Header (`WmgTopBar.jsx`)
 - **Micro Top-Bar**:
-  - "Download WMG App" quick action with phone indicator.
+  - "Download App" quick action with phone indicator.
   - "Write a Review" authenticated trigger.
-  - "WedMeGood for Business / List your business" direct vendor onboarding portal link.
+  - "SmartShaadi.com for Business / Register as a Vendor" direct vendor onboarding portal link.
 - **Main Sticky Header**:
-  - **Brand Wordmark**: WedMeGood / SmartShaadi crown emblem in `#E72E77` and `#D4AF37`.
+  - **Brand Wordmark**: SmartShaadi.com crown & butterfly emblem in `#E72E77` and `#D4AF37`.
   - **Interactive City Picker**: Dropdown with 11 major wedding hubs: *Delhi NCR, Mumbai, Bangalore, Hyderabad, Chennai, Pune, Kolkata, Jaipur, Udaipur, Goa, Lucknow*.
-  - **Mega-Menu Navigation**: Direct routing to *Venues, Vendors, Photos, Real Weddings, Blog, E-Invites, Wedsta Concierge*.
+  - **Mega-Menu Navigation**: Direct routing to *Venues, Vendors, Photos, Real Weddings, Blog, E-Invites, Genie Concierge*.
   - **Instant Search Trigger**: Keyboard shortcut (`/`) indicator to immediately trigger auto-suggest modal.
   - **Saved Wishlist Counter**: Heart icon with live badge counter synced to `localStorage`.
   - **Dual Auth CTAs**: "Log In" for couples and "Vendor Login" for partners with profile dropdown.
@@ -53,7 +53,7 @@
   - *Intimate Farmhouses & Villas*
   - *Banquet Halls under ₹1,500/plate*
 
-### 4. WedMeGood Genie / Wedsta Concierge Banner (`WmgGenieBanner.jsx`)
+### 4. SmartShaadi.com Genie Concierge Banner (`WmgGenieBanner.jsx`)
 - **Value Proposition**: "Get a Dedicated Personal Wedding Manager for 100% Free".
 - **Interactive Lead Form**: Couple Name, 10-digit Indian Mobile Number (`+91` with regex validation), Wedding Date, Preferred City.
 - **Trust Badges**: *30,000+ Assisted Bookings • 100% Free Consultation • Guaranteed Lowest Price Shield*.
@@ -74,14 +74,14 @@
 - Circular & card explorer for India's top 8 wedding hubs with venue counts and 1-click filter activation:
   - *Delhi NCR • Mumbai • Bangalore • Jaipur • Udaipur • Goa • Hyderabad • Jim Corbett*.
 
-### 7. Featured & WedMeGood Verified Gold Vendors (`WmgFeaturedVendors.jsx`)
+### 7. Featured & SmartShaadi.com Verified Gold Vendors (`WmgFeaturedVendors.jsx`)
 - Verified partner cards with:
-  - "WMG Wedsta Verified" gold shield badge.
+  - "SmartShaadi.com Verified" gold shield badge.
   - Pricing transparency: Per Plate (Veg & Non-Veg) and Banquet Capacity.
   - Authenticated rating: 4.8★ - 4.9★ with authenticated review counts.
   - Direct Action triggers: "Send Inquiry" (opens booking modal) and "Chat on WhatsApp" (prefilled luxury inquiry message).
 
-### 8. Real Wedding Stories — WMG Real Weddings (`WmgRealWeddings.jsx`)
+### 8. Real Wedding Stories — SmartShaadi.com Real Weddings (`WmgRealWeddings.jsx`)
 - Editorial photo cards of actual couples:
   - *Ananya & Kabir* (The Leela Palace, Udaipur • ₹1.5 Cr+ • 350 Guests)
   - *Simran & Harman* (Forest Hill Resort, Chandigarh • ₹85L • 450 Guests)
@@ -95,12 +95,12 @@
 - Hover "Save to Wishlist" bookmark heart with `localStorage` persistence and header counter sync.
 - Full-screen photo inspection modal with tagged designer credits.
 
-### 10. Official WedMeGood Mobile App Download Banner (`WmgAppDownloadBanner.jsx`)
+### 10. Official SmartShaadi.com Mobile App Download Banner (`WmgAppDownloadBanner.jsx`)
 - Multi-device preview illustration (iPhone mockup with live RSVP, checklist, and vendor chat previews).
 - Active telephone field: "Send App Link via SMS (+91)" with instant confirmation.
 - Official Apple App Store and Google Play Store badges.
 
-### 11. WMG Editorial & Wedding Journal (`WmgEditorialJournal.jsx`)
+### 11. SmartShaadi.com Editorial & Wedding Journal (`WmgEditorialJournal.jsx`)
 - Expert guides written by fashion and wedding editors:
   1. *"Top 10 Sabyasachi & Manish Malhotra Lehengas of 2026: Trends, Fabrics & Prices"*
   2. *"How to Plan a 3-Day Luxury Destination Wedding in Rajasthan Under 40 Lakhs"*
@@ -129,7 +129,7 @@
 
 ### 15. Vendor Partner Onboarding ("Grow Your Wedding Business") (`WmgVendorOnboarding.jsx`)
 - Partner ecosystem showcase targeting wedding service providers.
-- Key benefits: *Direct High-Intent Leads, Verified WMG Wedsta Badge, Studio CRM & Telemetry, 0% Commission Model*.
+- Key benefits: *Direct High-Intent Leads, Verified SmartShaadi.com Badge, Studio CRM & Telemetry, 0% Commission Model*.
 - Action CTA: "Register as a Vendor for Free" (opens AuthModal in vendor registration mode).
 
 ### 16. Comprehensive Mega-Footer & SEO Directory (`WmgMegaFooter.jsx`)
@@ -138,7 +138,7 @@
   - **Top Vendors by City**: Photographers, Makeup, Decorators, Mehndi, Bridal Wear, Caterers, Planners.
   - **Sacred Traditions**: Hindu Vivah, Muslim Nikah, Sikh Anand Karaj, Christian Nuptials, Jain Vivah.
   - **Planning Tools**: Checklist, Budget Calculator, RSVP Tracker, Table Seating, E-Invites, Digital Shagun.
-  - **24/7 Helpline & Concierge**: +91 98290 12345 • WhatsApp Desk • `support@wedmegood.com`.
+  - **24/7 Helpline & Concierge**: +91 98290 12345 • WhatsApp Desk • `support@smartshaadi.com`.
 
 ---
 
@@ -217,4 +217,4 @@ python backend/smoke_test.py
 ---
 
 ## 📜 Copyright & Licenses
-© 2026 **WedMeGood (SmartShaadi Master Portal Edition)**. Built for celebrating love across all Indian faiths and sacred traditions.
+© 2026 **SmartShaadi.com**. Built for celebrating love across all Indian faiths and sacred traditions.

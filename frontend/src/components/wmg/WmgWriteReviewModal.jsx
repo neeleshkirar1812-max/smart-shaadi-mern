@@ -33,7 +33,7 @@ export default function WmgWriteReviewModal({ isOpen, onClose, showToast, user }
   const [hoverRating, setHoverRating] = useState(0);
   const [selectedStickers, setSelectedStickers] = useState(['#ValueForMoney', '#ProfessionalCrew']);
   const [reviewTitle, setReviewTitle] = useState('Truly made our big day completely unforgettable!');
-  const [reviewText, setReviewText] = useState('We hired them for our wedding celebrations. The entire team was punctual, extremely courteous with our family, and executed everything flawlessly. Highly recommended to all couples on WedMeGood!');
+  const [reviewText, setReviewText] = useState('We hired them for our wedding celebrations. The entire team was punctual, extremely courteous with our family, and executed everything flawlessly. Highly recommended to all couples on SmartShaadi.com!');
   const [weddingDate, setWeddingDate] = useState('2026-10-18');
   const [amountSpent, setAmountSpent] = useState('150000');
   const [submitted, setSubmitted] = useState(false);
@@ -104,7 +104,7 @@ export default function WmgWriteReviewModal({ isOpen, onClose, showToast, user }
             </div>
             <h4 className="text-2xl font-bold text-[#2c2c2c]">Review Submitted!</h4>
             <p className="text-sm text-gray-600 max-w-md mx-auto">
-              Your verified review and rating have been recorded. It will appear on the vendor&apos;s WedMeGood dossier profile.
+              Your verified review and rating have been recorded. It will appear on the vendor&apos;s SmartShaadi.com dossier profile.
             </p>
           </div>
         ) : (

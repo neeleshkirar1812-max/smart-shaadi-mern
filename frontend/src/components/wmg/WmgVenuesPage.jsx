@@ -133,7 +133,7 @@ export const VENUES_DIRECTORY_DATA = [
     capacity: "300 - 2,500 Guests",
     image: "https://image.wedmegood.com/resized/300X/uploads/option_image/64/lawn-farm-house.jpg",
     verified: true,
-    tag: "WMG Handpicked",
+    tag: "SmartShaadi.com Handpicked",
     description: "Spread over 15 acres of sprawling green lawns with natural amphitheater settings, lotus ponds, and customized canopy wedding mandaps.",
     spaces: ["Outdoor Lawn", "Covered Dining Pavilion"],
     banquetSpecs: {
@@ -256,7 +256,7 @@ export default function WmgVenuesPage({
   const handleWhatsApp = (venue, e) => {
     e.stopPropagation();
     const phone = venue.phone || '919829012345';
-    const text = encodeURIComponent(`Hi ${venue.name}, I found your venue on WedMeGood and would like to check availability and quote for my upcoming wedding.`);
+    const text = encodeURIComponent(`Hi ${venue.name}, I found your venue on SmartShaadi.com and would like to check availability and quote for my upcoming wedding.`);
     window.open(`https://wa.me/${phone}?text=${text}`, '_blank');
   };
 

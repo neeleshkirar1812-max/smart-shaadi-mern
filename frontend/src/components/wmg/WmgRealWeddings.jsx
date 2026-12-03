@@ -219,7 +219,7 @@ export default function WmgRealWeddings() {
               )}
 
               <div className="pt-4 border-t border-gray-100 flex items-center justify-between">
-                <span className="text-xs text-gray-400">Curated by WedMeGood Real Weddings Desk</span>
+                <span className="text-xs text-gray-400">Curated by SmartShaadi.com Real Weddings Desk</span>
                 <button 
                   onClick={() => setSelectedStory(null)}
                   className="bg-[#e72e77] hover:bg-[#d11f67] text-white font-bold text-xs px-6 py-2.5 rounded-lg transition shadow-sm"

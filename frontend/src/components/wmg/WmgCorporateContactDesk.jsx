@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 
-export default function WmgCorporateContactDesk({ onOpenVendorOnboarding, showToast }) {
+export default function WmgCorporateContactDesk({ onOpenVendorOnboarding, onOpenVendorAuth, showToast }) {
   const [email, setEmail] = useState('');
 
   const handleNewsletter = (e) => {
@@ -9,7 +9,7 @@ export default function WmgCorporateContactDesk({ onOpenVendorOnboarding, showTo
       if (showToast) showToast('Please enter a valid email address');
       return;
     }
-    if (showToast) showToast('Subscribed to WedMeGood wedding trend updates! 💌');
+    if (showToast) showToast('Subscribed to SmartShaadi.com wedding trend updates! 💌');
     setEmail('');
   };
 
@@ -17,10 +17,10 @@ export default function WmgCorporateContactDesk({ onOpenVendorOnboarding, showTo
     <section className="py-12 bg-white font-sans">
       <div className="wmg-container">
         <h2 className="text-xl md:text-2xl font-bold text-[#2c2c2c] mb-4">
-          WedMeGood - Your Personal Wedding Planner
+          SmartShaadi.com - Your Personal Wedding Planner
         </h2>
         <p className="text-[13px] text-[#666] leading-relaxed mb-6">
-          WedMeGood is an Indian Wedding Planning Website and app where you can find the best wedding vendors, with prices and reviews at the click of a button. Whether you are looking to hire wedding planners in Delhi NCR, or looking for the top photographers, or just some ideas and inspiration for your wedding. WedMeGood can help you solve your wedding planning woes through its unique features. With a checklist, detailed vendor list, inspiration gallery and blog - you won&apos;t need to spend hours planning a wedding anymore.
+          SmartShaadi.com is an Indian Wedding Planning Website and app where you can find the best wedding vendors, with prices and reviews at the click of a button. Whether you are looking to hire wedding planners in Delhi NCR, or looking for the top photographers, or just some ideas and inspiration for your wedding, SmartShaadi.com can help you solve your wedding planning woes through its unique features. With a checklist, detailed vendor list, inspiration gallery and blog - you won&apos;t need to spend hours planning a wedding anymore.
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-6 border-t border-[#f0f0f0]">
@@ -28,13 +28,13 @@ export default function WmgCorporateContactDesk({ onOpenVendorOnboarding, showTo
           <div>
             <h4 className="font-bold text-[14px] text-[#2c2c2c] mb-2">Contact Us to get Best Deals</h4>
             <p className="text-[12px] text-[#666] mb-1">
-              <span className="font-bold text-[#333]">For Vendors:</span> vendors@wedmegood.com
+              <span className="font-bold text-[#333]">For Vendors:</span> vendors@smartshaadi.com
             </p>
             <p className="text-[12px] text-[#666] mb-1">
               <span className="font-bold text-[#333]">Phone:</span> 0124-6812346
             </p>
             <p className="text-[12px] text-[#666] mb-1">
-              <span className="font-bold text-[#333]">For Users:</span> info@wedmegood.com
+              <span className="font-bold text-[#333]">For Users:</span> info@smartshaadi.com
             </p>
             <p className="text-[12px] text-[#666]">
               <span className="font-bold text-[#333]">Phone:</span> 0124-6812345
@@ -68,7 +68,7 @@ export default function WmgCorporateContactDesk({ onOpenVendorOnboarding, showTo
               </button>
             </form>
             <button 
-              onClick={onOpenVendorOnboarding}
+              onClick={() => (onOpenVendorAuth || onOpenVendorOnboarding)?.('vendor')}
               className="bg-[#e72e77] hover:bg-[#d11f67] text-white font-bold text-[13px] px-6 py-2.5 rounded-md transition shadow-sm inline-block"
             >
               Register as a Vendor

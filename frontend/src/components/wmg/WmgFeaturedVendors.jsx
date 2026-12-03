@@ -127,7 +127,7 @@ export default function WmgFeaturedVendors({
     e.stopPropagation();
     const phone = vendor.phone || '919829012345';
     const text = encodeURIComponent(
-      `Hello ${vendor.name}! I found your profile on WedMeGood. I would like to check availability and request a quote.`
+      `Hello ${vendor.name}! I found your profile on SmartShaadi.com. I would like to check availability and request a quote.`
     );
     window.open(`https://wa.me/${phone}?text=${text}`, '_blank');
   };

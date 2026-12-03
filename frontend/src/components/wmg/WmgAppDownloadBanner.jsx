@@ -13,7 +13,7 @@ export default function WmgAppDownloadBanner({ showToast, onOpenDownloadModal })
     }
     setSent(true);
     if (showToast) {
-      showToast(`SMS sent to +91 ${clean} with your WedMeGood App download link! 📲`);
+      showToast(`SMS sent to +91 ${clean} with your SmartShaadi.com App download link! 📲`);
     }
   };
 
@@ -23,7 +23,7 @@ export default function WmgAppDownloadBanner({ showToast, onOpenDownloadModal })
         {/* Text & Form Left */}
         <div className="flex-1 max-w-xl">
           <h2 className="text-2xl md:text-3xl font-bold mb-3 font-serif">
-            Download The WedMeGood Mobile App Today!
+            Download The SmartShaadi.com Mobile App Today!
           </h2>
           <div className="flex flex-wrap items-center gap-4 text-[14px] text-gray-300 mb-6 font-medium">
             <span className="flex items-center space-x-1.5">
@@ -101,14 +101,14 @@ export default function WmgAppDownloadBanner({ showToast, onOpenDownloadModal })
             {/* Screen */}
             <div className="w-full h-full bg-[#fcf9f8] rounded-[26px] overflow-hidden flex flex-col">
               <div className="bg-[#e72e77] p-3 text-white text-center font-bold text-[13px]">
-                WedMeGood App
+                SmartShaadi.com App
               </div>
               <div className="p-3 space-y-2 flex-1 overflow-hidden">
                 <div className="h-28 rounded-lg overflow-hidden relative">
                   <img 
                     className="w-full h-full object-cover group-hover:scale-105 transition duration-500" 
                     src="https://image.wedmegood.com/resized/500X/uploads/city_bg_image/1/north.jpg" 
-                    alt="WedMeGood App"
+                    alt="SmartShaadi.com App"
                   />
                   <div className="absolute inset-0 bg-black/40 flex items-center justify-center text-white font-bold text-xs">
                     Your Dream Vivah

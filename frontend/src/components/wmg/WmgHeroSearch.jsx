@@ -46,7 +46,7 @@ export default function WmgHeroSearch({
           Find the best wedding vendors with thousands of trusted reviews
         </p>
 
-        {/* Exact WedMeGood Search Bar Controller */}
+        {/* SmartShaadi.com Search Bar Controller */}
         <form onSubmit={handleSubmit} className="max-w-4xl mx-auto bg-white rounded-xl md:rounded-full p-2.5 shadow-2xl flex flex-col md:flex-row items-center gap-2">
           
           {/* Dropdown 1: Select Vendor Type */}

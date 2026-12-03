@@ -379,7 +379,7 @@ export default function WmgPhotosPage({
                 </button>
                 <button
                   onClick={() => {
-                    const text = encodeURIComponent(`Check out this wedding inspiration on WedMeGood: ${activePhotoModal.title}`);
+                    const text = encodeURIComponent(`Check out this wedding inspiration on SmartShaadi.com: ${activePhotoModal.title}`);
                     window.open(`https://api.whatsapp.com/send?text=${text}`, '_blank');
                   }}
                   className="w-full py-3 rounded-xl bg-[#e72e77] hover:bg-[#d11f67] text-white font-bold text-xs flex items-center justify-center gap-1.5 transition"

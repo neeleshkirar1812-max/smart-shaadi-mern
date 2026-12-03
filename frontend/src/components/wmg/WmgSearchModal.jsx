@@ -113,18 +113,22 @@ export default function WmgSearchModal({
               Popular Categories
             </p>
             <div className="flex flex-wrap gap-2">
-              {WMG_CATEGORIES.slice(1, 7).map(c => (
-                <button
-                  key={c.id}
-                  onClick={() => {
-                    onSelectCategory(c.id);
-                    onClose();
-                  }}
-                  className="px-3 py-1.5 rounded-xl bg-[#FAF8F5] hover:bg-[#FFF0F5] hover:text-[#E72E77] border border-gray-200 transition font-medium text-gray-700"
-                >
-                  {c.label}
-                </button>
-              ))}
+              {WMG_CATEGORIES.slice(0, 6).map(c => {
+                const label = typeof c === 'string' ? c : c.label;
+                const val = typeof c === 'string' ? c : c.id;
+                return (
+                  <button
+                    key={val}
+                    onClick={() => {
+                      onSelectCategory(val);
+                      onClose();
+                    }}
+                    className="px-3 py-1.5 rounded-xl bg-[#FAF8F5] hover:bg-[#FFF0F5] hover:text-[#E72E77] border border-gray-200 transition font-medium text-gray-700"
+                  >
+                    {label}
+                  </button>
+                );
+              })}
             </div>
           </div>
 
@@ -134,19 +138,22 @@ export default function WmgSearchModal({
               Explore By City
             </p>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-              {CITIES_LIST.slice(1, 7).map(c => (
-                <button
-                  key={c.name}
-                  onClick={() => {
-                    onSelectCity(c.name);
-                    onClose();
-                  }}
-                  className="p-2 rounded-xl hover:bg-gray-50 border border-gray-100 text-left flex items-center gap-2 text-gray-700"
-                >
-                  <MapPin className="w-3.5 h-3.5 text-[#E72E77]" />
-                  <span className="font-semibold">{c.name}</span>
-                </button>
-              ))}
+              {CITIES_LIST.slice(1, 7).map(c => {
+                const cityName = typeof c === 'string' ? c : c.name;
+                return (
+                  <button
+                    key={cityName}
+                    onClick={() => {
+                      onSelectCity(cityName);
+                      onClose();
+                    }}
+                    className="p-2 rounded-xl hover:bg-gray-50 border border-gray-100 text-left flex items-center gap-2 text-gray-700"
+                  >
+                    <MapPin className="w-3.5 h-3.5 text-[#E72E77]" />
+                    <span className="font-semibold">{cityName}</span>
+                  </button>
+                );
+              })}
             </div>
           </div>
 

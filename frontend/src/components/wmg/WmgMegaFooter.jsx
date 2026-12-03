@@ -119,7 +119,7 @@ export default function WmgMegaFooter({ setView, onScrollToSection, onOpenAuth }
               Home
             </h4>
             <ul className="space-y-1.5">
-              <li><button onClick={() => setView?.('discover')} className="hover:text-[#e72e77]">About WedMeGood</button></li>
+              <li><button onClick={() => setView?.('discover')} className="hover:text-[#e72e77]">About SmartShaadi.com</button></li>
               <li><button onClick={() => setView?.('discover')} className="hover:text-[#e72e77]">Careers</button></li>
               <li><button onClick={() => setView?.('discover')} className="hover:text-[#e72e77]">Contact Us</button></li>
               <li><button onClick={() => setView?.('discover')} className="hover:text-[#e72e77]">Site Map</button></li>
@@ -180,7 +180,7 @@ export default function WmgMegaFooter({ setView, onScrollToSection, onOpenAuth }
             © 2026 Terms &amp; Conditions | Privacy Policy
           </div>
           <div className="mt-2 md:mt-0 font-medium">
-            WedMeGood - Indian Wedding Planning Website
+            SmartShaadi.com - Indian Wedding Planning Website
           </div>
         </div>
       </div>

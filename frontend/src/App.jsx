@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 
-// 16 WedMeGood (WMG) Master Portal Components
+// 16 SmartShaadi.com Master Portal Components
 import WmgTopBar from './components/wmg/WmgTopBar.jsx';
 import WmgHeroSearch from './components/wmg/WmgHeroSearch.jsx';
 import WmgVenueFilters from './components/wmg/WmgVenueFilters.jsx';
@@ -26,7 +26,7 @@ import WmgWriteReviewModal from './components/wmg/WmgWriteReviewModal.jsx';
 import WmgInhouseServicesModal from './components/wmg/WmgInhouseServicesModal.jsx';
 import WmgAppDownloadModal from './components/wmg/WmgAppDownloadModal.jsx';
 
-// 7 Dedicated Navigation Portal Pages (1:1 with WedMeGood Nav)
+// 7 Dedicated Navigation Portal Pages (SmartShaadi.com)
 import WmgVenuesPage from './components/wmg/WmgVenuesPage.jsx';
 import WmgVendorsPage from './components/wmg/WmgVendorsPage.jsx';
 import WmgPhotosPage from './components/wmg/WmgPhotosPage.jsx';
@@ -586,7 +586,7 @@ export default function App() {
               className="flex items-center gap-1.5 text-[#E72E77] font-bold hover:underline flex-shrink-0"
             >
               <ArrowLeft className="w-4 h-4" />
-              <span>Back to WedMeGood Master Portal</span>
+              <span>Back to SmartShaadi.com Home</span>
             </button>
 
             <div className="flex items-center gap-2 overflow-x-auto no-scrollbar">
@@ -640,7 +640,7 @@ export default function App() {
       {/* Main Content Area */}
       <main className="flex-1">
         
-        {/* VIEW 1: COMPLETE 16-SECTION WEDMEGOOD MASTER REPLICA */}
+        {/* VIEW 1: COMPLETE 16-SECTION SMARTSHAADI.COM MASTER PORTAL */}
         {currentView === 'discover' && (
           <div>
             
@@ -677,7 +677,7 @@ export default function App() {
               }}
             />
 
-            {/* WMG INHOUSE SERVICES (WEDSTA, GENIE, VENUE BOOKING) */}
+            {/* SMARTSHAADI.COM INHOUSE SERVICES (WEDSTA, GENIE, VENUE BOOKING) */}
             <WmgInhouseServices
               onSelectService={(cat) => {
                 setSelectedCategory(cat);
@@ -694,7 +694,7 @@ export default function App() {
               }}
             />
 
-            {/* SECTION 4: WEDMEGOOD GENIE / WEDSTA CONCIERGE BANNER */}
+            {/* SECTION 4: SMARTSHAADI.COM GENIE / CONCIERGE BANNER */}
             <WmgGenieBanner showToast={showToast} />
 
             {/* SECTION 5: TOP VENDOR CATEGORIES VISUAL GRID (6-CARD WITH VIEW ALL) */}
@@ -716,7 +716,7 @@ export default function App() {
               }}
             />
 
-            {/* SECTION 7: FEATURED & WEDMEGOOD VERIFIED GOLD VENDORS */}
+            {/* SECTION 7: FEATURED & SMARTSHAADI.COM VERIFIED GOLD VENDORS */}
             <WmgFeaturedVendors
               vendors={vendors}
               onSelectVendor={(v) => setSelectedVendorForDetail(v)}
@@ -745,7 +745,7 @@ export default function App() {
               />
             </div>
 
-            {/* SECTION 8: REAL WEDDING STORIES (WMG REAL WEDDINGS) */}
+            {/* SECTION 8: REAL WEDDING STORIES (SMARTSHAADI.COM REAL WEDDINGS) */}
             <WmgRealWeddings />
 
             {/* SECTION 9: CURATED PHOTO GALLERY & INSPIRATION FEED */}
@@ -755,13 +755,13 @@ export default function App() {
               showToast={showToast}
             />
 
-            {/* SECTION 10: OFFICIAL WEDMEGOOD MOBILE APP DOWNLOAD BANNER */}
+            {/* SECTION 10: OFFICIAL SMARTSHAADI.COM MOBILE APP DOWNLOAD BANNER */}
             <WmgAppDownloadBanner 
               showToast={showToast} 
               onOpenDownloadModal={() => setAppDownloadModalOpen(true)}
             />
 
-            {/* SECTION 11: WMG EDITORIAL & WEDDING JOURNAL */}
+            {/* SECTION 11: SMARTSHAADI.COM EDITORIAL & WEDDING JOURNAL */}
             <WmgEditorialJournal />
 
             {/* SECTION 12: DIGITAL WEDDING PLANNING TOOLS SUITE */}
@@ -854,7 +854,7 @@ export default function App() {
           />
         )}
 
-        {/* VIEW: DEDICATED WEDMEGOOD GENIE CONCIERGE PAGE */}
+        {/* VIEW: DEDICATED SMARTSHAADI.COM GENIE CONCIERGE PAGE */}
         {currentView === 'genie-page' && (
           <WmgGeniePage
             showToast={showToast}
@@ -1095,7 +1095,7 @@ export default function App() {
         onOpenGenie={() => scrollToSection('genie-banner')}
       />
 
-      {/* WMG Write Review Modal */}
+      {/* SmartShaadi.com Write Review Modal */}
       <WmgWriteReviewModal
         isOpen={writeReviewModalOpen}
         onClose={() => setWriteReviewModalOpen(false)}
@@ -1103,7 +1103,7 @@ export default function App() {
         user={user}
       />
 
-      {/* WMG Inhouse Services Modal (Wedsta, Genie, Venue Booking) */}
+      {/* SmartShaadi.com Inhouse Services Modal (Wedsta, Genie, Venue Booking) */}
       <WmgInhouseServicesModal
         isOpen={inhouseServicesModalOpen}
         onClose={() => setInhouseServicesModalOpen(false)}
@@ -1116,7 +1116,7 @@ export default function App() {
         }}
       />
 
-      {/* WMG App Download Modal */}
+      {/* SmartShaadi.com App Download Modal */}
       <WmgAppDownloadModal
         isOpen={appDownloadModalOpen}
         onClose={() => setAppDownloadModalOpen(false)}

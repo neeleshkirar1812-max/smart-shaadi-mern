@@ -200,7 +200,7 @@ export default function WmgVendorsPage({
   const handleWhatsApp = (vendor, e) => {
     e.stopPropagation();
     const phone = vendor.phone || '919829012345';
-    const text = encodeURIComponent(`Hi ${vendor.name}, I found your profile on WedMeGood and would like to inquire about your services and packages.`);
+    const text = encodeURIComponent(`Hi ${vendor.name}, I found your profile on SmartShaadi.com and would like to inquire about your services and packages.`);
     window.open(`https://wa.me/${phone}?text=${text}`, '_blank');
   };
 

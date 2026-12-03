@@ -154,11 +154,11 @@ export default function WmgTopBar({
               onClick={() => setView('discover')}
               className="flex items-center space-x-2 text-white focus:outline-none"
             >
-              {/* WMG Vector Butterfly Monogram */}
+              {/* SmartShaadi.com Vector Butterfly Monogram */}
               <svg className="w-8 h-8 fill-current" viewBox="0 0 32 32">
                 <path d="M16 14.5c-2.8-4-6.8-6.5-11-6.5-2.8 0-5 2.2-5 5s2.2 5 5 5c2.5 0 5-1 7-2.8v1.6c0 4.2-2.5 8.2-6.5 10.7-1.8 1.1-2.4 3.5-1.3 5.3 1.1 1.8 3.5 2.4 5.3 1.3 5.8-3.7 9.5-9.8 9.5-16.6v-3zM16 14.5c2.8-4 6.8-6.5 11-6.5 2.8 0 5 2.2 5 5s-2.2 5-5 5c-2.5 0-5-1-7-2.8v1.6c0 4.2 2.5 8.2 6.5 10.7 1.8 1.1 2.4 3.5 1.3 5.3-1.1 1.8-3.5 2.4-5.3 1.3-5.8-3.7-9.5-9.8-9.5-16.6v-3z"></path>
               </svg>
-              <span className="text-2xl font-bold tracking-tight text-white font-sans">WedMeGood</span>
+              <span className="text-xl sm:text-2xl font-bold tracking-tight text-white font-sans">SmartShaadi.com</span>
             </button>
 
             {/* City Dropdown Selector */}
@@ -305,7 +305,7 @@ export default function WmgTopBar({
                       <span className="font-bold text-[#e72e77] text-[14px] block mb-1">Makeup</span>
                       <button onClick={() => { setView('vendors'); setVendorsMenuOpen(false); }} className="text-[#555] hover:text-[#e72e77] block py-0.5 text-left w-full font-medium">Bridal Makeup Artists</button>
                       <button onClick={() => { setView('vendors'); setVendorsMenuOpen(false); }} className="text-[#555] hover:text-[#e72e77] flex items-center py-0.5 text-left w-full font-medium">
-                        Family Makeup <span className="wmg-service-tag">WMG SERVICE</span>
+                        Family Makeup <span className="wmg-service-tag">SMARTSHAADI.COM</span>
                       </button>
                     </div>
                     <div>
@@ -316,7 +316,7 @@ export default function WmgTopBar({
                     <div>
                       <span className="font-bold text-[#e72e77] text-[14px] block mb-1">Virtual Planning</span>
                       <button onClick={() => { setView('genie-page'); setVendorsMenuOpen(false); }} className="text-[#555] hover:text-[#e72e77] flex items-center py-0.5 text-left w-full font-medium">
-                        Virtual Planning <span className="wmg-service-tag">WMG SERVICE</span>
+                        Virtual Planning <span className="wmg-service-tag">SMARTSHAADI.COM</span>
                       </button>
                     </div>
                     <div>

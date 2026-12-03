@@ -34,7 +34,7 @@ export default function WmgInhouseServicesModal({
       if (activeTab === 'wedsta') {
         showToast('💄 Wedsta appointment consultation booked! Our certified artist manager will call you within 2 hours.');
       } else if (activeTab === 'genie') {
-        showToast('✨ WMG Free Genie Manager assigned! Your dedicated wedding coordinator will contact you shortly.');
+        showToast('✨ SmartShaadi.com Free Genie Manager assigned! Your dedicated wedding coordinator will contact you shortly.');
       } else {
         showToast('🏰 Venue Price Shield Activated! Our luxury venue booking specialist will share discounted palace slots.');
       }
@@ -53,7 +53,7 @@ export default function WmgInhouseServicesModal({
         <div className="flex items-center justify-between border-b border-gray-100 p-4 bg-[#faf8f6] rounded-t-2xl">
           <div className="flex items-center space-x-2">
             <span className="bg-[#e72e77] text-white text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider">
-              WMG Inhouse Service
+              SmartShaadi.com Service
             </span>
             <span className="text-xs font-bold text-[#888]">100% Quality Assurance</span>
           </div>
@@ -106,7 +106,7 @@ export default function WmgInhouseServicesModal({
             </div>
             <h4 className="text-2xl font-bold text-[#2c2c2c]">Request Confirmed!</h4>
             <p className="text-sm text-gray-600 max-w-md mx-auto">
-              Your inquiry has been routed to the senior WedMeGood inhouse coordination desk. You will receive an official WhatsApp confirmation at +91 {phone}.
+              Your inquiry has been routed to the senior SmartShaadi.com inhouse coordination desk. You will receive an official WhatsApp confirmation at +91 {phone}.
             </p>
           </div>
         ) : (
@@ -122,7 +122,7 @@ export default function WmgInhouseServicesModal({
                     </p>
                   </div>
                   <span className="bg-[#e72e77] text-white text-xs font-bold px-2.5 py-1 rounded-full">
-                    WMG Certified
+                    SmartShaadi.com Certified
                   </span>
                 </div>
 
@@ -206,7 +206,7 @@ export default function WmgInhouseServicesModal({
               <div className="space-y-6">
                 <div className="flex items-start justify-between bg-gradient-to-r from-blue-50 to-white p-4 rounded-xl border border-blue-100">
                   <div>
-                    <h3 className="text-xl font-bold text-[#2c2c2c]">WedMeGood Genie Concierge</h3>
+                    <h3 className="text-xl font-bold text-[#2c2c2c]">SmartShaadi.com Genie Concierge</h3>
                     <p className="text-xs text-[#666] mt-1">
                       A dedicated personal wedding advisor assigned to negotiate rates, verify venue dates, and manage logistics — 100% Free!
                     </p>
@@ -310,7 +310,7 @@ export default function WmgInhouseServicesModal({
               <div className="space-y-6">
                 <div className="flex items-start justify-between bg-gradient-to-r from-yellow-50 to-white p-4 rounded-xl border border-yellow-200">
                   <div>
-                    <h3 className="text-xl font-bold text-[#2c2c2c]">WMG Venue Booking Guarantee</h3>
+                    <h3 className="text-xl font-bold text-[#2c2c2c]">SmartShaadi.com Venue Booking Guarantee</h3>
                     <p className="text-xs text-[#666] mt-1">
                       Direct contract rates with 14,200+ verified hotels, palaces, banquet halls and lawns.
                     </p>
@@ -324,7 +324,7 @@ export default function WmgInhouseServicesModal({
                   <div className="border border-yellow-200 rounded-lg p-3 bg-white">
                     <p className="font-bold text-[#b38600]">Price Shield Guarantee</p>
                     <p className="text-[11px] text-gray-600 mt-1">
-                      If you find a lower price anywhere online for the same date and banquet, WedMeGood will match the rate and give ₹ 10,000 WMG cash.
+                      If you find a lower price anywhere online for the same date and banquet, SmartShaadi.com will match the rate and give ₹ 10,000 SmartShaadi.com cash.
                     </p>
                   </div>
                   <div className="border border-yellow-200 rounded-lg p-3 bg-white">

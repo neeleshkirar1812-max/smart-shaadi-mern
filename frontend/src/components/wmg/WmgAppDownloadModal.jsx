@@ -42,7 +42,7 @@ export default function WmgAppDownloadModal({ isOpen, onClose, showToast }) {
             <Smartphone className="w-6 h-6" />
           </div>
           <div>
-            <h3 className="text-xl font-bold font-serif">Download WedMeGood App</h3>
+            <h3 className="text-xl font-bold font-serif">Download SmartShaadi.com App</h3>
             <p className="text-xs text-gray-400">Available free on iOS and Android</p>
           </div>
         </div>

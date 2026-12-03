@@ -232,7 +232,7 @@ export default function WmgRealWeddingsPage({
               <div className="grid grid-cols-2 gap-3 pt-2">
                 <button
                   onClick={() => {
-                    const text = encodeURIComponent(`Read ${selectedStory.couple}'s wedding story on WedMeGood: ${selectedStory.location}`);
+                    const text = encodeURIComponent(`Read ${selectedStory.couple}'s wedding story on SmartShaadi.com: ${selectedStory.location}`);
                     window.open(`https://api.whatsapp.com/send?text=${text}`, '_blank');
                   }}
                   className="w-full py-3 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-800 font-bold text-xs flex items-center justify-center gap-1.5 transition"

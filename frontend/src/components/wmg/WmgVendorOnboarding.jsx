@@ -9,7 +9,7 @@ export default function WmgVendorOnboarding({ onOpenVendorAuth }) {
       icon: Users
     },
     {
-      title: 'WMG Verified Gold Badge',
+      title: 'SmartShaadi.com Verified Gold Badge',
       description: 'Stand out from competitors with an authenticated trust badge and verified customer reviews.',
       icon: ShieldCheck
     },
@@ -33,7 +33,7 @@ export default function WmgVendorOnboarding({ onOpenVendorAuth }) {
           <div className="lg:col-span-7 space-y-4">
             <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#8C6D23] px-3 py-1 rounded-full bg-[#FAF3E0] border border-[#E8D8A6]">
               <Briefcase className="w-3.5 h-3.5 text-[#D4AF37]" />
-              <span>WedMeGood Partner Ecosystem</span>
+              <span>SmartShaadi.com Partner Ecosystem</span>
             </div>
 
             <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#1A1715] leading-tight">
