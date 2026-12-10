@@ -1,135 +1,63 @@
 import React, { useState } from 'react';
+import { initialVenues } from '../../data/venues.js';
+import { categoryMatches } from '../../data/categoryHelper.js';
 
-export const VERBATIM_FEATURED_VENDORS = [
-  {
-    id: 'wmg-v1',
-    name: 'Makeup By Jyoti Sing',
-    category: 'Bridal Makeup',
-    categoryDisplay: 'Bridal Makeup Artists, South Bangalore',
-    rating: '5.0',
-    tag: 'Handpicked',
-    price: '₹ 15,000',
-    unit: 'per function',
-    city: 'Bangalore',
-    image: 'https://image.wedmegood.com/resized/450X/uploads/member/4493919/1779456738_Look____deepaskayakalp_MUA___Educator___imkrititripathi_Muse___laxmi.jaiswal2002_Jewellery___da.jpg?crop=3,148,1074,604',
-    phone: '919829012345'
-  },
-  {
-    id: 'wmg-v2',
-    name: 'Regenta Central Grand Exotica',
-    category: 'Venue',
-    categoryDisplay: 'Wedding Venues, Pimpri Chinchwad',
-    rating: '4.6',
-    price: '₹ 999',
-    unit: 'onwards per plate',
-    city: 'Pune',
-    image: 'https://image.wedmegood.com/resized/450X/uploads/member/1765153/1690199512_TKM___Edited_Jpgs__129_of_133___1_.jpg?crop=18,177,1979,1113',
-    phone: '919829012346'
-  },
-  {
-    id: 'wmg-v3',
-    name: 'Caelum Atharva Palace',
-    category: 'Venue',
-    categoryDisplay: 'Wedding Venues, Ajmer Road',
-    rating: '4.5',
-    price: '₹ 1,500',
-    unit: 'onwards per plate',
-    city: 'Jaipur',
-    image: 'https://image.wedmegood.com/resized/450X/uploads/project/326554/1780301433_DSC09361_e.jpg?crop=212,226,1624,914',
-    phone: '919829012347'
-  },
-  {
-    id: 'wmg-v4',
-    name: 'AWM: Makeovers by Aastha',
-    category: 'Bridal Makeup',
-    categoryDisplay: 'Bridal Makeup Artists, Hazratganj',
-    rating: '4.7',
-    price: '₹ 18,000',
-    unit: 'per function',
-    city: 'Lucknow',
-    image: 'https://image.wedmegood.com/resized/450X/uploads/member/2417928/1772779601_ChatGPT_Image_Mar_6__2026__12_15_25_PM.png?crop=8,169,1520,855',
-    phone: '919829012348'
-  },
-  {
-    id: 'wmg-v5',
-    name: 'Deepa\'s Kayakalp Salon & Academy',
-    category: 'Bridal Makeup',
-    categoryDisplay: 'Bridal Makeup, Kidwai Nagar',
-    rating: '5.0',
-    tag: 'Top Rated',
-    price: '₹ 10,000',
-    unit: 'per function',
-    city: 'Kanpur',
-    image: 'https://image.wedmegood.com/resized/450X/uploads/member/4493919/1779456738_Look____deepaskayakalp_MUA___Educator___imkrititripathi_Muse___laxmi.jaiswal2002_Jewellery___da.jpg?crop=3,148,1074,604',
-    phone: '919829012352'
-  },
-  {
-    id: 'wmg-v6',
-    name: 'The King\'s Meadows',
-    category: 'Venue',
-    categoryDisplay: 'Wedding Venues, Vidyaranyapura',
-    rating: '4.9',
-    tag: 'Verified',
-    price: '₹ 2,200',
-    unit: 'onwards per plate',
-    city: 'Bangalore',
-    image: 'https://image.wedmegood.com/resized/450X/uploads/member/1765153/1690199512_TKM___Edited_Jpgs__129_of_133___1_.jpg?crop=18,177,1979,1113',
-    phone: '919829012353'
-  },
-  {
-    id: 'wmg-v7',
-    name: 'The Leela Bhartiya City Bengaluru',
-    category: 'Venue',
-    categoryDisplay: '5-Star Luxury Banquet & Lawn',
-    rating: '5.0',
-    tag: '5-Star Luxury',
-    price: '₹ 3,000',
-    unit: 'onwards per plate',
-    city: 'Bangalore',
-    image: 'https://image.wedmegood.com/resized/450X/uploads/member/2417928/1772779601_ChatGPT_Image_Mar_6__2026__12_15_25_PM.png?crop=8,169,1520,855',
-    phone: '919829012354'
-  },
-  {
-    id: 'wmg-v8',
-    name: 'Reia Diamonds',
-    category: 'Jewellery',
-    categoryDisplay: 'Bridal Diamond Jewellery, South Bangalore',
-    rating: '4.8',
-    price: 'Price on Request',
-    unit: '',
-    city: 'Bangalore',
-    image: 'https://image.wedmegood.com/resized/450X/uploads/project/326554/1780301433_DSC09361_e.jpg?crop=212,226,1624,914',
-    phone: '919829012355'
-  }
-];
+export const VERBATIM_FEATURED_VENDORS = initialVenues.filter(v => v.featured);
 
 export default function WmgFeaturedVendors({
+  vendors = [],
+  selectedCity = 'All cities',
   onSelectVendor,
   onBookVendor,
   onToggleWishlist,
   wishlist = [],
+  onViewAllVendors,
   showToast
 }) {
   const [activeCategoryFilter, setActiveCategoryFilter] = useState('All');
   const [showAllVendors, setShowAllVendors] = useState(false);
 
-  const displayList = VERBATIM_FEATURED_VENDORS.filter((v) => {
+  const sourcePool = (Array.isArray(vendors) && vendors.length > 0 ? vendors : initialVenues).map(v => ({
+    ...v,
+    categoryDisplay: v.categoryDisplay || `${v.category}${v.locality ? `, ${v.locality}` : ''}, ${v.city}`,
+    unit: v.unit || v.priceUnit || 'onwards',
+    phone: v.phone || String(v.contact || '').replace(/\D/g, '')
+  }));
+
+  const normalizedCity = selectedCity === 'All cities' || selectedCity === 'All Cities' ? 'All' : selectedCity;
+  const cityPool = normalizedCity === 'All'
+    ? sourcePool
+    : sourcePool.filter(v => (v.city || '').toLowerCase().includes(normalizedCity.toLowerCase()));
+
+  const baseList = (cityPool.length > 0 ? cityPool : sourcePool);
+  const featuredFirst = [
+    ...baseList.filter(v => v.featured),
+    ...baseList.filter(v => !v.featured)
+  ];
+
+  const displayList = featuredFirst.filter((v) => {
     if (activeCategoryFilter === 'All') return true;
-    if (activeCategoryFilter === 'Venues') return v.category === 'Venue';
-    if (activeCategoryFilter === 'Makeup') return v.category === 'Bridal Makeup';
-    if (activeCategoryFilter === 'Jewellery') return v.category === 'Jewellery';
+    if (activeCategoryFilter === 'Venues') return categoryMatches(v.category, 'Venue');
+    if (activeCategoryFilter === 'Makeup') return categoryMatches(v.category, 'Makeup Artist');
+    if (activeCategoryFilter === 'Photography') return categoryMatches(v.category, 'Photographer');
+    if (activeCategoryFilter === 'Decor') return categoryMatches(v.category, 'Decorator');
+    if (activeCategoryFilter === 'Jewellery') return categoryMatches(v.category, 'Jewellery');
     return true;
   });
 
-  const visibleVendors = showAllVendors ? displayList : displayList.slice(0, 4);
+  const effectiveList = displayList.length > 0 ? displayList : featuredFirst.slice(0, 8);
+  const visibleVendors = showAllVendors ? effectiveList.slice(0, 12) : effectiveList.slice(0, 4);
 
   const handleWhatsApp = (vendor, e) => {
     e.stopPropagation();
-    const phone = vendor.phone || '919829012345';
+    const rawDigits = String(vendor.phone || vendor.contact || '').replace(/\D/g, '');
     const text = encodeURIComponent(
-      `Hello ${vendor.name}! I found your profile on SmartShaadi.com. I would like to check availability and request a quote.`
+      `Hello ${vendor.name}! I found your verified profile (${vendor.city}) on SmartShaadi.com. I would like to check availability and request a quote.`
     );
-    window.open(`https://wa.me/${phone}?text=${text}`, '_blank');
+    const url = rawDigits
+      ? `https://wa.me/${rawDigits.startsWith('91') ? rawDigits : '91' + rawDigits}?text=${text}`
+      : `https://api.whatsapp.com/send?text=${text}`;
+    window.open(url, '_blank');
   };
 
   return (
@@ -137,16 +65,18 @@ export default function WmgFeaturedVendors({
       <div className="wmg-container">
         
         {/* Header & Category Filters */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between mb-8 gap-4">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between mb-8 gap-4">
           <div>
-            <h2 className="text-2xl md:text-3xl font-bold text-[#2c2c2c]">Featured Vendors</h2>
+            <h2 className="text-2xl md:text-3xl font-bold text-[#2c2c2c]">
+              Featured Vendors {normalizedCity !== 'All' ? `in ${normalizedCity}` : ''}
+            </h2>
             <p className="text-[14px] text-[#777] mt-1">Handpicked and rated by thousands of verified couples</p>
           </div>
 
-          <div className="flex items-center space-x-3">
+          <div className="flex flex-wrap items-center gap-3">
             {/* Quick Filter Chips */}
-            <div className="flex items-center bg-white rounded-full p-1 border border-gray-200 text-xs font-semibold">
-              {['All', 'Venues', 'Makeup', 'Jewellery'].map((cat) => (
+            <div className="flex flex-wrap items-center bg-white rounded-2xl sm:rounded-full p-1 border border-gray-200 text-xs font-semibold gap-1">
+              {['All', 'Venues', 'Makeup', 'Photography', 'Decor', 'Jewellery'].map((cat) => (
                 <button
                   key={cat}
                   onClick={() => setActiveCategoryFilter(cat)}
@@ -163,11 +93,20 @@ export default function WmgFeaturedVendors({
 
             <button 
               onClick={() => setShowAllVendors(!showAllVendors)}
-              className="text-[#e72e77] font-bold text-[14px] hover:underline flex items-center space-x-1"
+              className="text-[#e72e77] font-bold text-[13px] hover:underline flex items-center space-x-1"
             >
-              <span>{showAllVendors ? 'Show Less' : 'View all Vendors'}</span>
+              <span>{showAllVendors ? 'Show Less' : `View more (${effectiveList.length})`}</span>
               <span className="material-symbols-outlined text-[18px]">chevron_right</span>
             </button>
+
+            {onViewAllVendors && (
+              <button
+                onClick={onViewAllVendors}
+                className="text-xs font-bold px-3 py-1.5 rounded-full bg-white border border-[#e72e77]/30 text-[#e72e77] hover:bg-[#e72e77] hover:text-white transition"
+              >
+                All Cities Directory →
+              </button>
+            )}
           </div>
         </div>
 

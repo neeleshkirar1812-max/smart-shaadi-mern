@@ -6,17 +6,26 @@ import time
 import subprocess
 import os
 import sys
+import socket
 
 os.environ['NO_PROXY'] = 'localhost,127.0.0.1'
+
+with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+    s.bind(('127.0.0.1', 0))
+    test_port = s.getsockname()[1]
+
+env = os.environ.copy()
+env['PORT'] = str(test_port)
 
 proc = subprocess.Popen(
     ['node', 'server.js'],
     cwd=r'C:\Users\neele\.gemini\antigravity\scratch\smart-shaadi-mern\backend',
+    env=env,
     stdout=subprocess.PIPE,
     stderr=subprocess.PIPE
 )
 
-base_url = 'http://localhost:5000'
+base_url = f'http://localhost:{test_port}'
 results = {}
 
 # Wait for backend health readiness
@@ -97,22 +106,27 @@ try:
     expect_error('Security - Vendor Blocked From Guests Roster (403)', '/api/guests', 403, headers=vendor_auth)
     expect_error('Security - Vendor Blocked From Escrow Release (403)', '/api/admin/escrow/escrow-102/release', 403, 'POST', headers=vendor_auth)
 
-    # 4. Vendors List & Category Alias Matching
-    test_api('Vendors - All List', '/api/vendors', assert_fn=lambda d: len(d) >= 14)
+    # 4. Vendors List, All 18 Cities & All 12 Categories Coverage
+    test_api('Vendors - All List (60+ Pan-India)', '/api/vendors', assert_fn=lambda d: len(d) >= 50)
     test_api('Vendors - Filter by Faith (Muslim)', '/api/vendors?faith=Muslim')
     test_api('Vendors - Filter by Faith (Sikh)', '/api/vendors?faith=Sikh')
     test_api('Vendors - Filter by Faith (Christian)', '/api/vendors?faith=Christian')
     test_api('Vendors - Filter by Faith (Jain)', '/api/vendors?faith=Jain')
-    test_api('Vendors - Filter by Category (Venue)', '/api/vendors?category=Venue', assert_fn=lambda d: len(d) > 0)
-    test_api('Vendors - Alias Filter (Bridal Makeup)', '/api/vendors?category=' + urllib.parse.quote('Bridal Makeup'), assert_fn=lambda d: len(d) > 0)
-    test_api('Vendors - Alias Filter (Bridal Wear)', '/api/vendors?category=' + urllib.parse.quote('Bridal Wear'), assert_fn=lambda d: len(d) > 0)
-    test_api('Vendors - Filter by Category (Invitations)', '/api/vendors?category=Invitations', assert_fn=lambda d: len(d) > 0)
-    test_api('Vendors - Filter by City (Udaipur)', '/api/vendors?city=Udaipur', assert_fn=lambda d: len(d) > 0)
+
+    for city in ['Delhi NCR', 'Mumbai', 'Bangalore', 'Jaipur', 'Udaipur', 'Goa', 'Hyderabad', 'Chennai', 'Kolkata', 'Pune', 'Lucknow', 'Chandigarh', 'Ahmedabad', 'Jodhpur', 'Jim Corbett', 'Varanasi', 'Mussoorie', 'Agra']:
+        test_api(f'City Coverage - {city}', '/api/vendors?city=' + urllib.parse.quote(city), assert_fn=lambda d: len(d) >= 1)
+
+    for cat in ['Venue', 'Photographer', 'Makeup Artist', 'Decorator', 'Caterer', 'Mehndi Artist', 'Bridal Wear', 'Groom Wear', 'Jewellery', 'DJ / Music', 'Pandit / Officiant', 'Invitations', 'Bridal Makeup', 'Catering Services']:
+        test_api(f'Category Coverage - {cat}', '/api/vendors?category=' + urllib.parse.quote(cat), assert_fn=lambda d: len(d) >= 1)
+
+    for vtype in ['Heritage Palaces', '4 Star', 'Banquet Halls', 'Lawns', 'Destination Resorts']:
+        test_api(f'Venue Type Filter - {vtype}', '/api/vendors?category=Venue&venueType=' + urllib.parse.quote(vtype), assert_fn=lambda d: len(d) >= 1)
+
     test_api('Vendors - Admin Approval Toggle', '/api/vendors/v1/approval', 'PATCH', {'approved': True}, headers=admin_auth)
 
-    # 5. Wedding Planner (PATCH + /toggle)
+    # 5. Wedding Planner (PATCH budget + expenses + /toggle)
     test_api('Wedding - Get Profile', '/api/wedding', 'GET', headers=couple_auth)
-    test_api('Wedding - PATCH Update Budget', '/api/wedding', 'PATCH', {'budget': 2800000}, headers=couple_auth, assert_fn=lambda d: d.get('budget') == 2800000)
+    test_api('Wedding - PATCH Update Budget & Expenses', '/api/wedding', 'PATCH', {'budget': 2800000, 'expenses': [{'id': 'exp-qa', 'name': 'QA Floral Stage', 'category': 'Production & Decor', 'amount': 450000, 'vendor': 'Altair Decor', 'status': 'verified', 'savingPct': 10}]}, headers=couple_auth, assert_fn=lambda d: d.get('budget') == 2800000 and len(d.get('expenses', [])) == 1)
     task = test_api('Wedding - Add Task', '/api/wedding/tasks', 'POST', {'text': 'Test Haldi booking', 'category': 'Ritual'}, headers=couple_auth)
     if task and 'id' in task:
         tid = task['id']
@@ -149,7 +163,7 @@ try:
         '/api/bookings',
         'GET',
         headers=vendor_auth,
-        assert_fn=lambda d: all(b.get('vendorId') == 'v8' or 'wedmoire' in (b.get('vendorName') or '').lower() for b in d) and len(d) >= 1
+        assert_fn=lambda d: all(b.get('vendorId') == 'v8' or 'wedmoire' in (b.get('vendorName') or '').lower() for b in d) and len(d) >= 4
     )
     if b_wed and 'id' in b_wed:
         bid = b_wed['id']

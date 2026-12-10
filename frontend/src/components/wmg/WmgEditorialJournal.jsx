@@ -51,7 +51,7 @@ export const VERBATIM_BLOGS = [
   }
 ];
 
-export default function WmgEditorialJournal() {
+export default function WmgEditorialJournal({ onViewAllBlogs }) {
   const [activeArticle, setActiveArticle] = useState(null);
 
   return (
@@ -65,7 +65,7 @@ export default function WmgEditorialJournal() {
             <p className="text-[14px] text-[#777] mt-1">Trends, fashion insights, budget guides and astrological muhurats</p>
           </div>
           <button 
-            onClick={() => setActiveArticle(VERBATIM_BLOGS[0])}
+            onClick={() => onViewAllBlogs ? onViewAllBlogs() : setActiveArticle(VERBATIM_BLOGS[0])}
             className="text-[#e72e77] font-bold text-[14px] hover:underline flex items-center space-x-1"
           >
             <span>View all Blogs</span>

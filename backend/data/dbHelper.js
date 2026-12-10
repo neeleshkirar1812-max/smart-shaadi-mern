@@ -41,8 +41,17 @@ export async function ensureMongoSeeded() {
       );
     }
 
-    if ((await Vendor.countDocuments()) === 0) {
-      await Vendor.insertMany(memoryStore.vendors);
+    if (memoryStore.vendors?.length) {
+      await Vendor.bulkWrite(
+        memoryStore.vendors.map((v) => ({
+          updateOne: {
+            filter: { id: v.id },
+            update: { $setOnInsert: v },
+            upsert: true
+          }
+        })),
+        { ordered: false }
+      );
     }
 
     if ((await Wedding.countDocuments()) === 0) {

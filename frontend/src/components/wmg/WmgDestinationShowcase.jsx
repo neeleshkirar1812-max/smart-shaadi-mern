@@ -4,6 +4,7 @@ import { MapPin, Sparkles, ArrowRight, IndianRupee, ShieldCheck } from 'lucide-r
 export const DESTINATIONS = [
   {
     name: 'Udaipur',
+    filterCity: 'Udaipur',
     theme: 'Lakeside Palaces & Royal Vivah',
     range: '₹45 Lakhs - ₹1.5 Cr',
     venuesCount: '84 Palaces',
@@ -12,6 +13,7 @@ export const DESTINATIONS = [
   },
   {
     name: 'Goa',
+    filterCity: 'Goa',
     theme: 'Beachfront Resorts & Coastal Vows',
     range: '₹30 Lakhs - ₹85 Lakhs',
     venuesCount: '112 Resorts',
@@ -20,6 +22,7 @@ export const DESTINATIONS = [
   },
   {
     name: 'Jaipur',
+    filterCity: 'Jaipur',
     theme: 'Regal Havelis & Historic Forts',
     range: '₹35 Lakhs - ₹1.2 Cr',
     venuesCount: '96 Forts & Lawns',
@@ -28,6 +31,7 @@ export const DESTINATIONS = [
   },
   {
     name: 'Jim Corbett & Mussoorie',
+    filterCity: 'Jim Corbett',
     theme: 'Misty Mountains & Forest Retreats',
     range: '₹25 Lakhs - ₹65 Lakhs',
     venuesCount: '48 Retreats',
@@ -35,12 +39,13 @@ export const DESTINATIONS = [
     description: 'Pine-forested riverbanks, campfire sangeet jams, and serene Himalayan backdrops.'
   },
   {
-    name: 'International (Thailand, Bali, Dubai)',
-    theme: 'Exotic Island & Skyline Weddings',
-    range: '₹60 Lakhs - ₹2.5 Cr',
-    venuesCount: '72 Luxury Venues',
+    name: 'Jodhpur & Rajasthan Royal',
+    filterCity: 'Jodhpur',
+    theme: 'Sandstone Palaces & Hilltop Forts',
+    range: '₹55 Lakhs - ₹2.2 Cr',
+    venuesCount: '72 Luxury Palaces',
     image: 'https://image.wedmegood.com/resized/500X/uploads/option_image/489/destination.jpg',
-    description: 'Cliffside ocean vows in Bali, Phuket beachfront villas, and Dubai desert ballrooms.'
+    description: 'Cliffside sandstone forts, Baradari courtyard vows, and imperial Marwar hospitality.'
   }
 ];
 
@@ -70,7 +75,7 @@ export default function WmgDestinationShowcase({ onSelectDestination }) {
           {DESTINATIONS.map((dest) => (
             <div
               key={dest.name}
-              onClick={() => onSelectDestination(dest.name.split(' ')[0])}
+              onClick={() => onSelectDestination(dest.filterCity)}
               className="group cursor-pointer rounded-3xl overflow-hidden bg-[#FAF8F5] border border-gray-100 hover:border-[#E8D8A6] shadow-sm hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 flex flex-col justify-between"
             >
               <div>

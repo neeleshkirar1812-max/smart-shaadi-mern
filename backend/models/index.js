@@ -38,12 +38,17 @@ export const VendorSchema = new mongoose.Schema({
     type: String, 
     required: true
   },
+  venueType: { type: String, default: "" },
+  type: { type: String, default: "" },
   faith: { type: String, default: "All Traditions" },
   city: { type: String, required: true },
+  locality: { type: String, default: "" },
   price: { type: String, required: true },
   priceUnit: { type: String, default: "day rental" },
+  unit: { type: String, default: "day rental" },
   vegPlatePrice: { type: String, default: "₹4,800" },
   nonVegPlatePrice: { type: String, default: "₹5,800" },
+  capacity: { type: String, default: "" },
   rating: { type: Number, default: 4.9, min: 1, max: 5 },
   reviewsCount: { type: Number, default: 12 },
   description: { type: String, required: true },
@@ -52,20 +57,24 @@ export const VendorSchema = new mongoose.Schema({
   imageReel: [{ type: String }],
   verified: { type: Boolean, default: true },
   featured: { type: Boolean, default: false },
+  tag: { type: String, default: "" },
   approval_status: { 
     type: String, 
     enum: ["approved", "pending", "rejected"], 
     default: "approved" 
   },
+  spaces: [{ type: String }],
+  services: [{ type: String }],
   banquetSpecs: { type: BanquetSpecsSchema, default: () => ({}) },
   faithTags: [{ type: String }],
   tags: [{ type: String }],
-  contact: { type: String, default: "+91 98290 12345" },
+  contact: { type: String, default: "+91 94140 88990" },
+  phone: { type: String, default: "919414088990" },
   experience: { type: String, default: "15+ Years" },
   eventsDone: { type: Number, default: 250 },
   userId: { type: String, default: null },
   createdAt: { type: Date, default: Date.now }
-});
+}, { strict: false });
 
 /* -------------------------------------------------------------
  * 3. WEDDING TASK & SCHEDULE SCHEMAS
@@ -98,8 +107,9 @@ export const WeddingSchema = new mongoose.Schema({
   faith: { type: String, default: "Hindu Vivah" },
   tasks: [WeddingTaskSchema],
   schedule: [ScheduleEventSchema],
+  expenses: { type: Array, default: [] },
   createdAt: { type: Date, default: Date.now }
-});
+}, { strict: false });
 
 /* -------------------------------------------------------------
  * 4. BOOKING & ESCROW SCHEMA & MODEL

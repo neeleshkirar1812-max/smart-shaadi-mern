@@ -17,7 +17,10 @@ export default function WmgVenueFilters({
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             
             {/* Card 1: 4 Star & Above Hotels */}
-            <div className="border border-[#e4e4e4] rounded-xl overflow-hidden hover:shadow-wmg transition bg-white flex flex-col justify-between group cursor-pointer">
+            <div 
+              onClick={() => onApplyFilter?.('4star')}
+              className="border border-[#e4e4e4] rounded-xl overflow-hidden hover:shadow-wmg transition bg-white flex flex-col justify-between group cursor-pointer"
+            >
               <div className="flex items-center space-x-4 p-5">
                 <img 
                   src="https://image.wedmegood.com/resized/300X/uploads/option_image/62/4-star-above-hotels.png" 
@@ -31,16 +34,19 @@ export default function WmgVenueFilters({
                   <p className="text-[12px] text-[#888] mt-0.5">Cities: Mumbai | Bangalore | Pune | More</p>
                 </div>
               </div>
-              <div className="px-5 pb-4 pt-1 text-[13px] text-[#e72e77] font-semibold flex items-center space-x-2 border-t border-gray-100 mt-2">
-                <button onClick={() => onSelectCity('Mumbai')} className="hover:underline">Mumbai</button> • 
-                <button onClick={() => onSelectCity('Bangalore')} className="hover:underline">Bangalore</button> • 
-                <button onClick={() => onSelectCity('Pune')} className="hover:underline">Pune</button> • 
-                <button onClick={() => onApplyFilter('4 Star Hotel')} className="hover:underline font-bold">More →</button>
+              <div className="px-5 pb-4 pt-1 text-[13px] text-[#e72e77] font-semibold flex flex-wrap items-center gap-x-2 gap-y-1 border-t border-gray-100 mt-2">
+                <button onClick={(e) => { e.stopPropagation(); onSelectCity('Mumbai'); }} className="hover:underline">Mumbai</button> • 
+                <button onClick={(e) => { e.stopPropagation(); onSelectCity('Bangalore'); }} className="hover:underline">Bangalore</button> • 
+                <button onClick={(e) => { e.stopPropagation(); onSelectCity('Pune'); }} className="hover:underline">Pune</button> • 
+                <button onClick={(e) => { e.stopPropagation(); onApplyFilter?.('4star'); }} className="hover:underline font-bold">More →</button>
               </div>
             </div>
 
             {/* Card 2: Banquet Halls */}
-            <div className="border border-[#e4e4e4] rounded-xl overflow-hidden hover:shadow-wmg transition bg-white flex flex-col justify-between group cursor-pointer">
+            <div 
+              onClick={() => onApplyFilter?.('banquet')}
+              className="border border-[#e4e4e4] rounded-xl overflow-hidden hover:shadow-wmg transition bg-white flex flex-col justify-between group cursor-pointer"
+            >
               <div className="flex items-center space-x-4 p-5">
                 <img 
                   src="https://image.wedmegood.com/resized/300X/uploads/option_image/63/banquet-halls.png" 
@@ -51,19 +57,22 @@ export default function WmgVenueFilters({
                   <h3 className="font-bold text-[16px] text-[#2c2c2c] group-hover:text-[#e72e77] transition">
                     Banquet Halls
                   </h3>
-                  <p className="text-[12px] text-[#888] mt-0.5">Cities: Mumbai | Bangalore | Pune | More</p>
+                  <p className="text-[12px] text-[#888] mt-0.5">Cities: Mumbai | Bangalore | Jaipur | More</p>
                 </div>
               </div>
-              <div className="px-5 pb-4 pt-1 text-[13px] text-[#e72e77] font-semibold flex items-center space-x-2 border-t border-gray-100 mt-2">
-                <button onClick={() => onSelectCity('Mumbai')} className="hover:underline">Mumbai</button> • 
-                <button onClick={() => onSelectCity('Bangalore')} className="hover:underline">Bangalore</button> • 
-                <button onClick={() => onSelectCity('Pune')} className="hover:underline">Pune</button> • 
-                <button onClick={() => onApplyFilter('Banquet Hall')} className="hover:underline font-bold">More →</button>
+              <div className="px-5 pb-4 pt-1 text-[13px] text-[#e72e77] font-semibold flex flex-wrap items-center gap-x-2 gap-y-1 border-t border-gray-100 mt-2">
+                <button onClick={(e) => { e.stopPropagation(); onSelectCity('Mumbai'); }} className="hover:underline">Mumbai</button> • 
+                <button onClick={(e) => { e.stopPropagation(); onSelectCity('Bangalore'); }} className="hover:underline">Bangalore</button> • 
+                <button onClick={(e) => { e.stopPropagation(); onSelectCity('Jaipur'); }} className="hover:underline">Jaipur</button> • 
+                <button onClick={(e) => { e.stopPropagation(); onApplyFilter?.('banquet'); }} className="hover:underline font-bold">More →</button>
               </div>
             </div>
 
             {/* Card 3: Marriage Garden / Lawns */}
-            <div className="border border-[#e4e4e4] rounded-xl overflow-hidden hover:shadow-wmg transition bg-white flex flex-col justify-between group cursor-pointer">
+            <div 
+              onClick={() => onApplyFilter?.('lawns')}
+              className="border border-[#e4e4e4] rounded-xl overflow-hidden hover:shadow-wmg transition bg-white flex flex-col justify-between group cursor-pointer"
+            >
               <div className="flex items-center space-x-4 p-5">
                 <img 
                   src="https://image.wedmegood.com/resized/300X/uploads/option_image/64/lawn-farm-house.jpg" 
@@ -74,14 +83,14 @@ export default function WmgVenueFilters({
                   <h3 className="font-bold text-[16px] text-[#2c2c2c] group-hover:text-[#e72e77] transition">
                     Marriage Garden / Lawns
                   </h3>
-                  <p className="text-[12px] text-[#888] mt-0.5">Cities: Mumbai | Bangalore | Pune | More</p>
+                  <p className="text-[12px] text-[#888] mt-0.5">Cities: Delhi NCR | Udaipur | Hyderabad | More</p>
                 </div>
               </div>
-              <div className="px-5 pb-4 pt-1 text-[13px] text-[#e72e77] font-semibold flex items-center space-x-2 border-t border-gray-100 mt-2">
-                <button onClick={() => onSelectCity('Mumbai')} className="hover:underline">Mumbai</button> • 
-                <button onClick={() => onSelectCity('Bangalore')} className="hover:underline">Bangalore</button> • 
-                <button onClick={() => onSelectCity('Pune')} className="hover:underline">Pune</button> • 
-                <button onClick={() => onApplyFilter('Marriage Lawn')} className="hover:underline font-bold">More →</button>
+              <div className="px-5 pb-4 pt-1 text-[13px] text-[#e72e77] font-semibold flex flex-wrap items-center gap-x-2 gap-y-1 border-t border-gray-100 mt-2">
+                <button onClick={(e) => { e.stopPropagation(); onSelectCity('Delhi NCR'); }} className="hover:underline">Delhi NCR</button> • 
+                <button onClick={(e) => { e.stopPropagation(); onSelectCity('Udaipur'); }} className="hover:underline">Udaipur</button> • 
+                <button onClick={(e) => { e.stopPropagation(); onSelectCity('Hyderabad'); }} className="hover:underline">Hyderabad</button> • 
+                <button onClick={(e) => { e.stopPropagation(); onApplyFilter?.('lawns'); }} className="hover:underline font-bold">More →</button>
               </div>
             </div>
 

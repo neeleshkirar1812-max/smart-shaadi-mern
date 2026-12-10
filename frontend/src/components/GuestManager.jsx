@@ -354,7 +354,7 @@ export default function GuestManager({
                     )}
                   </td>
                   <td className="py-4 px-4 text-stitch-charcoal-subtle font-mono text-[11px]">
-                    {guest.phone || '+91 98290 12345'}
+                    {guest.phone || 'Not provided'}
                   </td>
                   <td className="py-4 px-4">
                     <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-stitch-gold-light border border-stitch-gold-border text-[10px] font-bold text-stitch-charcoal">

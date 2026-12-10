@@ -57,6 +57,12 @@ export const memoryStore = {
         { id: "s3", event: "Baraat Procession & Welcome", date: "2026-11-27", time: "05:00 PM", location: "Palace Grand Entry", dressCode: "Regal Sherwanis & Safas" },
         { id: "s4", event: "Sacred Vivah / Nikah / Anand Karaj / Vows", date: "2026-11-27", time: "08:00 PM", location: "Sunset Mandap & Pavilion", dressCode: "Traditional Royal Silks" },
         { id: "s5", event: "Royal Feast & Walima / Reception Banquet", date: "2026-11-28", time: "08:00 PM", location: "Grand Amphitheatre", dressCode: "Formal Elegance" }
+      ],
+      expenses: [
+        { id: "exp-1", name: "Mewar Ballroom & Floating Lawns Rental", category: "Palace Venue", amount: 850000, vendor: "The Leela Palace Udaipur", status: "verified", savingPct: 12 },
+        { id: "exp-2", name: "Satvik Royal Thali & Jain Chauvihar Degs", category: "Catering & Banquets", amount: 980000, vendor: "Mahavira Shuddh Jain & Vaishnav Rasoi", status: "verified", savingPct: 8 },
+        { id: "exp-3", name: "Vedic Mandap & Jasmine Floral Chandelier", category: "Production & Decor", amount: 480000, vendor: "Altair Floral & Mandap Scenography", status: "verified", savingPct: 15 },
+        { id: "exp-4", name: "RED Rigs & Drone Pilot Cinema Package", category: "Photography & Cinema", amount: 375000, vendor: "The Wedmoire Studio & Films", status: "verified", savingPct: 10 }
       ]
     }
   },
@@ -69,16 +75,49 @@ export const memoryStore = {
       vendorName: "The Wedmoire Studio & Films",
       eventDate: "2026-11-26 to 2026-11-28",
       eventType: "Full 3-Day Wedding Coverage",
-      budget: "₹1,25,000 / day",
+      budget: "₹3,75,000",
       notes: "Need 2 candid photographers + 2 cinematographers + 4K drone setup for Sangeet & Ceremony.",
       status: "quoted",
       quote: {
         amount: 320000,
         message: "Exclusive 3-Day Package: 2 Cinematographers, 2 Candid Photographers, 1 Drone Pilot, 40-page Layflat Royal Album included.",
-        validUntil: "2026-11-01",
+        validUntil: "2026-11-15",
         submittedAt: new Date().toISOString()
       },
-      createdAt: new Date().toISOString()
+      createdAt: new Date(Date.now() - 86400000 * 3).toISOString()
+    },
+    {
+      id: "b2",
+      userId: "u_couple",
+      coupleName: "Rohan & Simran",
+      vendorId: "v8",
+      vendorName: "The Wedmoire Studio & Films",
+      eventDate: "2026-12-12",
+      eventType: "Sangeet & Anand Karaj Film Coverage",
+      budget: "₹2,40,000",
+      notes: "Looking for sunrise Anand Karaj drone coverage and same-day Sangeet edit in Jaipur.",
+      status: "pending",
+      quote: null,
+      createdAt: new Date(Date.now() - 3600000 * 5).toISOString()
+    },
+    {
+      id: "b3",
+      userId: "u_couple",
+      coupleName: "Devendra & Priyadarshini",
+      vendorId: "v8",
+      vendorName: "The Wedmoire Studio & Films",
+      eventDate: "2026-12-14",
+      eventType: "Royal Rambagh Reception & Baraat",
+      budget: "₹4,10,000",
+      notes: "Confirmed advance paid via SmartShaadi Escrow; full 6-member crew required.",
+      status: "confirmed",
+      quote: {
+        amount: 410000,
+        message: "Confirmed with 6-member RED Cinema & Dual Drone Crew + Italian Coffee Table Album.",
+        validUntil: "2026-12-01",
+        submittedAt: new Date(Date.now() - 86400000 * 2).toISOString()
+      },
+      createdAt: new Date(Date.now() - 86400000 * 5).toISOString()
     }
   ],
   boards: {

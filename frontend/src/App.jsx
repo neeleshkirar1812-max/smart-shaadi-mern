@@ -102,10 +102,12 @@ export default function App() {
   const [infoModalTopic, setInfoModalTopic] = useState(null);
   const [navVendorCategory, setNavVendorCategory] = useState('All Categories');
   const [navPhotoCategory, setNavPhotoCategory] = useState('all');
+  const [navVenueType, setNavVenueType] = useState('all');
   const [toast, setToast] = useState(null);
 
   // Multi-Faith & Vendor Marketplace State
   const [selectedFaith, setSelectedFaith] = useState('All Traditions');
+  const [allVendors, setAllVendors] = useState(initialVenues);
   const [vendors, setVendors] = useState(initialVenues);
   const [loadingVendors, setLoadingVendors] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState('All vendors');
@@ -118,9 +120,9 @@ export default function App() {
   // Wishlist State (synced to localStorage)
   const [wishlist, setWishlist] = useState(() => {
     try {
-      return JSON.parse(localStorage.getItem('wmg_wishlist') || '["p1", "v1"]');
+      return JSON.parse(localStorage.getItem('wmg_wishlist') || '["gal-1", "palace-1"]');
     } catch {
-      return ['p1', 'v1'];
+      return ['gal-1', 'palace-1'];
     }
   });
 
@@ -218,8 +220,16 @@ export default function App() {
     }
   };
 
-  // 1. Initial Load & Auth Check
+  // 1. Initial Load & Auth Check + Full Pan-India Catalog Sync
   useEffect(() => {
+    axios.get('/api/vendors')
+      .then((res) => {
+        if (Array.isArray(res.data) && res.data.length > 0) {
+          setAllVendors(res.data);
+        }
+      })
+      .catch(() => {});
+
     const token = localStorage.getItem('smart_shaadi_token');
     if (token) {
       axios.defaults.headers.common['Authorization'] = `Bearer ${token}`;
@@ -257,7 +267,7 @@ export default function App() {
           verified: verifiedOnly ? 'true' : undefined
         }
       });
-      if (res.data && res.data.length > 0) {
+      if (Array.isArray(res.data)) {
         setVendors(res.data);
       } else {
         filterLocalVenues();
@@ -405,16 +415,19 @@ export default function App() {
     }
   };
 
-  const handleAddTask = async (taskText, category = "General") => {
+  const handleAddTask = async (taskOrText, categoryArg = "General") => {
+    const taskText = typeof taskOrText === 'object' ? taskOrText.text : taskOrText;
+    const category = typeof taskOrText === 'object' ? (taskOrText.category || categoryArg) : categoryArg;
+    if (!taskText?.trim()) return;
     try {
-      const res = await axios.post('/api/wedding/tasks', { text: taskText, category });
+      const res = await axios.post('/api/wedding/tasks', { text: taskText.trim(), category });
       setWedding(prev => ({
         ...prev,
         tasks: [...(prev.tasks || []), res.data]
       }));
       showToast('Task added to wedding checklist');
     } catch {
-      const newTask = { id: `t_${Date.now()}`, text: taskText, category, done: false };
+      const newTask = { id: `t_${Date.now()}`, text: taskText.trim(), category, done: false };
       setWedding(prev => ({
         ...prev,
         tasks: [...(prev.tasks || []), newTask]
@@ -545,22 +558,38 @@ export default function App() {
     try {
       const res = await axios.patch(`/api/vendors/${vendorId}/approval`, { approved });
       setVendors(prev => prev.map(v => v.id === vendorId ? res.data.vendor : v));
+      setAllVendors(prev => prev.map(v => v.id === vendorId ? res.data.vendor : v));
     } catch {
       showToast('Could not update vendor approval status', 'error');
     }
   };
 
-  const resetFilters = () => {
+  const resetFilters = async () => {
     setSelectedFaith('All Traditions');
     setSelectedCategory('All vendors');
     setSelectedCity('All cities');
     setSearchQuery('');
     setVerifiedOnly(false);
     setActiveVenueFilter(null);
+    try {
+      const res = await axios.get('/api/vendors');
+      if (Array.isArray(res.data)) {
+        setVendors(res.data);
+        setAllVendors(res.data);
+      }
+    } catch {
+      setVendors(initialVenues);
+    }
   };
 
-  // Filter Pill Handler
+  // Filter Pill / Venue Type Card Handler
   const handleApplyFilterPill = (query) => {
+    if (['4star', 'banquet', 'lawns', 'palaces', 'resorts'].includes(query)) {
+      setNavVenueType(query);
+      setCurrentView('venues');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
     setSearchQuery(query);
     loadVendors();
     scrollToSection('catalog-marketplace');
@@ -696,12 +725,13 @@ export default function App() {
               }}
               onSelectCity={(city) => {
                 setSelectedCity(city);
+                setSelectedCategory('Venue');
                 loadVendors();
                 scrollToSection('catalog-marketplace');
               }}
             />
 
-            {/* SMARTSHAADI.COM INHOUSE SERVICES (WEDSTA, GENIE, VENUE BOOKING) */}
+            {/* SMARTSHAADI.COM INHOUSE SERVICES (SMARTSHAADI GLAM, GENIE, VENUE BOOKING) */}
             <WmgInhouseServices
               onSelectService={(cat) => {
                 setSelectedCategory(cat);
@@ -724,7 +754,12 @@ export default function App() {
             {/* SECTION 5: TOP VENDOR CATEGORIES VISUAL GRID (6-CARD WITH VIEW ALL) */}
             <WmgTopCategoriesGrid
               onSelectCategory={(cat) => {
-                setSelectedCategory(cat);
+                if (cat === 'Virtual Planning') {
+                  setCurrentView('genie-page');
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                  return;
+                }
+                setSelectedCategory(cat === 'all' ? 'All vendors' : cat);
                 loadVendors();
                 scrollToSection('catalog-marketplace');
               }}
@@ -735,6 +770,7 @@ export default function App() {
               selectedCity={selectedCity}
               onSelectCity={(city) => {
                 setSelectedCity(city);
+                setSelectedCategory('All vendors');
                 loadVendors();
                 scrollToSection('catalog-marketplace');
               }}
@@ -742,11 +778,17 @@ export default function App() {
 
             {/* SECTION 7: FEATURED & SMARTSHAADI.COM VERIFIED GOLD VENDORS */}
             <WmgFeaturedVendors
-              vendors={vendors}
+              vendors={allVendors}
+              selectedCity={selectedCity}
               onSelectVendor={(v) => setSelectedVendorForDetail(v)}
               onBookVendor={(v) => setSelectedVendorForDetail(v)}
               onToggleWishlist={handleToggleWishlist}
               wishlist={wishlist}
+              onViewAllVendors={() => {
+                setNavVendorCategory('All Categories');
+                setCurrentView('vendors');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
               showToast={showToast}
             />
 
@@ -770,12 +812,22 @@ export default function App() {
             </div>
 
             {/* SECTION 8: REAL WEDDING STORIES (SMARTSHAADI.COM REAL WEDDINGS) */}
-            <WmgRealWeddings />
+            <WmgRealWeddings
+              onViewAllStories={() => {
+                setCurrentView('real-weddings-page');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+            />
 
             {/* SECTION 9: CURATED PHOTO GALLERY & INSPIRATION FEED */}
             <WmgInspirationGallery
               wishlist={wishlist}
               onToggleWishlist={handleToggleWishlist}
+              onViewAllPhotos={() => {
+                setNavPhotoCategory('all');
+                setCurrentView('photos-gallery');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
               showToast={showToast}
             />
 
@@ -786,7 +838,12 @@ export default function App() {
             />
 
             {/* SECTION 11: SMARTSHAADI.COM EDITORIAL & WEDDING JOURNAL */}
-            <WmgEditorialJournal />
+            <WmgEditorialJournal
+              onViewAllBlogs={() => {
+                setCurrentView('blog-page');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+            />
 
             {/* SECTION 12: DIGITAL WEDDING PLANNING TOOLS SUITE */}
             <WmgPlanningToolsSuite
@@ -798,6 +855,7 @@ export default function App() {
             <WmgDestinationShowcase
               onSelectDestination={(dest) => {
                 setSelectedCity(dest);
+                setSelectedCategory('All vendors');
                 loadVendors();
                 scrollToSection('catalog-marketplace');
               }}
@@ -831,6 +889,7 @@ export default function App() {
           <WmgVenuesPage
             selectedCity={selectedCity}
             setSelectedCity={setSelectedCity}
+            initialVenueType={navVenueType}
             onSelectVendor={(v) => setSelectedVendorForDetail(v)}
             onNavigateHome={() => setCurrentView('discover')}
             showToast={showToast}
@@ -1030,7 +1089,7 @@ export default function App() {
             />
           ) : (
             <AdminDashboard
-              vendors={vendors}
+              vendors={allVendors}
               onApproveVendor={handleApproveVendor}
               showToast={showToast}
             />
@@ -1116,7 +1175,7 @@ export default function App() {
           loadVendors();
           scrollToSection('catalog-marketplace');
         }}
-        vendors={vendors}
+        vendors={allVendors}
       />
 
       {/* Persistent Saved Wishlist Modal */}
@@ -1126,7 +1185,7 @@ export default function App() {
         wishlist={wishlist}
         onRemoveItem={handleRemoveWishlistItem}
         onClearWishlist={handleClearWishlist}
-        vendors={vendors}
+        vendors={allVendors}
         onSelectVendor={(v) => setSelectedVendorForDetail(v)}
         onOpenGenie={() => scrollToSection('genie-banner')}
       />

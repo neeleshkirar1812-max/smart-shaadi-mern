@@ -32,7 +32,7 @@ export default function VendorPortal({ bookings = [], onSendQuote, user, showToa
   const [validUntil, setValidUntil] = useState('2026-11-20');
   const [submittingQuote, setSubmittingQuote] = useState(false);
 
-  // Wire disbursements
+  // Live persisted bookings & wires from backend API
   const [disbursements, setDisbursements] = useState(initialGovernance.escrowReleases);
   const muhuratDates = initialGovernance.shubhMuhuratCalendar;
 
@@ -43,45 +43,10 @@ export default function VendorPortal({ bookings = [], onSendQuote, user, showToa
           setDisbursements(res.data.disbursements);
         }
       })
-      .catch(() => {
-        // Fallback to seed schedule when viewing unauthenticated demo
-      });
+      .catch(() => {});
   }, []);
 
-  const defaultMockBookings = [
-    {
-      id: "b-1",
-      coupleName: "Ananya & Kabir",
-      eventType: "Full 3-Day Palace Wedding & Mandap Package",
-      eventDate: "2026-11-28",
-      budget: "₹8,50,000",
-      notes: "Mandap over Lake Pichola, 350 guests expected, require Jain Chauvihar catering coordination.",
-      status: "new",
-      receivedTime: "2 hours ago"
-    },
-    {
-      id: "b-2",
-      coupleName: "Rohan & Simran",
-      eventType: "Sangeet & Cocktail Night Gala",
-      eventDate: "2026-12-12",
-      budget: "₹4,20,000",
-      notes: "Sufi Qawwali stage setup + high-energy sound system with limiter compliance.",
-      status: "quoted",
-      receivedTime: "1 day ago"
-    },
-    {
-      id: "b-3",
-      coupleName: "Devendra & Priyadarshini",
-      eventType: "Royal Vivah & Anand Karaj Reception",
-      eventDate: "2026-12-14",
-      budget: "₹12,00,000",
-      notes: "Grand Durbar Hall banquet + vintage car baraat entry.",
-      status: "confirmed",
-      receivedTime: "3 days ago"
-    }
-  ];
-
-  const currentBookings = bookings.length > 0 ? bookings : defaultMockBookings;
+  const currentBookings = bookings;
 
   const filteredBookings = triageFilter === 'all'
     ? currentBookings
@@ -174,10 +139,10 @@ export default function VendorPortal({ bookings = [], onSendQuote, user, showToa
         <div className="space-y-6 animate-in fade-in duration-200">
           
           {/* Triage Filter Pills */}
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             {[
               { id: 'all', label: 'All Inquiries' },
-              { id: 'new', label: 'New Leads' },
+              { id: 'pending', label: 'New Leads' },
               { id: 'quoted', label: 'Quoted & Under Review' },
               { id: 'confirmed', label: 'Confirmed & Escrowed' }
             ].map((f) => (
@@ -246,7 +211,7 @@ export default function VendorPortal({ bookings = [], onSendQuote, user, showToa
                       <span>{b.status === 'quoted' ? 'Update Proposal' : 'Dispatch Formal Quote'}</span>
                     </button>
                     <a
-                      href={`https://wa.me/919829012345?text=${encodeURIComponent(`Hello ${b.coupleName}! Regarding your wedding inquiry for ${b.eventDate}.`)}`}
+                      href={`https://api.whatsapp.com/send?text=${encodeURIComponent(`Hello ${b.coupleName}! Regarding your wedding inquiry for ${b.eventDate} on SmartShaadi.com.`)}`}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="px-4 py-2 rounded-xl bg-stitch-ivory hover:bg-stitch-rose-wash text-stitch-charcoal text-xs font-bold border border-stitch-border text-center transition"
@@ -257,6 +222,12 @@ export default function VendorPortal({ bookings = [], onSendQuote, user, showToa
                 </div>
               </div>
             ))}
+            {filteredBookings.length === 0 && (
+              <div className="bg-white rounded-3xl p-10 text-center border border-stitch-border">
+                <p className="font-serif text-lg font-bold text-stitch-charcoal">No inquiries in this stage yet</p>
+                <p className="text-xs text-stitch-charcoal-muted mt-1">New couple inquiries submitted on your studio profile will appear here immediately.</p>
+              </div>
+            )}
           </div>
 
         </div>

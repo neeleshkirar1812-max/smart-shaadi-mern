@@ -134,7 +134,7 @@ export default function LivePhotoDrop({ onOpenStandee, showToast }) {
       showToast('Photo uploaded and indexed with AI face tagging! 📸');
     } catch {
       // Local fallback
-      const mockPhoto = {
+      const recordedPhoto = {
         id: `p-${Date.now()}`,
         guestName: guestName || 'Atithi Guest',
         caption: caption || 'Candid wedding celebration moment! ✨',
@@ -144,7 +144,7 @@ export default function LivePhotoDrop({ onOpenStandee, showToast }) {
         likes: 1,
         time: 'Just now'
       };
-      setPhotos(prev => [mockPhoto, ...prev]);
+      setPhotos(prev => [recordedPhoto, ...prev]);
       setGuestName('');
       setCaption('');
       setImageUrl('');

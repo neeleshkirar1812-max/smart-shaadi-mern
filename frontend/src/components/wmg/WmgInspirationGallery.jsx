@@ -53,7 +53,7 @@ export const GALLERY_TO_LOOK_FOR = [
 
 export const INSPIRATION_PHOTOS = GALLERY_TO_LOOK_FOR;
 
-export default function WmgInspirationGallery({ onToggleWishlist, wishlist = [], showToast }) {
+export default function WmgInspirationGallery({ onToggleWishlist, wishlist = [], onViewAllPhotos, showToast }) {
   const [selectedItem, setSelectedItem] = useState(null);
 
   return (
@@ -67,7 +67,7 @@ export default function WmgInspirationGallery({ onToggleWishlist, wishlist = [],
             <p className="text-[14px] text-[#777] mt-1">Discover trending bridal lehengas, jewelry styles, and decor motifs</p>
           </div>
           <button 
-            onClick={() => setSelectedItem(GALLERY_TO_LOOK_FOR[0])}
+            onClick={() => onViewAllPhotos ? onViewAllPhotos() : setSelectedItem(GALLERY_TO_LOOK_FOR[0])}
             className="text-[#e72e77] font-bold text-[14px] hover:underline flex items-center space-x-1"
           >
             <span>View all Photos</span>

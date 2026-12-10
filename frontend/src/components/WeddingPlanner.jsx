@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import confetti from 'canvas-confetti';
 import { 
   CheckCircle2, 
@@ -46,12 +46,19 @@ export default function WeddingPlanner({
   const [expenseCategory, setExpenseCategory] = useState('Catering & Banquets');
   const [expenseAmount, setExpenseAmount] = useState('450000');
   const [expenseVendor, setExpenseVendor] = useState('The Leela Palace Catering');
-  const [customExpenses, setCustomExpenses] = useState([
+  const [customExpenses, setCustomExpenses] = useState(wedding?.expenses || [
     { id: 'exp-1', name: 'Mewar Ballroom & Floating Lawns Rental', category: 'Palace Venue', amount: 850000, vendor: 'The Leela Palace Udaipur', status: 'verified', savingPct: 12 },
-    { id: 'exp-2', name: 'Satvik Royal Thali & Jain Chauvihar Degs', category: 'Catering & Banquets', amount: 980000, vendor: 'Shahi Vaishnav Rasoi', status: 'verified', savingPct: 8 },
-    { id: 'exp-3', name: 'Vedic Mandap & Jasmine Floral Chandelier', category: 'Production & Decor', amount: 480000, vendor: 'Heritage Mandap Studios', status: 'verified', savingPct: 15 },
-    { id: 'exp-4', name: 'RED Rigs & Drone Pilot Cinema Package', category: 'Photography & Cinema', amount: 375000, vendor: 'WedMoire 4K Cinema', status: 'verified', savingPct: 10 }
+    { id: 'exp-2', name: 'Satvik Royal Thali & Jain Chauvihar Degs', category: 'Catering & Banquets', amount: 980000, vendor: 'Mahavira Shuddh Jain & Vaishnav Rasoi', status: 'verified', savingPct: 8 },
+    { id: 'exp-3', name: 'Vedic Mandap & Jasmine Floral Chandelier', category: 'Production & Decor', amount: 480000, vendor: 'Altair Floral & Mandap Scenography', status: 'verified', savingPct: 15 },
+    { id: 'exp-4', name: 'RED Rigs & Drone Pilot Cinema Package', category: 'Photography & Cinema', amount: 375000, vendor: 'The Wedmoire Studio & Films', status: 'verified', savingPct: 10 }
   ]);
+
+  useEffect(() => {
+    if (wedding?.budget) setNewBudget(wedding.budget);
+    if (Array.isArray(wedding?.expenses) && wedding.expenses.length > 0) {
+      setCustomExpenses(wedding.expenses);
+    }
+  }, [wedding]);
 
   // Schedule form state
   const [newEventTitle, setNewEventTitle] = useState('');
@@ -107,7 +114,9 @@ export default function WeddingPlanner({
       savingPct: isOverpriced ? 0 : Math.abs(priceShieldVariance) || 5
     };
 
-    setCustomExpenses([newExp, ...customExpenses]);
+    const nextExpenses = [newExp, ...customExpenses];
+    setCustomExpenses(nextExpenses);
+    onUpdateWedding?.({ expenses: nextExpenses });
     setExpenseItemName('');
     setExpenseAmount('350000');
     setExpenseModalOpen(false);

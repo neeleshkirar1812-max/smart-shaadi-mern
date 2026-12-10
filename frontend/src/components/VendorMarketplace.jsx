@@ -40,7 +40,14 @@ export default function VendorMarketplace({
     "DJ / Music"
   ];
 
-  const cities = ["All cities", "Udaipur", "Jaipur", "Delhi NCR", "Mumbai", "Goa"];
+  const allBaseCities = [
+    "All cities", "Delhi NCR", "Mumbai", "Bangalore", "Jaipur", "Udaipur", "Goa",
+    "Hyderabad", "Chennai", "Kolkata", "Pune", "Lucknow", "Chandigarh",
+    "Ahmedabad", "Jodhpur", "Jim Corbett"
+  ];
+  const cities = selectedCity && !allBaseCities.includes(selectedCity)
+    ? [allBaseCities[0], selectedCity, ...allBaseCities.slice(1)]
+    : allBaseCities;
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">

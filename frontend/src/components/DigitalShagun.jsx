@@ -82,7 +82,7 @@ export default function DigitalShagun({ onOpenStandee, showToast }) {
       showToast(`Shagun of ₹${Number(amount).toLocaleString('en-IN')} sent with sacred prosperity token (+₹1)! ✨`);
     } catch {
       // Local fallback
-      const mockGift = {
+      const recordedGift = {
         id: `s-${Date.now()}`,
         guestName: guestName || 'Family Well Wisher',
         amount: Number(amount),
@@ -97,7 +97,7 @@ export default function DigitalShagun({ onOpenStandee, showToast }) {
       });
       setShagunData(prev => ({
         ...prev,
-        shagunList: [mockGift, ...prev.shagunList],
+        shagunList: [recordedGift, ...prev.shagunList],
         totalCollected: prev.totalCollected + Number(amount),
         totalBlessings: prev.totalBlessings + 1
       }));

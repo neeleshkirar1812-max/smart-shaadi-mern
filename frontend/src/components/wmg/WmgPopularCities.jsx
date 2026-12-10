@@ -92,6 +92,27 @@ export const POPULAR_CITIES = [
     count: '610+ Spaces',
     image: 'https://image.wedmegood.com/resized/500X/uploads/city_image/14/ahmedabad.png',
     tag: 'Heritage Vivah'
+  },
+  {
+    name: 'Jodhpur',
+    subtitle: 'Golden Sandstone Forts & Palaces',
+    count: '380+ Palaces',
+    image: 'https://image.wedmegood.com/resized/500X/uploads/city_bg_image/1/north.jpg',
+    tag: 'Marwar Royalty'
+  },
+  {
+    name: 'Jim Corbett',
+    subtitle: 'Himalayan Forest & River Resorts',
+    count: '240+ Resorts',
+    image: 'https://image.wedmegood.com/resized/300X/uploads/option_image/67/resorts.jpg',
+    tag: 'Nature Vows'
+  },
+  {
+    name: 'Varanasi',
+    subtitle: 'Sacred Ganga Ghat Palaces',
+    count: '190+ Heritage Venues',
+    image: 'https://image.wedmegood.com/resized/300X/uploads/option_image/368/heritage.jpg',
+    tag: 'Spiritual Vivah'
   }
 ];
 

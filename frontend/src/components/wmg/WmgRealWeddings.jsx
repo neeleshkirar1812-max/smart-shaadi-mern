@@ -97,7 +97,7 @@ export const VERBATIM_REAL_WEDDINGS = [
   }
 ];
 
-export default function WmgRealWeddings() {
+export default function WmgRealWeddings({ onViewAllStories }) {
   const [selectedStory, setSelectedStory] = useState(null);
 
   return (
@@ -111,7 +111,7 @@ export default function WmgRealWeddings() {
             <p className="text-[14px] text-[#777] mt-1">Get inspired by real couples, their outfits, decor, and vendor recommendations</p>
           </div>
           <button 
-            onClick={() => setSelectedStory(VERBATIM_REAL_WEDDINGS[0])}
+            onClick={() => onViewAllStories ? onViewAllStories() : setSelectedStory(VERBATIM_REAL_WEDDINGS[0])}
             className="text-[#e72e77] font-bold text-[14px] hover:underline flex items-center space-x-1"
           >
             <span>View all Stories</span>

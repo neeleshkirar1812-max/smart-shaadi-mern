@@ -45,6 +45,11 @@ export default function VendorDetailModal({ vendor, onClose, onSubmitInquiry, us
   const cateringSubtotal = plateRate * guestCount;
   const venueRentNum = parseInt(String(vendor.price || vendor.pricingDisplay || '850000').replace(/[^0-9]/g, '')) || 850000;
   const totalEstimatedCost = venueRentNum + (vendor.category === 'Venue' ? cateringSubtotal : 0);
+  const studioHotline = vendor.contact || (vendor.phone ? `+${String(vendor.phone).replace(/^\+/, '')}` : 'Verified Studio Concierge');
+  const rawDigits = String(vendor.phone || vendor.contact || '').replace(/\D/g, '');
+  const waTargetUrl = rawDigits
+    ? `https://wa.me/${rawDigits.startsWith('91') ? rawDigits : '91' + rawDigits}?text=${encodeURIComponent(`Namaste! I am interested in ${vendor.name} in ${vendor.city} on SmartShaadi.com for ${guestCount} guests on ${eventDate}.`)}`
+    : `https://api.whatsapp.com/send?text=${encodeURIComponent(`Namaste! I am interested in ${vendor.name} in ${vendor.city} on SmartShaadi.com for ${guestCount} guests on ${eventDate}.`)}`;
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -285,7 +290,7 @@ export default function VendorDetailModal({ vendor, onClose, onSubmitInquiry, us
             <div className="pt-4 border-t border-stitch-border flex flex-col sm:flex-row sm:items-center justify-between text-xs text-stitch-charcoal-muted gap-2">
               <span className="flex items-center gap-2">
                 <Phone className="w-4 h-4 text-stitch-gold" />
-                Direct Concierge Hotline: <strong className="text-stitch-charcoal">{vendor.contact || "+91 98290 12345"}</strong>
+                Direct Concierge Hotline: <strong className="text-stitch-charcoal">{studioHotline}</strong>
               </span>
               <span className="text-emerald-700 font-bold">Zero Brokerage Guarantee</span>
             </div>
@@ -439,7 +444,7 @@ export default function VendorDetailModal({ vendor, onClose, onSubmitInquiry, us
                 </div>
 
                 <a
-                  href={`https://wa.me/919829012345?text=${encodeURIComponent(`Namaste! I am interested in ${vendor.name} on SmartShaadi for ${guestCount} guests on ${eventDate}. Please connect us with the palace sales director.`)}`}
+                  href={waTargetUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full py-3 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-md transition-all flex items-center justify-center gap-2 transform hover:-translate-y-0.5"

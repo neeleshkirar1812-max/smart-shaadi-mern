@@ -11,10 +11,18 @@ const router = express.Router();
 // GET /api/vendors - List with category alias, city, search, and faith filtering
 router.get("/", async (req, res) => {
   try {
-    const { category, city, search, verified, featured, faith } = req.query;
+    const { category, city, search, verified, featured, faith, venueType } = req.query;
     let list = isDbConnected()
       ? await Vendor.find().lean()
       : [...memoryStore.vendors];
+
+    if (venueType && venueType !== "all") {
+      const vtLow = venueType.toLowerCase();
+      list = list.filter(v =>
+        (v.venueType || v.type || "").toLowerCase().includes(vtLow) ||
+        (v.tags && v.tags.some(t => t.toLowerCase().includes(vtLow)))
+      );
+    }
 
     if (faith && faith !== "All Traditions" && faith !== "all") {
       const fLow = faith.toLowerCase();
@@ -33,7 +41,8 @@ router.get("/", async (req, res) => {
       const cLow = city.toLowerCase().trim();
       list = list.filter(v => {
         const vc = (v.city || "").toLowerCase();
-        return vc === cLow || vc.includes(cLow) || cLow.includes(vc);
+        const loc = (v.locality || "").toLowerCase();
+        return vc === cLow || vc.includes(cLow) || cLow.includes(vc) || loc.includes(cLow);
       });
     }
 
@@ -43,6 +52,8 @@ router.get("/", async (req, res) => {
         (v.name || "").toLowerCase().includes(q) ||
         (v.description || "").toLowerCase().includes(q) ||
         (v.category || "").toLowerCase().includes(q) ||
+        (v.venueType || v.type || "").toLowerCase().includes(q) ||
+        (v.locality || "").toLowerCase().includes(q) ||
         (v.city || "").toLowerCase().includes(q) ||
         (v.tags && v.tags.some(t => t.toLowerCase().includes(q))) ||
         (v.faithTags && v.faithTags.some(t => t.toLowerCase().includes(q)))
