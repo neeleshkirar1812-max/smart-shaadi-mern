@@ -107,7 +107,7 @@ export default function WmgAppDownloadBanner({ showToast, onOpenDownloadModal })
                 <div className="h-28 rounded-lg overflow-hidden relative">
                   <img 
                     className="w-full h-full object-cover group-hover:scale-105 transition duration-500" 
-                    src="https://image.wedmegood.com/resized/500X/uploads/city_bg_image/1/north.jpg" 
+                    src="https://image.wedmegood.com/resized/1200X/uploads/option_image/368/heritage.jpg" 
                     alt="SmartShaadi.com App"
                   />
                   <div className="absolute inset-0 bg-black/40 flex items-center justify-center text-white font-bold text-xs">

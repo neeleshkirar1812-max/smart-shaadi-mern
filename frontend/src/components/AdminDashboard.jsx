@@ -318,7 +318,7 @@ export default function AdminDashboard({ vendors, onApproveVendor, showToast }) 
                           <div className="text-right">
                             <span className="inline-flex items-center gap-1 text-xs text-emerald-600 font-bold">
                               <Check className="w-4 h-4" />
-                              Wire Wire Disbursed
+                              Wire Disbursed
                             </span>
                             <span className={`block text-[10px] ${textMuted}`}>HDFC RTGS Confirmed</span>
                           </div>

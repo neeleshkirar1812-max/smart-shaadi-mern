@@ -13,8 +13,8 @@ import { initialVenues } from '../../data/venues.js';
 export const VENUE_CATEGORIES = [
   { id: 'all', label: 'All Venues' },
   { id: '4star', label: '4 Star & Above Hotels', img: 'https://image.wedmegood.com/resized/300X/uploads/option_image/62/4-star-above-hotels.png' },
-  { id: 'banquet', label: 'Banquet Halls', img: 'https://image.wedmegood.com/resized/300X/uploads/option_image/63/banquet-halls.png' },
-  { id: 'lawns', label: 'Marriage Garden / Lawns', img: 'https://image.wedmegood.com/resized/300X/uploads/option_image/64/lawn-farm-house.jpg' },
+  { id: 'banquet', label: 'Banquet Halls', img: 'https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=800&q=80' },
+  { id: 'lawns', label: 'Marriage Garden / Lawns', img: 'https://image.wedmegood.com/resized/1200X/uploads/m_v_cat_image/1/venues.jpg' },
   { id: 'palaces', label: 'Heritage Palaces', img: 'https://image.wedmegood.com/resized/300X/uploads/option_image/368/heritage.jpg' },
   { id: 'resorts', label: 'Destination Resorts', img: 'https://image.wedmegood.com/resized/300X/uploads/option_image/67/resorts.jpg' }
 ];
@@ -152,7 +152,7 @@ export default function WmgVenuesPage({
           </div>
 
           {/* Quick City Filter Pills */}
-          <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pt-6 border-t border-gray-100 mt-6">
+          <div className="flex flex-wrap items-center gap-2 pt-6 border-t border-gray-100 mt-6">
             <span className="text-xs font-bold text-gray-400 uppercase tracking-wider shrink-0 mr-1">
               Cities:
             </span>

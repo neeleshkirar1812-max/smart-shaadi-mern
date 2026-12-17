@@ -66,7 +66,7 @@ export default function WmgEInvitesPage({ onNavigateHome, showToast }) {
     time: '05:30 PM Onwards',
     venue: 'The Leela Palace Udaipur',
     city: 'Udaipur, Rajasthan',
-    rsvpPhone: '+91 98290 12345',
+    rsvpPhone: '+91 94140 88990',
     blessing: 'Cordially invite you to celebrate our auspicious Saat Phere and Wedding Gala.'
   });
 

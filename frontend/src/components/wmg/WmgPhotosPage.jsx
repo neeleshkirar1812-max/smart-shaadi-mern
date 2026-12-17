@@ -130,7 +130,7 @@ export const PHOTOS_GALLERY_FEED = [
     category: 'Pre Wedding Shoot',
     catId: 'prewedding',
     title: 'Sunset Boat Portraits on Lake Pichola Facing City Palace',
-    image: 'https://image.wedmegood.com/resized/500X/uploads/city_bg_image/1/north.jpg',
+    image: 'https://image.wedmegood.com/resized/1200X/uploads/option_image/368/heritage.jpg',
     vendor: 'Venue: The Leela Palace Udaipur',
     photographer: 'Photo by The Wedding Story',
     color: 'blue',

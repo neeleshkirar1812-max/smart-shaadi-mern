@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { X, Lock, Mail, User, Building, ShieldCheck, Heart, Crown } from 'lucide-react';
+import { X, Lock, Mail, User, Crown } from 'lucide-react';
 
 export default function AuthModal({ onClose, onLogin, onRegister, initialRole = 'couple', initialIsRegister = false }) {
   const [isRegister, setIsRegister] = useState(initialIsRegister);
@@ -25,35 +25,14 @@ export default function AuthModal({ onClose, onLogin, onRegister, initialRole = 
     }
   };
 
-  const handleQuickLogin = async (demoRole) => {
-    let creds = null;
-    if (demoRole === 'couple') {
-      creds = { email: 'couple@smartshaadi.com', password: 'couple123' };
-    } else if (demoRole === 'vendor') {
-      creds = { email: 'wedmoire@smartshaadi.com', password: 'vendor123' };
-    } else if (demoRole === 'admin') {
-      creds = { email: 'admin@smartshaadi.com', password: 'admin123' };
-    }
-    if (creds) {
-      setEmail(creds.email);
-      setPassword(creds.password);
-      setLoading(true);
-      try {
-        await onLogin(creds);
-        onClose();
-      } finally {
-        setLoading(false);
-      }
-    }
-  };
-
   return (
     <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-md flex items-center justify-center p-4 animate-in fade-in duration-200">
-      <div className="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-royal-sand/80 relative">
+      <div className="bg-white rounded-3xl max-w-md w-full max-h-[92vh] overflow-y-auto p-6 sm:p-8 shadow-2xl border border-royal-sand/80 relative">
         
         {/* Close Button */}
         <button
           onClick={onClose}
+          aria-label="Close authentication modal"
           className="absolute top-4 right-4 p-2 text-royal-muted hover:text-royal-charcoal rounded-full hover:bg-royal-sand/40 transition"
         >
           <X className="w-5 h-5" />
@@ -71,50 +50,9 @@ export default function AuthModal({ onClose, onLogin, onRegister, initialRole = 
           <p className="text-xs text-royal-muted mt-1">
             {isRegister
               ? 'Create a bespoke account to coordinate your celebrations'
-              : 'Sign in to access your planner, guest manager, and vendor quotes'}
+              : 'Sign in with your registered email and password to access your wedding desk'}
           </p>
         </div>
-
-        {/* Quick Demo 1-Click Logins */}
-        {!isRegister && (
-          <div className="mb-6 p-3.5 rounded-2xl bg-royal-sand/30 border border-royal-sand/70 text-center">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-royal-wine font-cinzel block mb-2.5">
-              👑 Instant 1-Click Host & Partner Access:
-            </span>
-            <div className="grid grid-cols-3 gap-2">
-              <button
-                type="button"
-                disabled={loading}
-                onClick={() => handleQuickLogin('couple')}
-                className="p-2 rounded-xl bg-white border border-royal-sand hover:border-royal-wine text-royal-charcoal hover:bg-royal-pearl transition shadow-xs flex flex-col items-center justify-center gap-1 group"
-              >
-                <Heart className="w-4 h-4 text-royal-wine group-hover:scale-110 transition-transform" />
-                <span className="text-[10px] font-bold font-serif leading-tight">Couple Host</span>
-                <span className="text-[8px] text-gray-400 font-sans">Ananya & Kabir</span>
-              </button>
-              <button
-                type="button"
-                disabled={loading}
-                onClick={() => handleQuickLogin('vendor')}
-                className="p-2 rounded-xl bg-white border border-royal-sand hover:border-royal-gold text-royal-charcoal hover:bg-royal-pearl transition shadow-xs flex flex-col items-center justify-center gap-1 group"
-              >
-                <Building className="w-4 h-4 text-royal-gold group-hover:scale-110 transition-transform" />
-                <span className="text-[10px] font-bold font-serif leading-tight">Vendor Studio</span>
-                <span className="text-[8px] text-gray-400 font-sans">WedMoire</span>
-              </button>
-              <button
-                type="button"
-                disabled={loading}
-                onClick={() => handleQuickLogin('admin')}
-                className="p-2 rounded-xl bg-white border border-royal-sand hover:border-emerald-600 text-royal-charcoal hover:bg-emerald-50 transition shadow-xs flex flex-col items-center justify-center gap-1 group"
-              >
-                <ShieldCheck className="w-4 h-4 text-emerald-600 group-hover:scale-110 transition-transform" />
-                <span className="text-[10px] font-bold font-serif leading-tight">Control Room</span>
-                <span className="text-[8px] text-gray-400 font-sans">Master Admin</span>
-              </button>
-            </div>
-          </div>
-        )}
 
         <form onSubmit={handleSubmit} className="space-y-3.5">
           {isRegister && (

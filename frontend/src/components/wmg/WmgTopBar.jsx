@@ -130,6 +130,7 @@ export default function WmgTopBar({
   const handleSelectCity = (c) => {
     setSelectedCity(c === 'All Cities' ? 'All cities' : c);
     setCityDropdownOpen(false);
+    setMobileMenuOpen(false);
     setCitySearchQuery('');
   };
 
@@ -181,23 +182,23 @@ export default function WmgTopBar({
         <div className="wmg-container w-full flex items-center justify-between h-[64px] gap-1.5 sm:gap-3">
           
           {/* Left: Logo & City Selector */}
-          <div className="flex items-center space-x-2 sm:space-x-5 min-w-0">
+          <div className="flex items-center space-x-2 lg:space-x-3 xl:space-x-4 shrink-0">
             <button 
               onClick={() => setView('discover')}
-              className="flex items-center space-x-1.5 sm:space-x-2 text-white focus:outline-none min-w-0 shrink"
+              className="flex items-center space-x-1.5 sm:space-x-2 text-white focus:outline-none shrink-0"
             >
               {/* SmartShaadi.com Vector Butterfly Monogram */}
-              <svg className="w-6 h-6 sm:w-8 sm:h-8 fill-current shrink-0" viewBox="0 0 32 32">
+              <svg className="w-6 h-6 sm:w-7 sm:h-7 xl:w-8 xl:h-8 fill-current shrink-0" viewBox="0 0 32 32">
                 <path d="M16 14.5c-2.8-4-6.8-6.5-11-6.5-2.8 0-5 2.2-5 5s2.2 5 5 5c2.5 0 5-1 7-2.8v1.6c0 4.2-2.5 8.2-6.5 10.7-1.8 1.1-2.4 3.5-1.3 5.3 1.1 1.8 3.5 2.4 5.3 1.3 5.8-3.7 9.5-9.8 9.5-16.6v-3zM16 14.5c2.8-4 6.8-6.5 11-6.5 2.8 0 5 2.2 5 5s-2.2 5-5 5c-2.5 0-5-1-7-2.8v1.6c0 4.2 2.5 8.2 6.5 10.7 1.8 1.1 2.4 3.5 1.3 5.3-1.1 1.8-3.5 2.4-5.3 1.3-5.8-3.7-9.5-9.8-9.5-16.6v-3z"></path>
               </svg>
-              <span className="text-[17px] sm:text-xl md:text-2xl font-bold tracking-tight text-white font-sans truncate">SmartShaadi.com</span>
+              <span className="text-[16px] sm:text-[18px] lg:text-[19px] xl:text-2xl font-bold tracking-tight text-white font-sans whitespace-nowrap">SmartShaadi.com</span>
             </button>
 
             {/* City Dropdown Selector (Visible in header bar from sm+; included in drawer on mobile) */}
             <div className="relative hidden sm:block shrink-0" ref={cityRef}>
               <button 
                 onClick={() => setCityDropdownOpen(!cityDropdownOpen)}
-                className="bg-[#d11f67] hover:bg-[#b81857] text-white text-[13px] font-semibold py-1.5 px-3.5 rounded-full flex items-center space-x-1.5 transition shadow-xs whitespace-nowrap"
+                className="bg-[#d11f67] hover:bg-[#b81857] text-white text-[12px] xl:text-[13px] font-semibold py-1.5 px-2.5 xl:px-3.5 rounded-full flex items-center space-x-1 transition shadow-xs whitespace-nowrap"
               >
                 <span className="material-symbols-outlined text-[16px]">location_on</span>
                 <span id="active-city-label">{currentDisplayCity}</span>
@@ -298,10 +299,10 @@ export default function WmgTopBar({
           </div>
 
           {/* Center & Right Navigation Links with Full Mega-Menu */}
-          <nav className="hidden lg:flex items-center space-x-1 h-full">
+          <nav className="hidden lg:flex items-center space-x-0.5 xl:space-x-1 h-full shrink-0">
             <button 
               onClick={() => navigateAndClose('venues')}
-              className={`h-full px-3.5 flex items-center text-[14px] font-semibold transition ${
+              className={`h-full px-2 xl:px-3.5 flex items-center text-[13px] xl:text-[14px] font-semibold whitespace-nowrap transition ${
                 currentView === 'venues' ? 'bg-[#b81857] text-white shadow-inner border-b-2 border-white' : 'hover:bg-[#d11f67]'
               }`}
             >
@@ -310,14 +311,14 @@ export default function WmgTopBar({
 
             {/* VENDORS DROPDOWN TRIGGER (Exact Mega Menu) */}
             <div 
-              className="relative group h-full"
+              className="relative group h-full shrink-0"
               ref={vendorsRef}
               onMouseEnter={() => setVendorsMenuOpen(true)}
               onMouseLeave={() => setVendorsMenuOpen(false)}
             >
               <button 
                 onClick={() => openVendorCat('All Categories')}
-                className={`h-full px-3.5 flex items-center text-[14px] font-semibold transition text-white ${
+                className={`h-full px-2 xl:px-3.5 flex items-center text-[13px] xl:text-[14px] font-semibold whitespace-nowrap transition text-white ${
                   currentView === 'vendors' ? 'bg-[#b81857] shadow-inner border-b-2 border-white' : 'bg-[#d11f67] hover:bg-[#b81857]'
                 }`}
               >
@@ -431,7 +432,7 @@ export default function WmgTopBar({
 
             <button 
               onClick={() => openPhotoCat('all')}
-              className={`h-full px-3.5 flex items-center text-[14px] font-semibold transition ${
+              className={`h-full px-2 xl:px-3.5 flex items-center text-[13px] xl:text-[14px] font-semibold whitespace-nowrap transition ${
                 currentView === 'photos-gallery' ? 'bg-[#b81857] text-white shadow-inner border-b-2 border-white' : 'hover:bg-[#d11f67]'
               }`}
             >
@@ -440,7 +441,7 @@ export default function WmgTopBar({
 
             <button 
               onClick={() => navigateAndClose('real-weddings-page')}
-              className={`h-full px-3.5 flex items-center text-[14px] font-semibold transition ${
+              className={`h-full px-2 xl:px-3.5 flex items-center text-[13px] xl:text-[14px] font-semibold whitespace-nowrap transition ${
                 currentView === 'real-weddings-page' ? 'bg-[#b81857] text-white shadow-inner border-b-2 border-white' : 'hover:bg-[#d11f67]'
               }`}
             >
@@ -449,7 +450,7 @@ export default function WmgTopBar({
 
             <button 
               onClick={() => navigateAndClose('blog-page')}
-              className={`h-full px-3.5 flex items-center text-[14px] font-semibold transition ${
+              className={`h-full px-2 xl:px-3.5 flex items-center text-[13px] xl:text-[14px] font-semibold whitespace-nowrap transition ${
                 currentView === 'blog-page' ? 'bg-[#b81857] text-white shadow-inner border-b-2 border-white' : 'hover:bg-[#d11f67]'
               }`}
             >
@@ -458,7 +459,7 @@ export default function WmgTopBar({
 
             <button 
               onClick={() => navigateAndClose('e-invites-page')}
-              className={`h-full px-3.5 flex items-center text-[14px] font-semibold transition ${
+              className={`h-full px-2 xl:px-3.5 flex items-center text-[13px] xl:text-[14px] font-semibold whitespace-nowrap transition ${
                 currentView === 'e-invites-page' ? 'bg-[#b81857] text-white shadow-inner border-b-2 border-white' : 'hover:bg-[#d11f67]'
               }`}
             >
@@ -467,7 +468,7 @@ export default function WmgTopBar({
 
             <button 
               onClick={() => navigateAndClose('genie-page')}
-              className={`h-full px-3.5 flex items-center text-[14px] font-semibold transition space-x-1 ${
+              className={`h-full px-2 xl:px-3.5 flex items-center text-[13px] xl:text-[14px] font-semibold whitespace-nowrap transition space-x-1 ${
                 currentView === 'genie-page' ? 'bg-[#b81857] text-white shadow-inner border-b-2 border-white' : 'hover:bg-[#d11f67]'
               }`}
             >
@@ -477,7 +478,7 @@ export default function WmgTopBar({
           </nav>
 
           {/* Right Action CTAs */}
-          <div className="flex items-center space-x-1 sm:space-x-2.5 shrink-0">
+          <div className="flex items-center space-x-1 sm:space-x-2 shrink-0">
             <button 
               onClick={onOpenSearch}
               className="w-8 h-8 sm:w-9 sm:h-9 rounded-full hover:bg-[#d11f67] flex items-center justify-center transition text-white"
@@ -510,9 +511,14 @@ export default function WmgTopBar({
               <div className="flex items-center gap-1.5 sm:gap-2">
                 <button
                   onClick={() => navigateAndClose(user.role === 'couple' ? 'planner' : user.role === 'vendor' ? 'vendor-portal' : 'admin')}
-                  className="bg-white text-[#e72e77] font-bold text-xs px-2.5 sm:px-3 py-1.5 rounded-full whitespace-nowrap"
+                  className="bg-white text-[#e72e77] font-bold text-xs px-2.5 sm:px-3 py-1.5 rounded-full whitespace-nowrap max-w-[135px] truncate"
+                  title={user.name}
                 >
-                  {user.name.split(' ')[0]}
+                  {user.role === 'vendor'
+                    ? user.name.replace(/^The\s+/i, '').split(' ').slice(0, 2).join(' ')
+                    : user.role === 'couple'
+                      ? user.name
+                      : user.name.split(' ')[0]}
                 </button>
                 <button
                   onClick={onLogout}

@@ -139,10 +139,10 @@ export const initialVenues = [
     "reviewsCount": 142,
     "description": "Restored heritage sandstone haveli overlooking Fateh Sagar with pillarless Durbar banquets and manicured baraat forecourts.",
     "image": "https://image.wedmegood.com/resized/500X/uploads/option_image/368/heritage.jpg",
-    "coverImage": "https://image.wedmegood.com/resized/500X/uploads/city_bg_image/1/north.jpg",
+    "coverImage": "https://image.wedmegood.com/resized/1200X/uploads/m_v_cat_image/1/venues.jpg",
     "imageReel": [
       "https://image.wedmegood.com/resized/500X/uploads/option_image/368/heritage.jpg",
-      "https://image.wedmegood.com/resized/500X/uploads/city_bg_image/1/north.jpg"
+      "https://image.wedmegood.com/resized/1200X/uploads/m_v_cat_image/1/venues.jpg"
     ],
     "verified": true,
     "featured": false,
@@ -198,10 +198,10 @@ export const initialVenues = [
     "rating": 4.91,
     "reviewsCount": 176,
     "description": "Expansive royal Durbar lawns overlooking the Aravalli hills and Lake Pichola for twilight saat phere and star-lit receptions.",
-    "image": "https://image.wedmegood.com/resized/300X/uploads/option_image/64/lawn-farm-house.jpg",
+    "image": "https://image.wedmegood.com/resized/1200X/uploads/m_v_cat_image/1/venues.jpg",
     "coverImage": "https://image.wedmegood.com/resized/500X/uploads/option_image/368/heritage.jpg",
     "imageReel": [
-      "https://image.wedmegood.com/resized/300X/uploads/option_image/64/lawn-farm-house.jpg",
+      "https://image.wedmegood.com/resized/1200X/uploads/m_v_cat_image/1/venues.jpg",
       "https://image.wedmegood.com/resized/500X/uploads/option_image/368/heritage.jpg"
     ],
     "verified": true,
@@ -362,11 +362,11 @@ export const initialVenues = [
     "rating": 4.5,
     "reviewsCount": 96,
     "description": "Grand pink-sandstone banquet estate with crystal-chandelier halls, bridal green rooms, and manicured outdoor baraat lawns.",
-    "image": "https://image.wedmegood.com/resized/450X/uploads/project/326554/1780301433_DSC09361_e.jpg?crop=212,226,1624,914",
-    "coverImage": "https://image.wedmegood.com/resized/300X/uploads/option_image/63/banquet-halls.png",
+    "image": "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1200&q=80",
+    "coverImage": "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1200&q=80",
     "imageReel": [
-      "https://image.wedmegood.com/resized/450X/uploads/project/326554/1780301433_DSC09361_e.jpg?crop=212,226,1624,914",
-      "https://image.wedmegood.com/resized/300X/uploads/option_image/63/banquet-halls.png"
+      "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1200&q=80"
     ],
     "verified": true,
     "featured": true,
@@ -717,10 +717,10 @@ export const initialVenues = [
     "rating": 4.92,
     "reviewsCount": 320,
     "description": "Landmark Lutyens New Delhi wedding address featuring the iconic Durbar Hall, Raja Bagh greens, and award-winning royal banquet kitchens.",
-    "image": "https://image.wedmegood.com/resized/300X/uploads/option_image/63/banquet-halls.png",
+    "image": "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1200&q=80",
     "coverImage": "https://image.wedmegood.com/resized/300X/uploads/option_image/62/4-star-above-hotels.png",
     "imageReel": [
-      "https://image.wedmegood.com/resized/300X/uploads/option_image/63/banquet-halls.png",
+      "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1200&q=80",
       "https://image.wedmegood.com/resized/300X/uploads/option_image/62/4-star-above-hotels.png"
     ],
     "verified": true,
@@ -777,11 +777,11 @@ export const initialVenues = [
     "rating": 4.81,
     "reviewsCount": 214,
     "description": "Expansive South Delhi farmhouse lawn with French glasshouse cocktail pavilion, valet parking for 500 cars, and customizable sound zones.",
-    "image": "https://image.wedmegood.com/resized/300X/uploads/option_image/64/lawn-farm-house.jpg",
-    "coverImage": "https://image.wedmegood.com/resized/500X/uploads/city_bg_image/1/north.jpg",
+    "image": "https://image.wedmegood.com/resized/1200X/uploads/m_v_cat_image/1/venues.jpg",
+    "coverImage": "https://image.wedmegood.com/resized/1200X/uploads/m_v_cat_image/1/venues.jpg",
     "imageReel": [
-      "https://image.wedmegood.com/resized/300X/uploads/option_image/64/lawn-farm-house.jpg",
-      "https://image.wedmegood.com/resized/500X/uploads/city_bg_image/1/north.jpg"
+      "https://image.wedmegood.com/resized/1200X/uploads/m_v_cat_image/1/venues.jpg",
+      "https://image.wedmegood.com/resized/1200X/uploads/m_v_cat_image/1/venues.jpg"
     ],
     "verified": true,
     "featured": false,
@@ -1286,10 +1286,10 @@ export const initialVenues = [
     "rating": 4.82,
     "reviewsCount": 205,
     "description": "Iconic tropical lagoon indoor banquet venue near domestic airport offering climate-controlled pillarless capacity for 1,800 guests.",
-    "image": "https://image.wedmegood.com/resized/300X/uploads/option_image/63/banquet-halls.png",
+    "image": "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1200&q=80",
     "coverImage": "https://image.wedmegood.com/resized/500X/uploads/city_image/6/bombay.png",
     "imageReel": [
-      "https://image.wedmegood.com/resized/300X/uploads/option_image/63/banquet-halls.png",
+      "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1200&q=80",
       "https://image.wedmegood.com/resized/500X/uploads/city_image/6/bombay.png"
     ],
     "verified": true,
@@ -1625,10 +1625,10 @@ export const initialVenues = [
     "reviewsCount": 180,
     "description": "Sprawling 15-acre green meadow venue with lotus ponds, open amphitheater mandaps, and dedicated Muhurtham dining halls.",
     "image": "https://image.wedmegood.com/resized/450X/uploads/member/1765153/1690199512_TKM___Edited_Jpgs__129_of_133___1_.jpg?crop=18,177,1979,1113",
-    "coverImage": "https://image.wedmegood.com/resized/300X/uploads/option_image/64/lawn-farm-house.jpg",
+    "coverImage": "https://image.wedmegood.com/resized/1200X/uploads/m_v_cat_image/1/venues.jpg",
     "imageReel": [
       "https://image.wedmegood.com/resized/450X/uploads/member/1765153/1690199512_TKM___Edited_Jpgs__129_of_133___1_.jpg?crop=18,177,1979,1113",
-      "https://image.wedmegood.com/resized/300X/uploads/option_image/64/lawn-farm-house.jpg"
+      "https://image.wedmegood.com/resized/1200X/uploads/m_v_cat_image/1/venues.jpg"
     ],
     "verified": true,
     "featured": true,
@@ -1827,10 +1827,10 @@ export const initialVenues = [
     "rating": 4.93,
     "reviewsCount": 174,
     "description": "Heirloom pure mulberry Kanchipuram Muhurtham sarees handwoven with pure silver-dipped gold zari.",
-    "image": "https://image.wedmegood.com/resized/300X/uploads/im_cat_image/38/sarees.jpg",
+    "image": "https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=1000&q=80",
     "coverImage": "https://image.wedmegood.com/resized/300X/uploads/banner_image/1/bridal-wear-new.jpg",
     "imageReel": [
-      "https://image.wedmegood.com/resized/300X/uploads/im_cat_image/38/sarees.jpg",
+      "https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=1000&q=80",
       "https://image.wedmegood.com/resized/300X/uploads/banner_image/1/bridal-wear-new.jpg"
     ],
     "verified": true,
@@ -2144,10 +2144,10 @@ export const initialVenues = [
     "rating": 4.83,
     "reviewsCount": 167,
     "description": "42-acre lush poolside greens near Osman Sagar Lake featuring tranquil villa stays, gazebo amphitheatres, and royal Telugu/Walima dining.",
-    "image": "https://image.wedmegood.com/resized/300X/uploads/option_image/64/lawn-farm-house.jpg",
+    "image": "https://image.wedmegood.com/resized/1200X/uploads/m_v_cat_image/1/venues.jpg",
     "coverImage": "https://image.wedmegood.com/resized/500X/uploads/city_image/11/hyderabad.png",
     "imageReel": [
-      "https://image.wedmegood.com/resized/300X/uploads/option_image/64/lawn-farm-house.jpg",
+      "https://image.wedmegood.com/resized/1200X/uploads/m_v_cat_image/1/venues.jpg",
       "https://image.wedmegood.com/resized/500X/uploads/city_image/11/hyderabad.png"
     ],
     "verified": true,
@@ -2292,10 +2292,10 @@ export const initialVenues = [
     "rating": 4.94,
     "reviewsCount": 258,
     "description": "Colossal Chola dynasty architecture housing Asia's grandest pillarless ballroom Rajendra Hall for opulent Tamil Muhurthams & receptions.",
-    "image": "https://image.wedmegood.com/resized/500X/uploads/city_image/10/chennai.png",
+    "image": "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1200&q=80",
     "coverImage": "https://image.wedmegood.com/resized/300X/uploads/option_image/62/4-star-above-hotels.png",
     "imageReel": [
-      "https://image.wedmegood.com/resized/500X/uploads/city_image/10/chennai.png",
+      "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1200&q=80",
       "https://image.wedmegood.com/resized/300X/uploads/option_image/62/4-star-above-hotels.png"
     ],
     "verified": true,
@@ -2353,10 +2353,10 @@ export const initialVenues = [
     "reviewsCount": 196,
     "description": "Bay of Bengal oceanfront Chettinad palace featuring sunrise beach mandap lawns and traditional Banana-Leaf Sadya dining salons.",
     "image": "https://image.wedmegood.com/resized/300X/uploads/option_image/67/resorts.jpg",
-    "coverImage": "https://image.wedmegood.com/resized/500X/uploads/city_image/10/chennai.png",
+    "coverImage": "https://image.wedmegood.com/resized/300X/uploads/option_image/62/4-star-above-hotels.png",
     "imageReel": [
       "https://image.wedmegood.com/resized/300X/uploads/option_image/67/resorts.jpg",
-      "https://image.wedmegood.com/resized/500X/uploads/city_image/10/chennai.png"
+      "https://image.wedmegood.com/resized/300X/uploads/option_image/62/4-star-above-hotels.png"
     ],
     "verified": true,
     "featured": false,
@@ -2408,10 +2408,10 @@ export const initialVenues = [
     "reviewsCount": 310,
     "description": "90-year-old Kanchipuram weaver guild offering Korvai pure silk bridal Koorai sarees, temple zari borders, and groom silk veshtis.",
     "image": "https://image.wedmegood.com/resized/300X/uploads/im_cat_image/38/sarees.jpg",
-    "coverImage": "https://image.wedmegood.com/resized/500X/uploads/city_image/10/chennai.png",
+    "coverImage": "https://image.wedmegood.com/resized/300X/uploads/option_image/62/4-star-above-hotels.png",
     "imageReel": [
       "https://image.wedmegood.com/resized/300X/uploads/im_cat_image/38/sarees.jpg",
-      "https://image.wedmegood.com/resized/500X/uploads/city_image/10/chennai.png"
+      "https://image.wedmegood.com/resized/300X/uploads/option_image/62/4-star-above-hotels.png"
     ],
     "verified": true,
     "featured": false,
@@ -2501,10 +2501,10 @@ export const initialVenues = [
     "reviewsCount": 212,
     "description": "Contemporary tribute to Bengali heritage with sprawling Bengaliana lawns, grand indoor banquet suites, and authentic Bhoj catering.",
     "image": "https://image.wedmegood.com/resized/500X/uploads/city_image/12/kolkata.png",
-    "coverImage": "https://image.wedmegood.com/resized/300X/uploads/option_image/63/banquet-halls.png",
+    "coverImage": "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1200&q=80",
     "imageReel": [
       "https://image.wedmegood.com/resized/500X/uploads/city_image/12/kolkata.png",
-      "https://image.wedmegood.com/resized/300X/uploads/option_image/63/banquet-halls.png"
+      "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1200&q=80"
     ],
     "verified": true,
     "featured": true,
@@ -3140,10 +3140,10 @@ export const initialVenues = [
     "rating": 4.78,
     "reviewsCount": 162,
     "description": "Spacious open-air palace banquet and heated glasshouse hall tailored for grand Punjabi Baraat processions and Sangeet nights.",
-    "image": "https://image.wedmegood.com/resized/300X/uploads/option_image/63/banquet-halls.png",
+    "image": "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1200&q=80",
     "coverImage": "https://image.wedmegood.com/resized/500X/uploads/city_image/15/chandigarh.png",
     "imageReel": [
-      "https://image.wedmegood.com/resized/300X/uploads/option_image/63/banquet-halls.png",
+      "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1200&q=80",
       "https://image.wedmegood.com/resized/500X/uploads/city_image/15/chandigarh.png"
     ],
     "verified": true,
@@ -3348,10 +3348,10 @@ export const initialVenues = [
     "rating": 4.8,
     "reviewsCount": 152,
     "description": "Grand landscaped Gujarati party plot and royal fountain lawn designed for lively Garba nights, pheras mandaps, and large family receptions.",
-    "image": "https://image.wedmegood.com/resized/300X/uploads/option_image/64/lawn-farm-house.jpg",
+    "image": "https://image.wedmegood.com/resized/1200X/uploads/m_v_cat_image/1/venues.jpg",
     "coverImage": "https://image.wedmegood.com/resized/500X/uploads/city_image/14/ahmedabad.png",
     "imageReel": [
-      "https://image.wedmegood.com/resized/300X/uploads/option_image/64/lawn-farm-house.jpg",
+      "https://image.wedmegood.com/resized/1200X/uploads/m_v_cat_image/1/venues.jpg",
       "https://image.wedmegood.com/resized/500X/uploads/city_image/14/ahmedabad.png"
     ],
     "verified": true,
@@ -3556,10 +3556,10 @@ export const initialVenues = [
     "rating": 4.94,
     "reviewsCount": 156,
     "description": "18th-century red sandstone haveli beneath illuminated Mehrangarh Fort offering intimate stepwell mandap views and boutique luxury rooms.",
-    "image": "https://image.wedmegood.com/resized/500X/uploads/city_bg_image/1/north.jpg",
+    "image": "https://image.wedmegood.com/resized/1200X/uploads/m_v_cat_image/1/venues.jpg",
     "coverImage": "https://images.unsplash.com/photo-1544077960-604201fe74bc?auto=format&fit=crop&w=1200&q=80",
     "imageReel": [
-      "https://image.wedmegood.com/resized/500X/uploads/city_bg_image/1/north.jpg",
+      "https://image.wedmegood.com/resized/1200X/uploads/m_v_cat_image/1/venues.jpg",
       "https://images.unsplash.com/photo-1544077960-604201fe74bc?auto=format&fit=crop&w=1200&q=80"
     ],
     "verified": true,
@@ -3617,10 +3617,10 @@ export const initialVenues = [
     "reviewsCount": 148,
     "description": "Himalayan foothills sanctuary along the Kosi River with mango-orchard pheras groves, mist-kissed lawns, and bonfire sangeet evenings.",
     "image": "https://image.wedmegood.com/resized/300X/uploads/option_image/67/resorts.jpg",
-    "coverImage": "https://image.wedmegood.com/resized/300X/uploads/option_image/64/lawn-farm-house.jpg",
+    "coverImage": "https://image.wedmegood.com/resized/1200X/uploads/m_v_cat_image/1/venues.jpg",
     "imageReel": [
       "https://image.wedmegood.com/resized/300X/uploads/option_image/67/resorts.jpg",
-      "https://image.wedmegood.com/resized/300X/uploads/option_image/64/lawn-farm-house.jpg"
+      "https://image.wedmegood.com/resized/1200X/uploads/m_v_cat_image/1/venues.jpg"
     ],
     "verified": true,
     "featured": false,
@@ -3676,10 +3676,10 @@ export const initialVenues = [
     "rating": 4.84,
     "reviewsCount": 121,
     "description": "Modern forest getaway offering multi-day buyouts, outdoor riverfront mandap stages, and Kumaoni hospitality retreats.",
-    "image": "https://image.wedmegood.com/resized/300X/uploads/option_image/64/lawn-farm-house.jpg",
+    "image": "https://image.wedmegood.com/resized/1200X/uploads/m_v_cat_image/1/venues.jpg",
     "coverImage": "https://image.wedmegood.com/resized/300X/uploads/option_image/67/resorts.jpg",
     "imageReel": [
-      "https://image.wedmegood.com/resized/300X/uploads/option_image/64/lawn-farm-house.jpg",
+      "https://image.wedmegood.com/resized/1200X/uploads/m_v_cat_image/1/venues.jpg",
       "https://image.wedmegood.com/resized/300X/uploads/option_image/67/resorts.jpg"
     ],
     "verified": true,
@@ -3797,10 +3797,10 @@ export const initialVenues = [
     "reviewsCount": 184,
     "description": "Luxury Garhwal Himalayan resort cradled in walnut forests with mist-draped terrace decks for serene mountain wedding vows.",
     "image": "https://image.wedmegood.com/resized/300X/uploads/option_image/67/resorts.jpg",
-    "coverImage": "https://image.wedmegood.com/resized/500X/uploads/city_bg_image/1/north.jpg",
+    "coverImage": "https://image.wedmegood.com/resized/1200X/uploads/m_v_cat_image/1/venues.jpg",
     "imageReel": [
       "https://image.wedmegood.com/resized/300X/uploads/option_image/67/resorts.jpg",
-      "https://image.wedmegood.com/resized/500X/uploads/city_bg_image/1/north.jpg"
+      "https://image.wedmegood.com/resized/1200X/uploads/m_v_cat_image/1/venues.jpg"
     ],
     "verified": true,
     "featured": false,

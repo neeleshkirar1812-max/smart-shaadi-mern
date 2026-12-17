@@ -138,7 +138,7 @@ export default function WmgVendorsPage({
           </div>
 
           {/* City Filter Pills */}
-          <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pt-6 border-t border-gray-100 mt-6">
+          <div className="flex flex-wrap items-center gap-2 pt-6 border-t border-gray-100 mt-6">
             <span className="text-xs font-bold text-gray-400 uppercase tracking-wider shrink-0 mr-1">
               Filter City:
             </span>

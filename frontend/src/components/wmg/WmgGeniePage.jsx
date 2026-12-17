@@ -257,7 +257,7 @@ export default function WmgGeniePage({ onNavigateHome, showToast }) {
                       maxLength={10}
                       value={formData.phone}
                       onChange={(e) => setFormData({ ...formData, phone: e.target.value.replace(/\D/g, '') })}
-                      placeholder="98290 12345"
+                      placeholder="Enter 10-digit mobile"
                       className="w-full pl-12 pr-3 py-2.5 rounded-xl border border-gray-200 text-xs sm:text-sm font-medium focus:outline-none focus:border-[#E72E77]"
                     />
                   </div>

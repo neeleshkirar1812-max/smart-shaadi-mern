@@ -97,7 +97,7 @@ export const POPULAR_CITIES = [
     name: 'Jodhpur',
     subtitle: 'Golden Sandstone Forts & Palaces',
     count: '380+ Palaces',
-    image: 'https://image.wedmegood.com/resized/500X/uploads/city_bg_image/1/north.jpg',
+    image: 'https://image.wedmegood.com/resized/300X/uploads/option_image/62/4-star-above-hotels.png',
     tag: 'Marwar Royalty'
   },
   {

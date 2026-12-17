@@ -49,7 +49,7 @@ export default function WmgVenueFilters({
             >
               <div className="flex items-center space-x-4 p-5">
                 <img 
-                  src="https://image.wedmegood.com/resized/300X/uploads/option_image/63/banquet-halls.png" 
+                  src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=800&q=80" 
                   alt="Banquet Halls" 
                   className="w-16 h-16 object-cover rounded-lg group-hover:scale-105 transition shrink-0"
                 />
@@ -75,7 +75,7 @@ export default function WmgVenueFilters({
             >
               <div className="flex items-center space-x-4 p-5">
                 <img 
-                  src="https://image.wedmegood.com/resized/300X/uploads/option_image/64/lawn-farm-house.jpg" 
+                  src="https://image.wedmegood.com/resized/1200X/uploads/m_v_cat_image/1/venues.jpg" 
                   alt="Marriage Garden / Lawns" 
                   className="w-16 h-16 object-cover rounded-lg group-hover:scale-105 transition shrink-0"
                 />

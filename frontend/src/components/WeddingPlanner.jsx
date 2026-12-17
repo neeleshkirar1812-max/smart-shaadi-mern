@@ -67,11 +67,11 @@ export default function WeddingPlanner({
   const [newEventLocation, setNewEventLocation] = useState('Courtyard Lawn');
   const [newEventDressCode, setNewEventDressCode] = useState('Pastel Festive');
 
-  const budget = wedding?.budget || 25000000;
-  const totalCustomExpenses = customExpenses.reduce((sum, item) => sum + item.amount, 0);
-  const spent = (wedding?.spent || 1280000) + totalCustomExpenses;
+  const budget = wedding?.budget || 5000000;
+  const totalCustomExpenses = customExpenses.reduce((sum, item) => sum + (Number(item.amount) || 0), 0);
+  const spent = customExpenses.length > 0 ? totalCustomExpenses : (wedding?.spent || 0);
   const remaining = Math.max(0, budget - spent);
-  const spentPercentage = Math.min(100, Math.round((spent / budget) * 100));
+  const spentPercentage = Math.min(100, Math.round((spent / (budget || 1)) * 100));
 
   const tasks = wedding?.tasks || [];
   const completedTasks = tasks.filter(t => t.done).length;

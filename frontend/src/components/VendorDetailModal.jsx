@@ -38,12 +38,20 @@ export default function VendorDetailModal({ vendor, onClose, onSubmitInquiry, us
     ? vendor.imageReel
     : [vendor.coverImage || vendor.image, vendor.image];
 
-  // Calculated estimates for quote
-  const vegRateNum = vendor.vegPlatePrice ? parseInt(vendor.vegPlatePrice.replace(/[^0-9]/g, '')) || 4800 : 4800;
-  const nonVegRateNum = vendor.nonVegPlatePrice ? parseInt(vendor.nonVegPlatePrice.replace(/[^0-9]/g, '')) || 5800 : 5800;
+  // Calculated estimates for quote (avoid double-counting per-plate tariff as flat hall rent)
+  const isPerPlateVenue = vendor.category === 'Venue' && String(vendor.priceUnit || vendor.unit || '').toLowerCase().includes('plate');
+  const basePriceNum = parseInt(String(vendor.price || vendor.pricingDisplay || '0').replace(/[^0-9]/g, ''), 10) || 0;
+  const vegRateNum = vendor.vegPlatePrice
+    ? (parseInt(String(vendor.vegPlatePrice).replace(/[^0-9]/g, ''), 10) || basePriceNum || 4800)
+    : (isPerPlateVenue && basePriceNum ? basePriceNum : 4800);
+  const nonVegRateNum = vendor.nonVegPlatePrice
+    ? (parseInt(String(vendor.nonVegPlatePrice).replace(/[^0-9]/g, ''), 10) || Math.round(vegRateNum * 1.2))
+    : Math.round(vegRateNum * 1.2);
   const plateRate = cateringPlan === 'both' ? nonVegRateNum : vegRateNum;
   const cateringSubtotal = plateRate * guestCount;
-  const venueRentNum = parseInt(String(vendor.price || vendor.pricingDisplay || '850000').replace(/[^0-9]/g, '')) || 850000;
+  const venueRentNum = vendor.category === 'Venue'
+    ? (isPerPlateVenue ? 0 : (basePriceNum || 850000))
+    : (basePriceNum || 125000);
   const totalEstimatedCost = venueRentNum + (vendor.category === 'Venue' ? cateringSubtotal : 0);
   const studioHotline = vendor.contact || (vendor.phone ? `+${String(vendor.phone).replace(/^\+/, '')}` : 'Verified Studio Concierge');
   const rawDigits = String(vendor.phone || vendor.contact || '').replace(/\D/g, '');
@@ -78,19 +86,20 @@ export default function VendorDetailModal({ vendor, onClose, onSubmitInquiry, us
   };
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-black/75 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 animate-in fade-in duration-200">
-      <div className="relative bg-white rounded-3xl max-w-5xl w-full overflow-hidden shadow-2xl border border-stitch-border my-6">
+    <div className="fixed inset-0 z-50 overflow-hidden bg-black/75 backdrop-blur-md flex items-center justify-center p-2 sm:p-5 animate-in fade-in duration-200">
+      <div className="relative bg-white rounded-3xl max-w-5xl w-full max-h-[92vh] flex flex-col overflow-hidden shadow-2xl border border-stitch-border">
         
         {/* Close Button */}
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 z-30 w-10 h-10 rounded-full bg-black/60 text-white flex items-center justify-center hover:bg-black transition-all shadow-lg"
+          aria-label="Close vendor details"
+          className="absolute top-3.5 right-3.5 z-30 w-10 h-10 rounded-full bg-black/70 text-white flex items-center justify-center hover:bg-black transition-all shadow-lg border border-white/20"
         >
           <X className="w-5 h-5" />
         </button>
 
         {/* Modal Header & Interactive Image Reel */}
-        <div className="relative h-72 sm:h-96 w-full overflow-hidden group">
+        <div className="relative h-56 sm:h-72 w-full overflow-hidden group shrink-0">
           <img
             src={activeImage}
             alt={vendor.name}
@@ -155,7 +164,7 @@ export default function VendorDetailModal({ vendor, onClose, onSubmitInquiry, us
         </div>
 
         {/* Modal Body */}
-        <div className="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 max-h-[65vh] overflow-y-auto">
+        <div className="p-5 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 flex-1 min-h-0 overflow-y-auto">
           
           {/* Left Details: Specs & Per-Plate Pricing */}
           <div className="lg:col-span-7 space-y-6">
@@ -336,12 +345,18 @@ export default function VendorDetailModal({ vendor, onClose, onSubmitInquiry, us
                 {/* Live Quote Breakdown Preview */}
                 {showFormalQuote && (
                   <div className="p-3.5 bg-white rounded-2xl border border-stitch-gold-border shadow-sm space-y-2 animate-in fade-in duration-200 text-xs">
-                    <div className="flex justify-between text-stitch-charcoal-muted">
-                      <span>Palace Venue Rental ({eventType})</span>
-                      <strong className="text-stitch-charcoal">₹{venueRentNum.toLocaleString('en-IN')}</strong>
+                    <div className="flex justify-between text-stitch-charcoal-muted gap-2">
+                      <span>
+                        {vendor.category === 'Venue'
+                          ? (isPerPlateVenue ? 'Banquet Hall & Courtyard Space' : `Palace Venue Rental (${eventType})`)
+                          : `${vendor.category} Package (${eventType})`}
+                      </span>
+                      <strong className={isPerPlateVenue ? 'text-emerald-700' : 'text-stitch-charcoal'}>
+                        {isPerPlateVenue ? 'Included in Plate Rate' : `₹${venueRentNum.toLocaleString('en-IN')}`}
+                      </strong>
                     </div>
                     {vendor.category === 'Venue' && (
-                      <div className="flex justify-between text-stitch-charcoal-muted">
+                      <div className="flex justify-between text-stitch-charcoal-muted gap-2">
                         <span>Catering ({guestCount} guests @ ₹{plateRate.toLocaleString('en-IN')}/plate)</span>
                         <strong className="text-stitch-charcoal">₹{cateringSubtotal.toLocaleString('en-IN')}</strong>
                       </div>

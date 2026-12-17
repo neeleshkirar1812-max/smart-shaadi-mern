@@ -32,7 +32,7 @@ export default function WmgHeroSearch({
       id="hero-search" 
       className="relative text-white min-h-[480px] flex items-center justify-center overflow-hidden font-sans"
       style={{
-        backgroundImage: `linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.65)), url('https://image.wedmegood.com/resized/1900X/uploads/city_bg_image/1/north.jpg')`,
+        backgroundImage: `linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.65)), url('https://image.wedmegood.com/resized/1200X/uploads/m_v_cat_image/1/venues.jpg')`,
         backgroundSize: 'cover',
         backgroundPosition: 'center'
       }}
@@ -131,7 +131,7 @@ export default function WmgHeroSearch({
             </button>
           </div>
           <div className="mt-2 md:mt-0 text-[11px] text-gray-400">
-            Photo Credits: <span className="text-gray-300 font-medium">Shutterdown</span>
+            Photo Credits: <span className="text-gray-300 font-medium">SmartShaadi Royal Venues</span>
           </div>
         </div>
 

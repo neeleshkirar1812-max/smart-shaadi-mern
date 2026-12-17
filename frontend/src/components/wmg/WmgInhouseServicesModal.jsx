@@ -12,8 +12,8 @@ export default function WmgInhouseServicesModal({
   if (!isOpen) return null;
 
   const [activeTab, setActiveTab] = useState(serviceType);
-  const [coupleName, setCoupleName] = useState('Pooja & Rohan');
-  const [phone, setPhone] = useState('9829012345');
+  const [coupleName, setCoupleName] = useState('');
+  const [phone, setPhone] = useState('');
   const [city, setCity] = useState('Delhi NCR');
   const [weddingDate, setWeddingDate] = useState('2026-11-28');
   const [budget, setBudget] = useState('25-50L');
@@ -172,6 +172,7 @@ export default function WmgInhouseServicesModal({
                         type="text" 
                         value={coupleName} 
                         onChange={(e) => setCoupleName(e.target.value)}
+                        placeholder="e.g. Ananya & Kabir"
                         className="w-full border border-gray-300 rounded-lg p-2 text-xs outline-none focus:border-[#e72e77]" 
                         required 
                       />
@@ -182,6 +183,7 @@ export default function WmgInhouseServicesModal({
                         type="tel" 
                         value={phone} 
                         onChange={(e) => setPhone(e.target.value)}
+                        placeholder="Enter 10-digit mobile"
                         className="w-full border border-gray-300 rounded-lg p-2 text-xs outline-none focus:border-[#e72e77]" 
                         required 
                       />

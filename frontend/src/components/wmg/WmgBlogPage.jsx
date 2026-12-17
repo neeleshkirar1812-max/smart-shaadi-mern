@@ -137,7 +137,10 @@ export default function WmgBlogPage({ onNavigateHome, showToast }) {
 
         {/* Blog Articles Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredBlogs.map((blog) => (
+          {(selectedCat === 'All Articles' && !searchQuery.trim() && featured
+            ? filteredBlogs.filter((b) => b.id !== featured.id)
+            : filteredBlogs
+          ).map((blog) => (
             <div
               key={blog.id}
               onClick={() => setActiveArticle(blog)}

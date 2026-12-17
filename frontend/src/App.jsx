@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import axios from 'axios';
 
 // 16 SmartShaadi.com Master Portal Components
@@ -250,32 +250,48 @@ export default function App() {
     }
   }, []);
 
-  // 2. Fetch Vendors when filters change
+  const vendorReqSeqRef = useRef(0);
+  const vendorAbortRef = useRef(null);
+
+  // 2. Fetch Vendors when filters change (latest-wins + AbortController prevents rapid city-switch race)
   useEffect(() => {
     loadVendors();
   }, [selectedFaith, selectedCategory, selectedCity, verifiedOnly]);
 
-  const loadVendors = async () => {
+  const loadVendors = async (overrides = {}) => {
+    const reqSeq = ++vendorReqSeqRef.current;
+    if (vendorAbortRef.current) {
+      vendorAbortRef.current.abort();
+    }
+    const controller = new AbortController();
+    vendorAbortRef.current = controller;
     setLoadingVendors(true);
     try {
       const res = await axios.get('/api/vendors', {
+        signal: controller.signal,
         params: {
-          faith: selectedFaith,
-          category: selectedCategory,
-          city: selectedCity,
-          search: searchQuery,
-          verified: verifiedOnly ? 'true' : undefined
+          faith: overrides.faith ?? selectedFaith,
+          category: overrides.category ?? selectedCategory,
+          city: overrides.city ?? selectedCity,
+          search: overrides.search ?? searchQuery,
+          verified: (overrides.verifiedOnly ?? verifiedOnly) ? 'true' : undefined
         }
       });
+      if (reqSeq !== vendorReqSeqRef.current) return;
       if (Array.isArray(res.data)) {
         setVendors(res.data);
       } else {
         filterLocalVenues();
       }
-    } catch {
+    } catch (err) {
+      if (axios.isCancel(err) || err?.name === 'CanceledError' || reqSeq !== vendorReqSeqRef.current) {
+        return;
+      }
       filterLocalVenues();
     } finally {
-      setLoadingVendors(false);
+      if (reqSeq === vendorReqSeqRef.current) {
+        setLoadingVendors(false);
+      }
     }
   };
 
@@ -603,7 +619,7 @@ export default function App() {
         currentView={currentView}
         setView={setCurrentView}
         selectedCity={selectedCity}
-        setSelectedCity={(city) => { setSelectedCity(city); loadVendors(); }}
+        setSelectedCity={(city) => { setSelectedCity(city); }}
         onOpenSearch={() => setSearchModalOpen(true)}
         onOpenWishlist={() => setWishlistModalOpen(true)}
         wishlistCount={wishlist.length}
@@ -630,7 +646,7 @@ export default function App() {
         }}
       />
 
-      {/* QUICK WORKSPACE ACCESS STRIP (Shown only when user is inside planning/management desks) */}
+      {/* QUICK WORKSPACE ACCESS STRIP (Role-tailored when inside management desks) */}
       {['planner', 'guests', 'seating', 'shagun', 'photos', 'playlist', 'website', 'ai', 'board', 'vendor-portal', 'admin'].includes(currentView) && (
         <div className="bg-[#FAF3E0] border-b border-[#E8D8A6] px-4 py-2 text-xs">
           <div className="max-w-7xl mx-auto flex items-center justify-between overflow-x-auto gap-4">
@@ -643,48 +659,66 @@ export default function App() {
             </button>
 
             <div className="flex items-center gap-2 overflow-x-auto no-scrollbar">
-              <button
-                onClick={() => setCurrentView('planner')}
-                className={`px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap transition ${currentView === 'planner' ? 'bg-[#E72E77] text-white' : 'bg-white hover:bg-gray-100 text-gray-700'}`}
-              >
-                Wedding Desk
-              </button>
-              <button
-                onClick={() => setCurrentView('guests')}
-                className={`px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap transition ${currentView === 'guests' ? 'bg-[#E72E77] text-white' : 'bg-white hover:bg-gray-100 text-gray-700'}`}
-              >
-                Guest & RSVP
-              </button>
-              <button
-                onClick={() => setCurrentView('seating')}
-                className={`px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap transition ${currentView === 'seating' ? 'bg-[#E72E77] text-white' : 'bg-white hover:bg-gray-100 text-gray-700'}`}
-              >
-                Table Seating
-              </button>
-              <button
-                onClick={() => setCurrentView('shagun')}
-                className={`px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap transition ${currentView === 'shagun' ? 'bg-[#E72E77] text-white' : 'bg-white hover:bg-gray-100 text-gray-700'}`}
-              >
-                Digital Shagun
-              </button>
-              <button
-                onClick={() => setCurrentView('photos')}
-                className={`px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap transition ${currentView === 'photos' ? 'bg-[#E72E77] text-white' : 'bg-white hover:bg-gray-100 text-gray-700'}`}
-              >
-                Photo Drop
-              </button>
-              <button
-                onClick={() => setCurrentView('playlist')}
-                className={`px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap transition ${currentView === 'playlist' ? 'bg-[#E72E77] text-white' : 'bg-white hover:bg-gray-100 text-gray-700'}`}
-              >
-                DJ Sangeet
-              </button>
-              <button
-                onClick={() => setCurrentView('website')}
-                className={`px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap transition ${currentView === 'website' ? 'bg-[#E72E77] text-white' : 'bg-white hover:bg-gray-100 text-gray-700'}`}
-              >
-                Couple Website
-              </button>
+              {user?.role === 'vendor' ? (
+                <button
+                  onClick={() => setCurrentView('vendor-portal')}
+                  className="px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap bg-[#E72E77] text-white"
+                >
+                  Studio Lead Triage & Disbursements
+                </button>
+              ) : user?.role === 'admin' ? (
+                <button
+                  onClick={() => setCurrentView('admin')}
+                  className="px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap bg-[#E72E77] text-white"
+                >
+                  Admin Control Room & Escrow
+                </button>
+              ) : (
+                <>
+                  <button
+                    onClick={() => setCurrentView('planner')}
+                    className={`px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap transition ${currentView === 'planner' ? 'bg-[#E72E77] text-white' : 'bg-white hover:bg-gray-100 text-gray-700'}`}
+                  >
+                    Wedding Desk
+                  </button>
+                  <button
+                    onClick={() => setCurrentView('guests')}
+                    className={`px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap transition ${currentView === 'guests' ? 'bg-[#E72E77] text-white' : 'bg-white hover:bg-gray-100 text-gray-700'}`}
+                  >
+                    Guest & RSVP
+                  </button>
+                  <button
+                    onClick={() => setCurrentView('seating')}
+                    className={`px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap transition ${currentView === 'seating' ? 'bg-[#E72E77] text-white' : 'bg-white hover:bg-gray-100 text-gray-700'}`}
+                  >
+                    Table Seating
+                  </button>
+                  <button
+                    onClick={() => setCurrentView('shagun')}
+                    className={`px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap transition ${currentView === 'shagun' ? 'bg-[#E72E77] text-white' : 'bg-white hover:bg-gray-100 text-gray-700'}`}
+                  >
+                    Digital Shagun
+                  </button>
+                  <button
+                    onClick={() => setCurrentView('photos')}
+                    className={`px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap transition ${currentView === 'photos' ? 'bg-[#E72E77] text-white' : 'bg-white hover:bg-gray-100 text-gray-700'}`}
+                  >
+                    Photo Drop
+                  </button>
+                  <button
+                    onClick={() => setCurrentView('playlist')}
+                    className={`px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap transition ${currentView === 'playlist' ? 'bg-[#E72E77] text-white' : 'bg-white hover:bg-gray-100 text-gray-700'}`}
+                  >
+                    DJ Sangeet
+                  </button>
+                  <button
+                    onClick={() => setCurrentView('website')}
+                    className={`px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap transition ${currentView === 'website' ? 'bg-[#E72E77] text-white' : 'bg-white hover:bg-gray-100 text-gray-700'}`}
+                  >
+                    Couple Website
+                  </button>
+                </>
+              )}
             </div>
           </div>
         </div>
@@ -720,13 +754,11 @@ export default function App() {
               onApplyFilter={handleApplyFilterPill}
               onSelectCategory={(cat) => {
                 setSelectedCategory(cat);
-                loadVendors();
                 scrollToSection('catalog-marketplace');
               }}
               onSelectCity={(city) => {
                 setSelectedCity(city);
                 setSelectedCategory('Venue');
-                loadVendors();
                 scrollToSection('catalog-marketplace');
               }}
             />
@@ -735,7 +767,6 @@ export default function App() {
             <WmgInhouseServices
               onSelectService={(cat) => {
                 setSelectedCategory(cat);
-                loadVendors();
                 scrollToSection('catalog-marketplace');
               }}
               onOpenGenie={() => {
@@ -760,7 +791,6 @@ export default function App() {
                   return;
                 }
                 setSelectedCategory(cat === 'all' ? 'All vendors' : cat);
-                loadVendors();
                 scrollToSection('catalog-marketplace');
               }}
             />
@@ -771,7 +801,6 @@ export default function App() {
               onSelectCity={(city) => {
                 setSelectedCity(city);
                 setSelectedCategory('All vendors');
-                loadVendors();
                 scrollToSection('catalog-marketplace');
               }}
             />

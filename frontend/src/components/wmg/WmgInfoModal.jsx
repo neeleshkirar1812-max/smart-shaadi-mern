@@ -43,7 +43,7 @@ const INFO_CONTENT = {
       },
       {
         heading: 'Helplines & Support Email',
-        body: '• Couple Concierge: info@smartshaadi.com | 0124-6812345\n• Vendor Partner Desk: vendors@smartshaadi.com | 0124-6812346\n• WhatsApp Rapid Desk: +91 98290 12345'
+        body: '• Couple Concierge: info@smartshaadi.com | 0124-6812345\n• Vendor Partner Desk: vendors@smartshaadi.com | 0124-6812346\n• WhatsApp Concierge Desk: +91 124-6812347'
       }
     ]
   },

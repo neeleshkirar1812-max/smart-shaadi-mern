@@ -53,11 +53,19 @@ export default function GuestManager({
   const bridePct = Math.round((brideClanCount / totalGuestsCount) * 100);
   const mutualPct = Math.max(0, 100 - groomPct - bridePct);
 
-  // Dietary Matrix Counts
-  const jainCount = guests.filter(g => g.dietary?.toLowerCase().includes('jain') || g.diet?.toLowerCase().includes('jain')).length;
-  const satvikCount = guests.filter(g => g.dietary?.toLowerCase().includes('satvik') || g.diet?.toLowerCase().includes('satvik') || g.dietary?.toLowerCase().includes('veg')).length;
-  const halalCount = guests.filter(g => g.dietary?.toLowerCase().includes('halal') || g.diet?.toLowerCase().includes('halal')).length;
-  const globalCount = guests.filter(g => g.dietary?.toLowerCase().includes('global') || g.dietary?.toLowerCase().includes('non-veg') || g.diet?.toLowerCase().includes('non-veg')).length;
+  // Mutually exclusive Dietary Matrix Counts
+  const classifyDiet = (g) => {
+    const d = (g.dietary || g.diet || '').toLowerCase();
+    if (d.includes('jain')) return 'Jain';
+    if (d.includes('halal')) return 'Halal';
+    if (d.includes('global') || (d.includes('non-veg') && !d.includes('halal'))) return 'Global';
+    if (d.includes('satvik') || d.includes('veg')) return 'Satvik';
+    return 'Global';
+  };
+  const jainCount = guests.filter(g => classifyDiet(g) === 'Jain').length;
+  const satvikCount = guests.filter(g => classifyDiet(g) === 'Satvik').length;
+  const halalCount = guests.filter(g => classifyDiet(g) === 'Halal').length;
+  const globalCount = guests.filter(g => classifyDiet(g) === 'Global').length;
 
   const filteredGuests = guests.filter(g => {
     const matchesGroup = selectedGroup === 'All' 
@@ -70,13 +78,7 @@ export default function GuestManager({
     
     const matchesDiet = selectedDietFilter === 'All'
       ? true
-      : selectedDietFilter === 'Jain'
-        ? (g.dietary?.toLowerCase().includes('jain') || g.diet?.toLowerCase().includes('jain'))
-        : selectedDietFilter === 'Halal'
-          ? (g.dietary?.toLowerCase().includes('halal') || g.diet?.toLowerCase().includes('halal'))
-          : selectedDietFilter === 'Satvik'
-            ? (g.dietary?.toLowerCase().includes('satvik') || g.diet?.toLowerCase().includes('satvik'))
-            : true;
+      : classifyDiet(g) === selectedDietFilter;
 
     return matchesGroup && matchesDiet;
   });
@@ -87,7 +89,7 @@ export default function GuestManager({
 
     onAddGuest({
       name: name.trim(),
-      phone: phone.trim() || '+91 98000 00000',
+      phone: phone.trim() || 'Not provided',
       side,
       relation,
       dietary: diet,
@@ -289,8 +291,10 @@ export default function GuestManager({
         </button>
 
         <button
-          onClick={() => setSelectedDietFilter('All')}
-          className="p-4 rounded-2xl border border-stitch-border bg-white hover:bg-stitch-ivory text-left transition"
+          onClick={() => setSelectedDietFilter(selectedDietFilter === 'Global' ? 'All' : 'Global')}
+          className={`p-4 rounded-2xl border text-left transition ${
+            selectedDietFilter === 'Global' ? 'border-stitch-rose bg-stitch-rose-wash shadow-xs' : 'border-stitch-border bg-white hover:bg-stitch-ivory'
+          }`}
         >
           <div className="flex items-center justify-between">
             <span className="text-lg">🍷</span>
@@ -440,7 +444,7 @@ export default function GuestManager({
                   </label>
                   <input
                     type="tel"
-                    placeholder="+91 98290 12345"
+                    placeholder="+91 98XXX XXXXX"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     className="w-full text-xs font-semibold p-3 rounded-2xl border border-stitch-border focus:outline-none focus:border-stitch-rose"

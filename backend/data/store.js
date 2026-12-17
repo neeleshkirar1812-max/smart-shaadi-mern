@@ -38,8 +38,8 @@ export const memoryStore = {
       weddingDate: "2026-11-28",
       city: "Udaipur, Rajasthan",
       faith: "Hindu Vivah",
-      budget: 2500000,
-      spent: 1280000,
+      budget: 5000000,
+      spent: 2685000,
       guestCount: 350,
       theme: "Royal Rajputana Pastel Romance",
       tasks: [
